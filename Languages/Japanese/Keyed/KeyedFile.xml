@@ -10,6 +10,8 @@
   <WG_RequirePilotSuit>{0}はこの外骨格に適した操縦服を着用していません</WG_RequirePilotSuit>
   <WG_RequireBionic>{0}はこの外骨格を操縦するための適切な神経接続端末を持っていません</WG_RequireBionic>
   <WG_ApparelLayerTaken>{0}はこの外骨格に適合しない装備を脱ぐことを拒否しました</WG_ApparelLayerTaken>
+  <WG_CannotWearModule>{0}は{1}を装着できません：体または種族が対応していません。</WG_CannotWearModule>
+  <WG_ModuleDroppedFromGantry>{0}はガントリーに格納できなかったため、近くに置かれました。</WG_ModuleDroppedFromGantry>
 
   <WG_Disabled_AlreadyHasCoreFrame>{0}はすでに操縦中です</WG_Disabled_AlreadyHasCoreFrame>
   <WG_Disabled_NoCoreFrame>この整備架台に外骨格がありません</WG_Disabled_NoCoreFrame>

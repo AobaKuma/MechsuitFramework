@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    CE 不使用原版的 CarryingCapacity，而是用自訂的 CarryWeight 屬性。
+    CombatExtended.HarmonyCE.Harmony_MassUtility_Capacity 會把
+    MassUtility.Capacity() 的結果整個換成 CE_StatDefOf.CarryWeight，
+    而 CE 的 CompInventory.capacityWeight 也直接讀這個屬性。
+    因此必須把外骨骼的 StatPart_CarryingCapacity 掛到 CarryWeight 上，
+    否則模組提供的負重加值在 CE 下完全不會生效，會出現拿不起重型裝備的問題。
+    StatPart 本身在 CarryWeight 上只會補「CarryingCapacity - 裝備既有 CarryWeight」
+    的差額，所以 DMS MobileDragoon 這類同時寫了兩個 offset 的 frame 不會被算兩次。
+
+    1.7 的 LoadFolders 也會載入 1.6/CE，所以這一份對 1.6/1.7 都有效；
+    請勿在 1.7/CE 再放一份，否則 CarryWeight 會被重複掛載兩次。
+  -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/StatDef[defName="CarryWeight"]/parts</xpath>
+    <value>
+      <li Class="Exosuit.StatPart_CarryingCapacity"/>
+    </value>
+  </Operation>
+</Patch>

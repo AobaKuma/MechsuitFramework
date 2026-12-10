@@ -318,11 +318,14 @@ namespace Exosuit
 
         public override void Destroy(DestroyMode mode = DestroyMode.Vanish)
         {
-            foreach (Apparel a in DummyModules)
+            // 遍历假人身上的全部衣物而不是缓存，缓存过期时也不会漏掉模块
+            EjectAllModules(MapHeld, PositionHeld);
+            if (dummy != null)
             {
-                GenPlace.TryPlaceThing(MechUtility.Conversion(a), Position, Map, ThingPlaceMode.Direct);
+                pawnsInBuilding.Remove(dummy);
+                dummy.Destroy();
+                dummy = null;
             }
-            Dummy.Destroy();
             base.Destroy(mode);
         }
         
@@ -337,28 +340,20 @@ namespace Exosuit
             Scribe_Values.Look(ref preferModuleWeapon, "preferModuleWeapon", false);
             Scribe_Values.Look(ref preferMeleeModuleWeapon, "preferMeleeModuleWeapon", false);
 
-            Scribe_Deep.Look(ref cachePawn, "cachedPawn");
-            
+            // 只存模块，不存假人（旧档的 cachedPawn 也在这里迁移）
+            ExposeModules();
+
             // 序列化待处理的模块工作队列
             Scribe_Collections.Look(ref pendingModuleWork, "pendingModuleWork", LookMode.Deep);
-            
+
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 pendingModuleWork ??= [];
-            }
-            
-            if (Scribe.mode==LoadSaveMode.PostLoadInit)
-            {
-                if (Dummy.story.headType != null)
+                LongEventHandler.ExecuteWhenFinished(() =>
                 {
-                    var apparel = cachePawn.apparel;
-                    cachePawn = null;                    
-                    apparel.pawn = Dummy;
-                    Dummy.apparel = apparel;
-                }
-                pawnsInBuilding.Add(Dummy);
-                
-                LongEventHandler.ExecuteWhenFinished(()=>TryUpdateCache(true));
+                    if (dummy != null) GantryDummyUtility.TryAssignIdeo(dummy);
+                    TryUpdateCache(true);
+                });
             }
         }
     }
@@ -396,9 +391,10 @@ namespace Exosuit
 
             foreach (Apparel a in Dummy.apparel.WornApparel)
             {
-                if (!(a.GetComp<CompSuitModule>() is CompSuitModule comp and not null))
+                // 跳过非模块衣物；原来这里直接 return，缓存建一半，龙门架被拆时没进缓存的模块会丢
+                if (a.GetComp<CompSuitModule>() is not CompSuitModule comp)
                 {
-                    return;
+                    continue;
                 }
 
                 foreach (SlotDef s in comp.Props.occupiedSlots)
@@ -424,22 +420,27 @@ namespace Exosuit
         }*/
         protected void RemoveModule(Thing t)
         {
-            if (t == null || cachePawn == null) return;
+            if (t == null || dummy == null) return;
             if (!DummyApparels.Contains(t)) return;
             Thing moduleItem = MechUtility.Conversion(t);
+            if (moduleItem == null) return;
             foreach (Building_Storage b in LinkedStorages)
             {
                 if (!b.Accepts(moduleItem)) continue;
                 foreach (IntVec3 cell in b.slotGroup)
                 {
-                    if (StoreUtility.IsGoodStoreCell(cell, Map, moduleItem, null, Faction))
+                    if (StoreUtility.IsGoodStoreCell(cell, Map, moduleItem, null, Faction)
+                        && GenPlace.TryPlaceThing(moduleItem, cell, Map, ThingPlaceMode.Direct))
                     {
-                        GenPlace.TryPlaceThing(moduleItem, cell, Map, ThingPlaceMode.Direct);
                         return;
                     }
                 }
             }
-            GenPlace.TryPlaceThing(moduleItem, InteractionCell, Map, ThingPlaceMode.Direct);
+            // 储物架放不下时退到交互格附近，Direct 失败会让物品悬空丢失
+            if (!GenPlace.TryPlaceThing(moduleItem, InteractionCell, Map, ThingPlaceMode.Near))
+            {
+                Log.Error($"[Exosuit] {this} could not place removed module {moduleItem}.");
+            }
         }
         public void RemoveModules(SlotDef slot, bool updateNow = true)
         {
@@ -465,7 +466,13 @@ namespace Exosuit
         public void AddOrReplaceModule(Thing thing)
         {
             if (!thing.TryGetComp(out CompSuitModule comp)) return;
-            Apparel a = MechUtility.Conversion(thing) as Apparel;
+            Thing converted = MechUtility.Conversion(thing);
+            if (converted is not Apparel a)
+            {
+                // 转换结果不是穿戴物（def 配置错误），原物已被转换销毁，至少把结果留在地上
+                if (converted != null) DropModule(converted);
+                return;
+            }
             if (comp.Props.occupiedSlots.Any(slot => slot.isCoreFrame))
             {
                 //如果這個要裝上的模塊是CoreFrame，清空所有。
@@ -475,7 +482,7 @@ namespace Exosuit
                 {
                     RemoveModules(s, false);
                 }
-            DummyApparels.GetDirectlyHeldThings().TryAdd(a, false);
+            TryPutOnDummy(a);
             TryUpdateCache(true);
         }
         private void GetSupportedSlotRecur(SlotDef slotDef)
@@ -605,6 +612,11 @@ namespace Exosuit
             //F F  F NoCore
             bool pawnHasCore = selPawn.PawnWearingExosuitCore();
             bool bayHasCore = HasGearCore;
+            if (bayHasCore && !pawnHasCore && CanWearAllModules(selPawn) is { Accepted: false } wearReport)
+            {
+                yield return new(wearReport.Reason, null);
+                yield break;
+            }
             if (pawnHasCore != bayHasCore)
             {
                 yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption("EnterBuilding".Translate(this), delegate
@@ -645,7 +657,29 @@ namespace Exosuit
             {
                 return "WG_Disabled_NoCoreFrame".Translate().CapitalizeFirst();
             }
+            AcceptanceReport wearReport = CanWearAllModules(pawn);
+            if (!wearReport)
+            {
+                return wearReport;
+            }
 
+            return true;
+        }
+
+        // 驾驶员能否穿上架上全部模块：种族限制（HAR 等）、发育阶段、缺失肢体、生物编码。
+        // Wear() 遇到这些情况会直接 return，先在这里挡下，避免上机时模块悬空。
+        public AcceptanceReport CanWearAllModules(Pawn pawn)
+        {
+            if (pawn?.apparel == null) return false;
+            foreach (Apparel a in DummyModules)
+            {
+                if (a == null) continue;
+                bool biocodeBlocked = CompBiocodable.IsBiocoded(a) && !CompBiocodable.IsBiocodedFor(a, pawn);
+                if (biocodeBlocked || !ApparelUtility.HasPartsToWear(pawn, a.def) || !a.PawnCanWear(pawn, ignoreGender: true))
+                {
+                    return "WG_CannotWearModule".Translate(pawn.LabelShort, a.LabelNoParenthesisCap);
+                }
+            }
             return true;
         }
         
@@ -680,17 +714,44 @@ namespace Exosuit
         }
         public virtual void GearUp(Pawn pawn)
         {
-            if (cachePawn == null || !HasGearCore) return;
+            if (dummy == null || !HasGearCore) return;
             if (!CanGear(pawn,out var c))
             {
                 Log.Error($"Conflict Apparels {c.Item1} => {c.Item2}");
             }
-            DummyModules.ForEach(a => {
+            AcceptanceReport wearReport = CanWearAllModules(pawn);
+            if (!wearReport)
+            {
+                Messages.Message(wearReport.Reason, pawn, MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+
+            Exosuit_Core core = Core;
+            List<Apparel> worn = [];
+            foreach (Apparel a in DummyModules)
+            {
                 DummyApparels.Remove(a);
-                pawn.apparel.Wear(a, true, locked: true); 
-            });
-            Core.Notify_Equipped(pawn);
-            Core.ModuleRecache();
+                pawn.apparel.Wear(a, true, locked: true);
+                if (a.Wearer == pawn)
+                {
+                    worn.Add(a);
+                    continue;
+                }
+
+                // 预检之外的限制（其他模组的补丁）把 Wear 拦下了：整套退回假人，不让模块悬空
+                Log.Warning($"[Exosuit] {pawn} could not wear {a} from {this}; returning the whole suit to the gantry.");
+                TryPutOnDummy(a);
+                foreach (Apparel w in worn)
+                {
+                    TryPutOnDummy(w);
+                }
+                TryUpdateCache(true);
+                Messages.Message("WG_CannotWearModule".Translate(pawn.LabelShort, a.LabelNoParenthesisCap), pawn, MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+
+            core.Notify_Equipped(pawn);
+            core.ModuleRecache();
             Core = null;
             SetCacheDirty();
             PlaceShelfItemToPilot(pawn);
@@ -706,8 +767,8 @@ namespace Exosuit
                 {
                     pawn.equipment.Remove(moduleWeapon.Weapon);
                 }
-                DummyApparels.Wear(a, false, true);
-                if (a is Exosuit_Core core)Core = core;
+                // 直接放进假人的容器：Wear() 会因为假人种族/身体/发育不符而静默返回，模块就丢了
+                if (TryPutOnDummy(a) && a is Exosuit_Core core) Core = core;
             }
 
             SetCacheDirty();
@@ -715,73 +776,7 @@ namespace Exosuit
             PlaceInventoryItemToShelf(pawn);
         }
     }
-    //渲染小人的
-    public partial class Building_MaintenanceBay
-    {
-        private Pawn cachePawn;
-        public virtual Pawn Dummy
-        {
-             get
-            {
-                if (cachePawn == null)
-                {
-                    cachePawn = (Pawn)ThingMaker.MakeThing(ThingDefOf.Dummy);
-                    PawnComponentsUtility.CreateInitialComponents(cachePawn);
-                    cachePawn.story.bodyType = BodyTypeDefOf.Male;
-                    cachePawn.story.headType = HeadTypeDefOf.Stump;
-                    cachePawn.story.hairDef = HairDefOf.Bald;
-                    cachePawn.ageTracker.LockCurrentLifeStageIndex(cachePawn.def.race.lifeStageAges.Count-1);
-                    cachePawn.Name = new NameSingle(" ",false);
-                    cachePawn.gender = Gender.None;
-                    cachePawn.kindDef = PawnKindDefOf.Colonist;
-                    cachePawn.genes?.SetXenotypeDirect(XenotypeDefOf.Baseliner);
-                    cachePawn.ideo?.SetIdeo(Faction.OfPlayer.ideos?.PrimaryIdeo);
-                    pawnsInBuilding.Add(cachePawn);
-                    cachePawn.apparel.DestroyAll();
-                    cachePawn.rotationInt = Rotation.Opposite;
-                    cachePawn.drafter = new(cachePawn)
-                    {
-                        Drafted = true
-                    };
-                }
-                return cachePawn;
-            }
-        }
-        public static bool PawnInBuilding(Pawn pawn)
-        {
-            pawnsInBuilding.RemoveWhere(p => p == null || p.Destroyed);
-            return pawnsInBuilding.Contains(pawn);
-        }
-        public static HashSet<Pawn> pawnsInBuilding = [];
-
-        public override void SpawnSetup(Map map, bool respawningAfterLoad)
-        {
-            base.SpawnSetup(map, respawningAfterLoad);
-            LessonAutoActivator.TeachOpportunity(ConceptDef.Named("WG_Gantry_LinkBuilding"), OpportunityType.GoodToKnow);
-        }
-        public Pawn_ApparelTracker DummyApparels
-        {
-            get => Dummy.apparel;
-            private set {
-                value.pawn = Dummy;
-                Dummy.apparel = value;
-            }
-        }
-        public List<Apparel> DummyModules => [.. ComponentsCache.ConvertAll(c => c.parent as Apparel)];
-
-        public override void DynamicDrawPhaseAt(DrawPhase phase, Vector3 drawLoc, bool flip = false)
-        {
-            base.DynamicDrawPhaseAt(phase, drawLoc, flip);
-            if (!HasGearCore) return;
-            if (!Dummy.Drawer.renderer.renderTree.Resolved)
-            {
-                Dummy.Drawer.renderer.renderTree.EnsureInitialized(PawnRenderFlags.DrawNow);
-            }
-            //
-            
-            Dummy.Drawer.renderer.DynamicDrawPhaseAt(phase,drawLoc.WithYOffset(1f), Rotation.Opposite, true);
-        }
-    }
+    // 假人（模块穿戴者与渲染）见 Building_MaintenanceBay.Dummy.cs
 
     // 模块装卸工作队列
     public partial class Building_MaintenanceBay
@@ -1155,11 +1150,15 @@ namespace Exosuit
                 (w.moduleDefToReinstall != null && w.moduleDefToReinstall == module.def));
             
             if (!module.TryGetComp(out CompSuitModule comp)) return;
-            
-            Apparel a = MechUtility.Conversion(module) as Apparel;
-            if (a == null) return;
-            
-            DummyApparels.GetDirectlyHeldThings().TryAdd(a, false);
+
+            Thing converted = MechUtility.Conversion(module);
+            if (converted is not Apparel a)
+            {
+                if (converted != null) DropModule(converted);
+                return;
+            }
+
+            TryPutOnDummy(a);
             TryUpdateCache(true);
 
             Log.Message($"[Exosuit] 完成安装模块: {module.LabelCap}");

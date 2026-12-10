@@ -132,7 +132,11 @@ namespace Exosuit
         public void ModuleRecache()
         {
             modules.Clear();
-            modules.AddRangeWhereFast(Wearer.apparel?.WornApparel, a=>a.HasComp<CompSuitModule>());
+            // 读档或转移途中可能暂时没有穿戴者
+            if (Wearer?.apparel != null)
+            {
+                modules.AddRangeWhereFast(Wearer.apparel.WornApparel, a=>a.HasComp<CompSuitModule>());
+            }
 
             RefreshHP();
             RefreshCapacity();

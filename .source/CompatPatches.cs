@@ -42,7 +42,7 @@ namespace Exosuit
         [HarmonyPatch("DrawFaceGraphicsComp", "get_EnableDrawing")]
         static void FacialAnimationIgnoreDummy(ref bool __result,Pawn ___pawn)
         {
-            if (__result && ___pawn.def == ThingDefOf.Dummy)
+            if (__result && (___pawn.def == ThingDefOf.Dummy || GantryDummyUtility.IsFallbackDummy(___pawn)))
             {
                 __result = false;
             }

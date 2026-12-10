@@ -11,6 +11,8 @@
   <WG_RequirePilotSuit>{0} doesn't wearing a proper pilot suit for this Exosuit</WG_RequirePilotSuit>
   <WG_RequireBionic>{0} doesn't have the proper implant to pilot this Exosuit</WG_RequireBionic>
   <WG_ApparelLayerTaken>{0} refused to take off gear that does not fit in this Exosuit</WG_ApparelLayerTaken>
+  <WG_CannotWearModule>{0} cannot wear {1}: their body or race is not compatible with it.</WG_CannotWearModule>
+  <WG_ModuleDroppedFromGantry>{0} could not be stored on the gantry and was dropped nearby.</WG_ModuleDroppedFromGantry>
 
   <WG_Disabled_AlreadyHasCoreFrame>{0} already piloting</WG_Disabled_AlreadyHasCoreFrame>
   <WG_Disabled_NoCoreFrame>No frame at this gantry</WG_Disabled_NoCoreFrame>

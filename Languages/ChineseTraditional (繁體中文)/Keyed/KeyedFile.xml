@@ -9,6 +9,8 @@
   <WG_RequirePilotSuit>{0}沒有穿著必要的駕駛服。</WG_RequirePilotSuit>
   <WG_RequireBionic>{0}沒有安裝必要的植入物。</WG_RequireBionic>
   <WG_ApparelLayerTaken>{0}拒絕脫下不相容於框架的裝備。</WG_ApparelLayerTaken>
+  <WG_CannotWearModule>{0}無法穿戴{1}：身體或種族與此模塊不相容。</WG_CannotWearModule>
+  <WG_ModuleDroppedFromGantry>{0}無法存放到龍門架上，已放在附近。</WG_ModuleDroppedFromGantry>
   
   <WG_Disabled_AlreadyHasCoreFrame>{0}正在駕駛框架.</WG_Disabled_AlreadyHasCoreFrame>
   <WG_Disabled_NoCoreFrame>整備架上沒有框架.</WG_Disabled_NoCoreFrame>

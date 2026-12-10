@@ -19,11 +19,12 @@ namespace Exosuit
         public static void AdjustParms_Patch(ref PawnDrawParms parms)
         {
             if (parms.pawn == null) return;
-            /*if (Building_MaintenanceBay.PawnInBuilding(parms.pawn))
+            // 假人种族被其他模组改坏、退回 Human 生成时，用的是原版人形渲染树，需要藏起身体和头
+            if (GantryDummyUtility.IsFallbackDummy(parms.pawn))
             {
                 parms.skipFlags |= MiscDefOf.Head | MiscDefOf.Body;
                 return;
-            }*/
+            }
             if (!parms.flags.HasFlag(PawnRenderFlags.StylingStation) 
                 || !parms.pawn.PawnWearingExosuitCore()) return;
             if (Find.WindowStack.currentlyDrawnWindow is not Dialog_StylingStation)

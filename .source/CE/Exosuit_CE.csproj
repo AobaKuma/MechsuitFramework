@@ -6,7 +6,11 @@
       net10.0  → RimWorld 1.7（.NET 10 / Waylith / Harmony 3）    → 1.7/CE/Assemblies，并定义 RW_1_7
     1.7 不能沿用 net472 的 Exosuit_CE.dll：它对 1.7 版 Exosuit.dll 中接口类型的引用无法解析（TypeLoadException），
     游戏会把整个程序集判为不可用，CE 相关的 Def 全部加载失败。
-    CE 目前只有 .NET Framework 版，两个目标都引用同一份 CombatExtended.dll；1.7 下由游戏的兼容层加载。
+    CE 两个版本分开引用：
+      net472  → 1.6 版 CE（.NET Framework），沿用 Fortified 源码目录里的那一份；
+      net10.0 → 1.7 版 CE 17.0（https://combatextended.lp-programming.com/CombatExtended-latest.zip），
+                它本身已是 .NET 10 并直接引用 UnityStubs，参考用的副本放在 lib/1.7/（.source 不会上传工坊）。
+                更新 CE 时把新的 CombatExtended.dll 覆盖到 lib/1.7/ 后重新编译，或用 -p:CE17Dll=<路径> 覆盖。
     游戏装在别处时用 -p:RimWorldDir=<游戏目录>\ 覆盖。
   -->
   <PropertyGroup>
@@ -23,6 +27,8 @@
     <RootNamespace>Exosuit.CE</RootNamespace>
     <AssemblyName>Exosuit_CE</AssemblyName>
     <RimWorldDir Condition="'$(RimWorldDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\..\</RimWorldDir>
+    <CE16Dll Condition="'$(CE16Dll)' == ''">$(MSBuildThisFileDirectory)..\..\..\_Fortified-Framework\_Sources\CombatExtended.dll</CE16Dll>
+    <CE17Dll Condition="'$(CE17Dll)' == ''">$(MSBuildThisFileDirectory)lib\1.7\CombatExtended.dll</CE17Dll>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(TargetFramework)' == 'net472'">
@@ -48,9 +54,17 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- 引用 CE DLL（不复制到输出，由 CE 模组自身提供） -->
+    <!--
+      lib/ 只放参考用 DLL。SDK 默认会把目录下所有文件收进 None 项，而 MSBuild 解析引用时
+      {CandidateAssemblyFiles} 排在 HintPath 之前，不排除的话 net472 也会拿到 lib/1.7 的 .NET 10 版 CE。
+    -->
+    <None Remove="lib\**" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
+    <!-- 引用 1.6 版 CE DLL（不复制到输出，由 CE 模组自身提供） -->
     <Reference Include="CombatExtended">
-      <HintPath>..\..\..\_Fortified-Framework\_Sources\CombatExtended.dll</HintPath>
+      <HintPath>$(CE16Dll)</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>
@@ -88,10 +102,13 @@
       <Private>false</Private>
     </Reference>
     <!--
-      CE API 用到的 Unity 类型记在 UnityEngine.CoreModule 名下，编译时由 Fortified 的转发程序集映射到 UnityStubs
-      （说明见该项目）。只供编译使用，不会复制到输出文件夹。
+      引用 1.7 版 CE 17.0（.NET 10）。它的 Unity 类型直接来自 UnityStubs，
+      不再需要 Fortified 的 UnityCoreModuleFacade 转发程序集。
     -->
-    <ProjectReference Include="..\..\..\_Fortified-Framework\_Sources\UnityCoreModuleFacade\UnityCoreModuleFacade.csproj" Private="false" />
+    <Reference Include="CombatExtended">
+      <HintPath>$(CE17Dll)</HintPath>
+      <Private>false</Private>
+    </Reference>
   </ItemGroup>
 
   <ItemGroup>

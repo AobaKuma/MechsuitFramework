@@ -51,6 +51,12 @@ namespace Exosuit
                 Log.Error("Bay have no Gear but chosen as target!");
                 return false;
             }
+            AcceptanceReport wearReport = Bay.CanWearAllModules(pawn);
+            if (!wearReport)
+            {
+                Messages.Message(wearReport.Reason, pawn, MessageTypeDefOf.RejectInput, false);
+                return false;
+            }
 
             if (Bay.Core.Extesnsion is ExosuitExt mod and not null)
             {
