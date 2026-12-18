@@ -1022,12 +1022,18 @@ namespace Exosuit
             return null;
         }
 
+        // 核心框架可以使用各自的核心槽位（空龙门架的界面用的是通用的 Core），但位置是同一个
+        private static bool IsSameSlotPosition(SlotDef a, SlotDef b)
+        {
+            return a == b || (a != null && b != null && a.isCoreFrame && b.isCoreFrame);
+        }
+
         // 获取指定槽位的待安装模块（用于 UI 预览）
         public Thing GetPendingInstallForSlot(SlotDef slot)
         {
             if (slot == null) return null;
             var work = pendingModuleWork.FirstOrDefault(w => 
-                w.targetSlot == slot && (w.moduleToInstall != null || w.moduleDefToReinstall != null));
+                IsSameSlotPosition(w.targetSlot, slot) && (w.moduleToInstall != null || w.moduleDefToReinstall != null));
             
             if (work == null) return null;
             
@@ -1274,12 +1280,23 @@ namespace Exosuit
         // 取消指定槽位的所有请求
         public void CancelPendingWork(SlotDef slot)
         {
+            // 核心的拆除和更换会连带其他槽位，要整组取消
+            if (slot != null && slot.isCoreFrame)
+            {
+                CancelAllCoreWork();
+                return;
+            }
             pendingModuleWork.RemoveAll(w => w.targetSlot == slot);
         }
 
         // 取消安装请求（通过模块）
         public void CancelPendingInstall(Thing module)
         {
+            if (pendingModuleWork.Any(w => w.moduleToInstall == module && w.targetSlot != null && w.targetSlot.isCoreFrame))
+            {
+                CancelAllCoreWork();
+                return;
+            }
             pendingModuleWork.RemoveAll(w => w.moduleToInstall == module);
         }
 
@@ -1408,7 +1425,7 @@ namespace Exosuit
         // 检查槽位是否有待处理的工作（安装或卸载）
         public bool IsSlotPendingWork(SlotDef slot)
         {
-            return pendingModuleWork.Any(w => w.targetSlot == slot);
+            return pendingModuleWork.Any(w => IsSameSlotPosition(w.targetSlot, slot));
         }
 
         // 检查是否正在进行核心替换工作

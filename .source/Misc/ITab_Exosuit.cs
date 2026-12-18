@@ -421,9 +421,7 @@ namespace Exosuit
                     
                 }
                 if (disabled) return;
-                Texture2D icon = hasThing && slot != null ? new CachedTexture(OccupiedSlots[slot].def.graphicData.texPath).Texture : EmptySlotIcon;
-
-                GizmoInteraction(gizmoRect, icon, slot);
+                GizmoInteraction(gizmoRect, slot);
                 if (slot == null) return;
                 Widgets.DrawHighlightIfMouseover(gizmoRect);
                 
@@ -501,12 +499,20 @@ namespace Exosuit
             
             // 获取装甲的 ThingDef (Get armored)
             ThingDef apparelDef = comp.Props.EquipedThingDef;
-            if (apparelDef?.graphicData?.texPath == null) return;
+            Texture tex = ModulePreviewTexture(apparelDef);
+            if (tex == null) return;
             
             GUI.color = new Color(module.DrawColor.r, module.DrawColor.g, module.DrawColor.b, 0.4f);
-            Texture2D tex = new CachedTexture(apparelDef.graphicData.texPath).Texture;
             GUI.DrawTexture(rect, tex);
             GUI.color = Color.white;
+        }
+
+        // 模块预览贴图。四方向贴图的 texPath 不是单张图片，要取朝南的那张
+        public static Texture ModulePreviewTexture(ThingDef apparelDef)
+        {
+            if (apparelDef == null) return null;
+            if (apparelDef.graphicData?.Graphic?.MatSouth?.mainTexture is Texture tex && tex != BaseContent.BadTex) return tex;
+            return apparelDef.uiIcon;
         }
         
         // 绘制待卸载的覆盖层 (Draw the overlay to be unloaded)
@@ -535,7 +541,7 @@ namespace Exosuit
             var hColor = healthPerc < 0.3f ? Color.red : healthPerc < 0.7f ? Color.yellow : Color.green;
             Widgets.DrawBoxSolid(bar, hColor);
         }
-        private void GizmoInteraction(Rect rect, Texture2D icon, SlotDef slot)
+        private void GizmoInteraction(Rect rect, SlotDef slot)
         {
             if (slot != null &&  OccupiedSlots.TryGetValue(slot, out var t))
             {
