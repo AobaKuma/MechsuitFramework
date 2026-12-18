@@ -39,6 +39,32 @@
 		</parts>
 	</StatDef>
 
+	<!-- 登机／下机的基础时间（tick），写在核心框架上；龙门架与情境倍率见 MechUtility.GetBoardingTicks -->
+	<StatDef>
+		<defName>MF_BoardingTicks</defName>
+		<label>boarding time</label>
+		<description>Base time it takes a pilot to get into or out of this frame at a gantry, before the gantry's work speed and other factors.</description>
+		<category>Apparel</category>
+		<defaultBaseValue>200</defaultBaseValue>
+		<minValue>1</minValue>
+		<toStringStyle>Integer</toStringStyle>
+		<formatString>{0} ticks</formatString>
+		<showIfUndefined>false</showIfUndefined>
+		<displayPriorityInCategory>57</displayPriorityInCategory>
+	</StatDef>
+
+	<!-- 驾驶员的登机速度倍率，给义肢、特性等使用 -->
+	<StatDef>
+		<defName>MF_PilotBoardingSpeed</defName>
+		<label>exosuit boarding speed</label>
+		<description>How fast this person gets into or out of an exosuit.</description>
+		<category>PawnMisc</category>
+		<defaultBaseValue>1</defaultBaseValue>
+		<minValue>0.1</minValue>
+		<toStringStyle>PercentZero</toStringStyle>
+		<showIfUndefined>false</showIfUndefined>
+	</StatDef>
+
 	<StatDef>
 		<defName>ExosuitMoveSpeed</defName>
 		<label>Exosuit move speed</label>

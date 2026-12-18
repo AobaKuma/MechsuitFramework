@@ -34,4 +34,7 @@
   <WG_RemoveModuleAtGantry.reportString>removing module from TargetA.</WG_RemoveModuleAtGantry.reportString>
   <WG_ClearAmmoBackpack.reportString>unloading ammo backpack.</WG_ClearAmmoBackpack.reportString>
   
+
+  <WG_DockAtGantry.reportString>docked at gantry</WG_DockAtGantry.reportString>
+
 </LanguageData>

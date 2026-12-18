@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- EN: unmanned frame -->
+  <MF_ExosuitDrone.label>無人機體</MF_ExosuitDrone.label>
+
+  <!-- EN: An exosuit frame operating without a pilot, run by an AI core or a remote receiver. -->
+  <MF_ExosuitDrone.description>沒有駕駛員的外骨骼機體，由 AI 核心或遠端接收器操作。</MF_ExosuitDrone.description>
+
+  <!-- EN: left fist -->
+  <MF_ExosuitDrone.tools.left_fist.label>左拳</MF_ExosuitDrone.tools.left_fist.label>
+
+  <!-- EN: fist -->
+  <MF_ExosuitDrone.tools.left_fist.labelNoLocation>拳</MF_ExosuitDrone.tools.left_fist.labelNoLocation>
+
+  <!-- EN: right fist -->
+  <MF_ExosuitDrone.tools.right_fist.label>右拳</MF_ExosuitDrone.tools.right_fist.label>
+
+  <!-- EN: fist -->
+  <MF_ExosuitDrone.tools.right_fist.labelNoLocation>拳</MF_ExosuitDrone.tools.right_fist.labelNoLocation>
+
+</LanguageData>

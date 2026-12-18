@@ -28,6 +28,8 @@ namespace Exosuit
 
         /// <summary>耐久用盡的判定下限。</summary>
         protected virtual int DepletionFloor => 1;
+        /// <summary>可脫離模塊不會進入完全損壞，傷害分配停在用盡下限（§7.1）。</summary>
+        public override int DamageFloor => Mathf.Max(1, DepletionFloor);
 
         /// <summary>僅在穿戴於裝備核心的 Pawn 身上時允許脫離。</summary>
         protected bool CanEject => parent is Apparel { Wearer: not null } a && a.Wearer.HasCore(out _);

@@ -70,9 +70,9 @@ namespace Exosuit.CE
         // 获取有有啥用啥槽位的弹药背包
         private CompAmmoBackpack GetWildcardBackpack(Building_MaintenanceBay bay)
         {
-            if (bay?.Dummy?.apparel == null) return null;
+            if (bay?.MaintenanceSubject?.apparel == null) return null;
             
-            foreach (var apparel in bay.Dummy.apparel.WornApparel)
+            foreach (var apparel in bay.MaintenanceSubject.apparel.WornApparel)
             {
                 if (apparel is not ThingWithComps twc) continue;
                 

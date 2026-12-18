@@ -44,6 +44,13 @@
     </JobDef>
 
     <JobDef>
+        <defName>WG_DockAtGantry</defName>
+        <driverClass>Exosuit.JobDriver_DockAtGantry</driverClass>
+        <reportString>docking at TargetA</reportString>
+        <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+    </JobDef>
+
+    <JobDef>
         <defName>WG_DisassembleWalkerCore</defName>
         <driverClass>Exosuit.JobDriver_DisassembleWalkerCore</driverClass>
         <reportString>disassembling</reportString>

@@ -15,6 +15,7 @@ namespace Exosuit
         protected Thing Target => job.GetTarget(TargetIndex.A).Thing;
         public override bool TryMakePreToilReservations(bool errorOnFailed)
         {
+            if (Target is Pawn living && !living.CanGearOff()) return false;
             return this.pawn.Reserve(Target, this.job, errorOnFailed: errorOnFailed);
         }
 

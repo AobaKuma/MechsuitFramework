@@ -1,4 +1,4 @@
-using RimWorld;
+﻿using RimWorld;
 using Verse;
 
 namespace Exosuit
@@ -79,8 +79,8 @@ namespace Exosuit
             get
             {
                 if (TargetBay == null) return false;
-                if (!TargetBay.HasGearCore) return false;
-                return TargetBay.Core.Damaged;
+                // 对接中的驾驶员也算（§2.2）；完全损坏的模块由 NeedRepair 排除
+                return TargetBay.SubjectDamaged;
             }
         }
 
@@ -192,7 +192,7 @@ namespace Exosuit
                 return baseStr + "\n" + "WG_AutoRepair_NoTarget".Translate();
             }
             
-            if (!TargetBay.HasGearCore)
+            if (TargetBay.SubjectCore == null)
             {
                 return baseStr + "\n" + "WG_AutoRepair_NoCore".Translate();
             }

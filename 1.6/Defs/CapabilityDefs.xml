@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 模块能力（UpdatePlan §2.1）。写在核心框架的 CompProperties_ExosuitModule.capabilities 或 ExosuitExt.grantedCapabilities。 -->
+
+  <!-- 永久锁定：上机后就不能下机。旧字段 ExosuitExt.CanGearOff=false 等同挂上这个能力。
+       参数（强制分离的工作量、失败机率等）用 <li Class="Exosuit.CapabilityProps_PermanentLink">，不填就用默认值。 -->
+  <Exosuit.ModuleCapabilityDef>
+    <defName>MF_Cap_PermanentLink</defName>
+    <label>permanent link</label>
+    <description>The pilot is sealed inside the frame for good. Every way of getting out is blocked; the pilot can still dock at a gantry for repairs, treatment and surgery.</description>
+    <workerClass>Exosuit.CapabilityWorker_PermanentLink</workerClass>
+    <persistsWhenWrecked>true</persistsWhenWrecked>
+  </Exosuit.ModuleCapabilityDef>
+
+  <!-- 随地上下机：驾驶员可以在野外离开机体。参数用 <li Class="Exosuit.CapabilityProps_FieldBoarding">；同时带永久锁定时以永久锁定为准。 -->
+  <Exosuit.ModuleCapabilityDef>
+    <defName>MF_Cap_FieldBoarding</defName>
+    <label>field boarding</label>
+    <description>The pilot can get out of the frame anywhere there is room for it, leave it standing, and board it again later without a gantry.</description>
+    <workerClass>Exosuit.CapabilityWorker_FieldBoarding</workerClass>
+  </Exosuit.ModuleCapabilityDef>
+
+  <!-- 行动辅助：机体代替驾驶员不能动的肢体，缺肢也能穿；无法行动的人由搬运者或医生送上机。
+       参数用 <li Class="Exosuit.CapabilityProps_MobilityAssist">：
+         <capacityFloors><Moving>0.6</Moving><Manipulation>0.5</Manipulation></capacityFloors>
+         <assistedBoardingFactor>1.5</assistedBoardingFactor>
+       意识、呼吸等维生能力不能设下限。 -->
+  <Exosuit.ModuleCapabilityDef>
+    <defName>MF_Cap_MobilityAssist</defName>
+    <label>mobility assist</label>
+    <description>The frame stands in for limbs that no longer work. A pilot who cannot walk can move and work while wearing it, and missing limbs do not stop them from wearing it. Haulers and doctors can carry someone who cannot move to the gantry and put them aboard.</description>
+    <workerClass>Exosuit.CapabilityWorker_MobilityAssist</workerClass>
+  </Exosuit.ModuleCapabilityDef>
+</Defs>

@@ -77,6 +77,8 @@ namespace Exosuit
         }
         public override IEnumerable<Gizmo> CompGetWornGizmosExtra()
         {
+            // 完全损坏的模块武器停用（§7.1）
+            if (parent.IsWreckedModule()) yield break;
             bool NoModuleWeapon = Parent.Wearer.equipment.Primary == null || !Parent.Wearer.equipment.Primary.TryGetComp<CompApparelForcedWeapon>(out var _);
             var wearer = Parent.Wearer;
             var command = new CommandActionWithOptions()
@@ -99,7 +101,7 @@ namespace Exosuit
                     /*Log.Message(Weapon);
                     Log.Message(Weapon.holdingOwner?.ToString() ?? "No Owner");*/
                     if (wearer.equipment.Primary != null)
-                        wearer.equipment.TryTransferEquipmentToContainer(wearer.equipment.Primary, wearer.inventory.innerContainer);
+                        MechUtility.PutAwayPrimary(wearer);
                     if (Weapon.holdingOwner == null)
                     {
                         Weapon.DeSpawnOrDeselect();

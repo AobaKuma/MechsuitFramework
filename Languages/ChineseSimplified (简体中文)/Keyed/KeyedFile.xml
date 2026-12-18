@@ -159,4 +159,252 @@
 
   <MF_ModuleEjected>{0}耐久用尽，已从{1}的外骨骼上脱离抛出。</MF_ModuleEjected>
 
+  <!-- 模块能力（UpdatePlan §2.1） -->
+  <MF_Capabilities>机体能力</MF_Capabilities>
+  <MF_Capabilities_Desc>这台机体的模块提供的特殊能力。能力主要来自核心框架，更换核心就会更换能力。</MF_Capabilities_Desc>
+  <MF_Cap_PermanentLink_CannotGearOff>{0}与机体永久连接，无法下机。</MF_Cap_PermanentLink_CannotGearOff>
+  <MF_Cap_PermanentLink_Confirm>这台机体会与驾驶员永久连接。{0}登机后将无法再离开机体，只能在整备架上对接接受整备、治疗与手术。
+
+确定要让{0}登机吗？</MF_Cap_PermanentLink_Confirm>
+
+  <!-- 整备架功能与对接（UpdatePlan §2.2、§2.5） -->
+  <MF_BayFeatures>支持：{0}</MF_BayFeatures>
+  <MF_BayFeature_Repair>修理</MF_BayFeature_Repair>
+  <MF_BayFeature_Load>装弹</MF_BayFeature_Load>
+  <MF_BayFeature_Dock>对接</MF_BayFeature_Dock>
+  <MF_BayFeature_Treat>治疗</MF_BayFeature_Treat>
+  <MF_DockedPilot>对接中：{0}</MF_DockedPilot>
+  <MF_DockAtGantry>对接整备（不下机）</MF_DockAtGantry>
+  <MF_DockedReport>在{0}对接中</MF_DockedReport>
+  <MF_Dock_NotSupported>这座整备架不能对接</MF_Dock_NotSupported>
+  <MF_Dock_NotPiloting>只有穿着机体的驾驶员能对接</MF_Dock_NotPiloting>
+  <MF_Undock>解除对接</MF_Undock>
+  <MF_Undock_Desc>让{0}离开整备架。对接中的驾驶员不必下机就能接受修理、装弹、治疗与手术。</MF_Undock_Desc>
+
+  <!-- Mod 设置（UpdatePlan §2.4） -->
+  <MF_Settings_Category>外骨骼框架</MF_Settings_Category>
+  <MF_Settings_Tab_Docking>停机与登机</MF_Settings_Tab_Docking>
+  <MF_Settings_AutoUndock>整备完成后自动解除对接</MF_Settings_AutoUndock>
+  <MF_Settings_AutoUndock_Desc>开启时，对接中的驾驶员在修理、装弹、治疗和手术都完成后会自动离开整备架。关闭时会一直待在整备架上，直到被征召或下达其他命令。</MF_Settings_AutoUndock_Desc>
+  <MF_Settings_AutoDockTreatment>受伤时自动对接治疗</MF_Settings_AutoDockTreatment>
+  <MF_Settings_AutoDockTreatment_Desc>开启时，穿着机体的殖民者需要包扎或动手术时，会自己走到最近能治疗的整备架对接，不用下机。已包扎、只需要休养的伤不会触发。关闭时要手动下令对接。</MF_Settings_AutoDockTreatment_Desc>
+  <MF_Settings_MultiplayerNote>多人游戏时，所有玩家的设置必须一致。</MF_Settings_MultiplayerNote>
+
+  <!-- P1 战损：护甲平衡、模块完全损坏、瘫痪机体与缴获 -->
+  <MF_Settings_Tab_Combat>战斗平衡</MF_Settings_Tab_Combat>
+  <MF_Settings_Tab_Damage>损毁与缴获</MF_Settings_Tab_Damage>
+  <MF_Settings_Combat_Intro>决定机体结构值怎么吸收伤害。默认的“均衡”会让机体在战斗中真的掉结构值，驾驶员也可能被打穿；从旧版更新的存档会明显变脆，想保持旧手感请点“回到框架原始”。</MF_Settings_Combat_Intro>
+  <MF_Settings_Combat_CEActive>检测到 Combat Extended：护甲由 CE 计算，这一页的护甲设置不会生效。</MF_Settings_Combat_CEActive>
+  <MF_ArmorMode_Balanced>均衡（默认）</MF_ArmorMode_Balanced>
+  <MF_ArmorMode_Balanced_Desc>护甲先打折再计算，完全偏转有上限，每次命中至少磨损一点结构值。结构值越低，驾驶员越容易被打穿；钝击和爆炸会有一部分传给驾驶员。</MF_ArmorMode_Balanced_Desc>
+  <MF_ArmorMode_Original>框架原始</MF_ArmorMode_Original>
+  <MF_ArmorMode_Original_Desc>旧版规则：直接使用原版护甲公式，高护甲的机体几乎不掉结构值；结构值低于门槛后，每次命中才有 25% 概率打到驾驶员。</MF_ArmorMode_Original_Desc>
+  <MF_Settings_ArmorEffectiveness>护甲有效系数：{0}</MF_Settings_ArmorEffectiveness>
+  <MF_Settings_ArmorEffectiveness_Desc>计算前先乘到机体护甲上。数值越低，机体越容易受损。</MF_Settings_ArmorEffectiveness_Desc>
+  <MF_Settings_MaxDeflect>完全偏转上限：{0}</MF_Settings_MaxDeflect>
+  <MF_Settings_MaxDeflect_Desc>一次命中完全不受伤的最高概率，避免高护甲的机体变成无敌。</MF_Settings_MaxDeflect_Desc>
+  <MF_Settings_MinWear>最低结构损耗：{0}</MF_Settings_MinWear>
+  <MF_Settings_MinWear_Desc>就算被偏转，结构值仍至少扣掉原始伤害的这个比例。</MF_Settings_MinWear_Desc>
+  <MF_Settings_PilotPenetration>驾驶员穿透上限：{0}</MF_Settings_PilotPenetration>
+  <MF_Settings_PilotPenetration_Desc>命中直接打到驾驶员的概率，随结构值下降而线性上升：满血时 0%，归零时达到这个值。开放式机体在低结构值时仍保留原本 25% 的保底概率。</MF_Settings_PilotPenetration_Desc>
+  <MF_Settings_ImpactTransfer>冲击传导：{0}</MF_Settings_ImpactTransfer>
+  <MF_Settings_ImpactTransfer_Desc>钝击和爆炸被机体吸收后，这个比例的伤害会以钝击传给驾驶员。</MF_Settings_ImpactTransfer_Desc>
+  <MF_Settings_StructureMultiplier>结构值倍率：{0}</MF_Settings_StructureMultiplier>
+  <MF_Settings_StructureMultiplier_Desc>乘在每个模块的结构值上限上，两种护甲模式都适用。调整后，游戏中的机体会按比例换算，不会因此扣血或补血。</MF_Settings_StructureMultiplier_Desc>
+  <MF_Settings_ResetOriginal>回到框架原始</MF_Settings_ResetOriginal>
+  <MF_Settings_ResetBalanced>恢复均衡默认值</MF_Settings_ResetBalanced>
+  <MF_Settings_PreviewTitle>预览：一次命中的结果概率（无伤 / 减半 / 全伤）与期望结构伤害</MF_Settings_PreviewTitle>
+  <MF_Preview_Armor>护甲</MF_Preview_Armor>
+  <MF_Preview_AP>穿甲</MF_Preview_AP>
+  <MF_Preview_Original>原始</MF_Preview_Original>
+  <MF_Preview_Balanced>均衡</MF_Preview_Balanced>
+  <MF_Preview_Odds>概率</MF_Preview_Odds>
+  <MF_Preview_Expected>期望伤害</MF_Preview_Expected>
+  <MF_Preview_Legend>期望伤害以原始伤害的百分比表示，均衡模式已计入最低结构损耗。开发模式的“Simulate armor model”可以实际模拟验证。</MF_Preview_Legend>
+  <MF_Settings_EnableWreck>模块完全损坏</MF_Settings_EnableWreck>
+  <MF_Settings_EnableWreck_Desc>开启时，模块结构值可以被打到 0，进入完全损坏：失去所有功能、不能修理，只能拆下回收部分原料。关闭时保持旧规则，每个模块至少保留 1 点结构值。</MF_Settings_EnableWreck_Desc>
+  <MF_Settings_CoreZero>核心归零时：</MF_Settings_CoreZero>
+  <MF_CoreZero_Disable>瘫痪（默认）</MF_CoreZero_Disable>
+  <MF_CoreZero_Disable_Desc>驾驶员被弹出，机体变成可以拖回整备架的瘫痪机体。只有过量伤害才会直接击毁。</MF_CoreZero_Disable_Desc>
+  <MF_CoreZero_Destroy>直接击毁</MF_CoreZero_Destroy>
+  <MF_CoreZero_Destroy_Desc>旧行为：机体爆炸并留下残骸。</MF_CoreZero_Destroy_Desc>
+  <MF_Settings_Overkill>过量伤害门槛：{0}</MF_Settings_Overkill>
+  <MF_Settings_Overkill_Desc>让核心归零的那一击，超出核心剩余结构值的部分达到核心上限的这个比例时，机体直接被击毁而不是瘫痪。</MF_Settings_Overkill_Desc>
+  <MF_Settings_EnemyCapture>敌方瘫痪机体：</MF_Settings_EnemyCapture>
+  <MF_EnemyCapture_Forbidden>禁止拖回</MF_EnemyCapture_Forbidden>
+  <MF_EnemyCapture_Forbidden_Desc>敌方瘫痪机体只能原地拆解回收。</MF_EnemyCapture_Forbidden_Desc>
+  <MF_EnemyCapture_HackRequired>需要破解（默认）</MF_EnemyCapture_HackRequired>
+  <MF_EnemyCapture_HackRequired_Desc>可以拖回整备架，但要先完成破解才能使用或拆下模块。破解完成时，每个完好的模块都有概率自毁。</MF_EnemyCapture_HackRequired_Desc>
+  <MF_EnemyCapture_Free>直接可用</MF_EnemyCapture_Free>
+  <MF_EnemyCapture_Free_Desc>和我方瘫痪机体相同。</MF_EnemyCapture_Free_Desc>
+  <MF_Settings_SelfDestruct>破解自毁概率：{0}</MF_Settings_SelfDestruct>
+  <MF_Settings_SelfDestruct_Desc>破解完成时，每个完好的模块各掷一次，掷中的直接变成完全损坏。</MF_Settings_SelfDestruct_Desc>
+  <MF_ModuleWreckedMessage>{0}的{1}完全损坏了。</MF_ModuleWreckedMessage>
+  <MF_FrameDisabledMessage>{0}的机体核心被击毁，机体已瘫痪，可以拖回整备架。</MF_FrameDisabledMessage>
+  <MF_FrameDisabledLockedMessage>{0}的机体核心被击毁，驾驶员被困在瘫痪的机体里。</MF_FrameDisabledLockedMessage>
+  <MF_ModuleWrecked_Inspect>完全损坏：无法运作，也不能修理，只能拆除回收。</MF_ModuleWrecked_Inspect>
+  <MF_WreckedLabel>{0}（完全损坏）</MF_WreckedLabel>
+  <MF_ModuleWreckedStatus>完全损坏</MF_ModuleWreckedStatus>
+  <MF_PendingSalvage>待回收</MF_PendingSalvage>
+  <MF_RequestSalvage>拆除回收：{0}（预计 {1}）</MF_RequestSalvage>
+  <MF_Salvage_Nothing>没有可回收的原料</MF_Salvage_Nothing>
+  <MF_DisabledFrame_Label>瘫痪的{0}</MF_DisabledFrame_Label>
+  <MF_DisabledFrame_Modules>模块：{0} 个（完全损坏 {1} 个）</MF_DisabledFrame_Modules>
+  <MF_DisabledFrame_Mass>总质量：{0}</MF_DisabledFrame_Mass>
+  <MF_DisabledFrame_Origin>原属派系：{0}</MF_DisabledFrame_Origin>
+  <MF_DisabledFrame_NoFaction>无</MF_DisabledFrame_NoFaction>
+  <MF_HaulFrameToGantry>拖回整备架</MF_HaulFrameToGantry>
+  <MF_NoGantryForFrame>没有能收容瘫痪机体的空整备架</MF_NoGantryForFrame>
+  <MF_SalvageFrameInPlace>原地拆解回收</MF_SalvageFrameInPlace>
+  <MF_Frame_CaptureForbidden>设置禁止拖回敌方机体</MF_Frame_CaptureForbidden>
+  <MF_FrameDelivered>瘫痪机体已送上{0}。</MF_FrameDelivered>
+  <MF_FrameDelivered_Locked>敌方机体已送上{0}，必须先破解才能使用或拆下模块。</MF_FrameDelivered_Locked>
+  <MF_HackComplete>{0}上的敌方机体已破解，{1} 个模块自毁。</MF_HackComplete>
+  <MF_Bay_HackLocked>敌方锁定：需要先破解</MF_Bay_HackLocked>
+  <MF_Bay_HackLocked_Inspect>敌方锁定（{0}），破解进度 {1}</MF_Bay_HackLocked_Inspect>
+  <MF_Bay_CoreWrecked>核心完全损坏：更换核心或全部拆除</MF_Bay_CoreWrecked>
+  <MF_AbandonCapture>放弃缴获</MF_AbandonCapture>
+  <MF_AbandonCapture_Desc>把整台敌方机体放回地上，之后只能原地拆解回收。</MF_AbandonCapture_Desc>
+  <MF_AbandonCapture_Confirm>放弃破解并把机体放回地上？之后只能原地拆解回收。</MF_AbandonCapture_Confirm>
+  <MF_DismantleAll>全部拆除</MF_DismantleAll>
+  <MF_DismantleAll_Desc>拆下架上所有模块：完好的转回物品，完全损坏的回收原料。</MF_DismantleAll_Desc>
+  <MF_DismantleAll_Pending>已有待处理的模块工作</MF_DismantleAll_Pending>
+
+  <!-- P2 上下机：原地下机、强制分离、对接时更换模块 -->
+  <MF_FieldDismount>原地下机</MF_FieldDismount>
+  <MF_FieldDismount_Desc>在原地离开机体，并让机体停在野外。附近需要 3×3 的空地，鼠标停在按钮上会显示停放位置。\n\n停放的机体可以当掩体，但也会受到攻击，没有人看守时还可能被敌人开走。之后可以像在整备架上一样重新登机。</MF_FieldDismount_Desc>
+  <MF_FieldDismount_NotSupported>这台机体只能在整备架上下机</MF_FieldDismount_NotSupported>
+  <MF_FieldDismount_NoSpace>附近没有 3×3 的空地</MF_FieldDismount_NoSpace>
+  <MF_FieldDock_Lock>上锁</MF_FieldDock_Lock>
+  <MF_FieldDock_Lock_Desc>锁上停放的机体。敌人要先破解才能登机，需要一般登机时间的 {0} 倍。我方人员不受影响。</MF_FieldDock_Lock_Desc>
+  <MF_FieldDock_Locked_Inspect>已上锁</MF_FieldDock_Locked_Inspect>
+  <MF_FieldDock_LockBroken>{0}的锁已被破解。</MF_FieldDock_LockBroken>
+  <MF_FieldDock_BeingHacked>{0}正在破解{1}的锁！</MF_FieldDock_BeingHacked>
+  <MF_FieldDock_BeingSeized>{0}正在登上{1}！</MF_FieldDock_BeingSeized>
+  <MF_FieldDock_Seized_Label>机体被夺走</MF_FieldDock_Seized_Label>
+  <MF_FieldDock_Seized_Text>{2}的{0}登上了停放在野外的{1}，并取得了控制权。\n\n击倒驾驶员就能夺回机体。</MF_FieldDock_Seized_Text>
+  <MF_ParkedFrameDisabledMessage>停放中的{0}核心被击毁并彻底瘫痪。</MF_ParkedFrameDisabledMessage>
+  <MF_ParkedFrameDestroyedMessage>停放中的{0}被击毁了。</MF_ParkedFrameDestroyedMessage>
+  <MF_Cap_PermanentLink_ConfirmForever>驾驶员将永久嵌入这台机体的驾驶舱，而且无法强制分离。{0}登机后，只有死亡或机体被击毁才能离开。\n\n确定要让{0}登机吗？</MF_Cap_PermanentLink_ConfirmForever>
+  <MF_ForcedSeparation>强制分离</MF_ForcedSeparation>
+  <MF_ForcedSeparation_StatDesc>对接在整备架上时，医生能不能切开驾驶舱把驾驶员救出来。</MF_ForcedSeparation_StatDesc>
+  <MF_ForcedSeparation_Desc>让医生切开驾驶舱，把{0}从机体里分离出来。模块会留在整备架上。{0}会留下后遗症；如果失败，{0}会受伤，而且要重新来过。</MF_ForcedSeparation_Desc>
+  <MF_ForcedSeparation_Confirm>医生会切开驾驶舱，把{0}从机体里分离出来。{0}会有数天的后遗症，心情也会变差。如果失败，{0}会受伤，需要重新下令。</MF_ForcedSeparation_Confirm>
+  <MF_ForcedSeparation_Chance>医术最好的{0}在这座整备架上的失败概率是 {1}。</MF_ForcedSeparation_Chance>
+  <MF_ForcedSeparation_NoDoctor>目前没有其他能执行的殖民者。</MF_ForcedSeparation_NoDoctor>
+  <MF_Separation_NotDocked>驾驶员必须先对接</MF_Separation_NotDocked>
+  <MF_Separation_NotSupported>这座整备架不能进行强制分离</MF_Separation_NotSupported>
+  <MF_Separation_Forbidden>这台机体无法强制分离</MF_Separation_Forbidden>
+  <MF_Separation_Pending>强制分离进度：{0}</MF_Separation_Pending>
+  <MF_Separation_Cancel>取消强制分离</MF_Separation_Cancel>
+  <MF_Separation_Cancel_Desc>取消强制分离。已经对{0}进行的工作会作废。</MF_Separation_Cancel_Desc>
+  <MF_Separation_Failed>{0}没能把{1}从机体里分离出来，还弄伤了{1}。</MF_Separation_Failed>
+  <MF_Separation_Done>{0}已经把{1}从机体里分离出来。</MF_Separation_Done>
+  <MF_Dock_PendingWork>这座整备架正在组装机体</MF_Dock_PendingWork>
+  <MF_DockedSwap_NotSupported>这座整备架不能在对接时更换模块</MF_DockedSwap_NotSupported>
+  <MF_DockedSwap_CoreLocked>对接时不能更换核心</MF_DockedSwap_CoreLocked>
+  <MF_DockedSwap_Cancelled>{0}离开了{1}，待处理的模块工作已取消。</MF_DockedSwap_Cancelled>
+  <MF_Settings_FieldDock_Title>停放在野外的机体</MF_Settings_FieldDock_Title>
+  <MF_Settings_FieldSeizeChance>敌人夺取概率：{0}</MF_Settings_FieldSeizeChance>
+  <MF_Settings_FieldSeizeChance_Desc>停放的机体没有人看守时，每个敌人对每台机体各判定一次要不要去抢。设为 0% 时敌人不会夺取机体。</MF_Settings_FieldSeizeChance_Desc>
+  <MF_Settings_FieldSeizeDistance>夺取距离：{0} 格</MF_Settings_FieldSeizeDistance>
+  <MF_Settings_FieldSeizeDistance_Desc>敌人在这个距离内才会注意到停放的机体。</MF_Settings_FieldSeizeDistance_Desc>
+  <MF_Settings_LockHackMultiplier>破解锁的时间倍率：{0}</MF_Settings_LockHackMultiplier>
+  <MF_Settings_LockHackMultiplier_Desc>敌人破解上锁机体需要的时间，以一般登机时间的倍数计算。</MF_Settings_LockHackMultiplier_Desc>
+
+  <!-- P3 协助登机 -->
+  <MF_BayFeature_Assist>协助登机</MF_BayFeature_Assist>
+  <MF_AssistBoarding>协助登机</MF_AssistBoarding>
+  <MF_AssistBoarding_Desc>指派的驾驶员无法自己行动时，搬运者和医生会主动把人送过来装上机体。受伤、生病或还有手术要做时，会等处理完才送。\n\n如果你下令让这样的驾驶员下机，这个开关会自动关闭。</MF_AssistBoarding_Desc>
+  <MF_AssistBoardingNow>立即送上机</MF_AssistBoardingNow>
+  <MF_AssistBoardingNow_Desc>让最近的人马上把{0}送过来装上机体，就算{0}还在养伤也一样。</MF_AssistBoardingNow_Desc>
+  <MF_CarryToGantry>把{0}送上整备架登机</MF_CarryToGantry>
+  <MF_Assist_BayNotSupported>这座整备架不支持协助登机</MF_Assist_BayNotSupported>
+  <MF_Assist_FrameNotSupported>这台机体没有行动辅助，装上去仍然无法行动</MF_Assist_FrameNotSupported>
+  <MF_Assist_NotNeeded>{0}可以自己登机</MF_Assist_NotNeeded>
+  <MF_Assist_MentalState>{0}正在精神崩溃</MF_Assist_MentalState>
+  <MF_Assist_Unconscious>{0}意识不清，无法驾驶</MF_Assist_Unconscious>
+  <MF_Assist_InPain>{0}疼痛过度，装上机体也无法行动</MF_Assist_InPain>
+  <MF_Assist_NoCarrier>没有人能把{0}送到整备架。</MF_Assist_NoCarrier>
+  <MF_Assist_NoPilot>尚未指派驾驶员</MF_Assist_NoPilot>
+  <MF_Assist_Recovering>等待{0}养好伤</MF_Assist_Recovering>
+  <MF_Assist_Waiting>等待有人去接{0}</MF_Assist_Waiting>
+  <MF_Cap_MobilityAssist_GearOffWarning>{0}靠机体才能行动，一离开就会倒地，需要有人送上床。\n\n整备架的协助登机会一并关闭。\n\n确定要让{0}下机吗？</MF_Cap_MobilityAssist_GearOffWarning>
+  <MF_CapacityFloors>行动辅助下限</MF_CapacityFloors>
+  <MF_CapacityFloors_Desc>驾驶期间，不管驾驶员伤得多重，这些能力都不会低于列出的数值。失去意识时无效。</MF_CapacityFloors_Desc>
+
+  <MF_WeaponRack_Draw>使用{0}</MF_WeaponRack_Draw>
+  <MF_WeaponRack_Draw_Desc>从武器架取下武器拿在手上。手上已有武器时，改放到架上。</MF_WeaponRack_Draw_Desc>
+  <MF_WeaponRack_Stow>收进武器架</MF_WeaponRack_Stow>
+  <MF_WeaponRack_Stow_Desc>把{0}放上武器架，并指定由武器架保管。下机时会留在架上，再次上机后自动回到手上。</MF_WeaponRack_Stow_Desc>
+  <MF_WeaponRack_Unload>取出{0}</MF_WeaponRack_Unload>
+  <MF_WeaponRack_Unload_Desc>把武器架里的武器取出，放在地上。</MF_WeaponRack_Unload_Desc>
+  <MF_WeaponRack_Contains>存放：{0}</MF_WeaponRack_Contains>
+  <MF_WeaponRack_Label>{0}（{1}）</MF_WeaponRack_Label>
+
+  <!-- unmanned frames -->
+  <MF_BayFeature_Unmanned>无人出击</MF_BayFeature_Unmanned>
+  <MF_Unmanned_Deploy>无人出击</MF_Unmanned_Deploy>
+  <MF_Unmanned_Deploy_Desc>让机体在没有驾驶员的情况下出击。它会守在这座龙门架周围，直到你给它别的任务，需要维修、燃料或弹药时自己回来。\n\n出勤期间这座龙门架会一直保留给它。</MF_Unmanned_Deploy_Desc>
+  <MF_Unmanned_NotSupported>这具机体不能无人驾驶</MF_Unmanned_NotSupported>
+  <MF_Unmanned_BayNotSupported>这里不支持无人出击</MF_Unmanned_BayNotSupported>
+  <MF_Unmanned_NeedsFuelCell>需要燃料电池</MF_Unmanned_NeedsFuelCell>
+  <MF_Unmanned_HomeMapOnly>只有在自己的殖民地地图上才能把机体交给 AI</MF_Unmanned_HomeMapOnly>
+  <MF_Unmanned_Away>无人机出勤中：{0}</MF_Unmanned_Away>
+  <MF_Unmanned_RedeployPending>整备完成后会再次出击</MF_Unmanned_RedeployPending>
+  <MF_Unmanned_AlertDeploy>警戒时自动出击</MF_Unmanned_AlertDeploy>
+  <MF_Unmanned_AlertDeploy_Desc>地图上出现敌对威胁时，只要机体的结构、燃料和弹药足够，就会自动无人出击并守备这座龙门架。威胁解除一段时间后返航。</MF_Unmanned_AlertDeploy_Desc>
+  <MF_Unmanned_AutoRedeploy>整备后再出击</MF_Unmanned_AutoRedeploy>
+  <MF_Unmanned_AutoRedeploy_Desc>为了维修、燃料或弹药返航的机体，整备完成后会带着原本的任务再次出击。被你召回的机体不会。</MF_Unmanned_AutoRedeploy_Desc>
+  <MF_Unmanned_Stat_Fuel>无人驾驶：需要燃料电池</MF_Unmanned_Stat_Fuel>
+  <MF_Unmanned_Stat_Fuel_Desc>这具机体要装上燃料电池模块才能无人出击。</MF_Unmanned_Stat_Fuel_Desc>
+  <MF_Unmanned_Stat_Offset>无人驾驶：{0}</MF_Unmanned_Stat_Offset>
+  <MF_Unmanned_Stat_PilotedOffset>AI 辅助：{0}</MF_Unmanned_Stat_PilotedOffset>
+  <MF_Drone_SetTask>设置任务</MF_Drone_SetTask>
+  <MF_Drone_SetTask_Desc>选择没有征召时这具机体自己要做什么。</MF_Drone_SetTask_Desc>
+  <MF_DroneTask_GuardHere>守备当前位置</MF_DroneTask_GuardHere>
+  <MF_DroneTask_GuardHome>守备母港</MF_DroneTask_GuardHome>
+  <MF_DroneTask_Escort>护卫一名殖民者…</MF_DroneTask_Escort>
+  <MF_DroneTask_Standby>原地待命</MF_DroneTask_Standby>
+  <MF_Drone_Task>任务：{0}</MF_Drone_Task>
+  <MF_Drone_Home>母港：{0}</MF_Drone_Home>
+  <MF_DroneMode_Guard>守备</MF_DroneMode_Guard>
+  <MF_DroneMode_Escort_Of>护卫{0}</MF_DroneMode_Escort_Of>
+  <MF_DroneMode_Standby>待命</MF_DroneMode_Standby>
+  <MF_DroneMode_Return>返航中</MF_DroneMode_Return>
+  <MF_DroneReason_Recalled>已召回</MF_DroneReason_Recalled>
+  <MF_DroneReason_Structure>结构受损</MF_DroneReason_Structure>
+  <MF_DroneReason_Fuel>燃料不足</MF_DroneReason_Fuel>
+  <MF_DroneReason_Ammo>弹药耗尽</MF_DroneReason_Ammo>
+  <MF_DroneReason_ThreatOver>威胁解除</MF_DroneReason_ThreatOver>
+  <MF_Drone_Recall>召回</MF_Drone_Recall>
+  <MF_Drone_Recall_Desc>命令机体返回母港。征召中的机体会在解除征召后才出发。</MF_Drone_Recall_Desc>
+  <MF_Drone_ChangeHome>更改母港</MF_Drone_ChangeHome>
+  <MF_Drone_ChangeHome_Desc>为这具机体选择另一座空的龙门架，之后返航到那里。</MF_Drone_ChangeHome_Desc>
+  <MF_Drone_ForgetHome>解除母港</MF_Drone_ForgetHome>
+  <MF_Drone_ForgetHome_Desc>不再把这座龙门架保留给{0}。{0}需要返航时会改找最近的空龙门架。</MF_Drone_ForgetHome_Desc>
+  <MF_Drone_Config>返航条件</MF_Drone_Config>
+  <MF_Drone_Config_Desc>设置这具机体什么时候自己返航，以及守备的范围。</MF_Drone_Config_Desc>
+  <MF_Drone_Config_Reset>使用模组设置</MF_Drone_Config_Reset>
+  <MF_Drone_ReturnWarning>{0}需要返航：{1}。</MF_Drone_ReturnWarning>
+  <MF_Drone_Returning>{0}正在返航：{1}。</MF_Drone_Returning>
+  <MF_Drone_NoHome>{0}没有可返航的龙门架，在原地待命。</MF_Drone_NoHome>
+  <MF_Drone_AlertDeployed>{0}因为出现威胁而自动出击。</MF_Drone_AlertDeployed>
+  <MF_DroneDisabledMessage>{0}已经瘫痪，可以把机体拖回龙门架。</MF_DroneDisabledMessage>
+  <MF_BoardDrone>登上{0}</MF_BoardDrone>
+  <MF_HandOverToAI>下机并交给 AI</MF_HandOverToAI>
+  <MF_HandOverToAI_Desc>在这里下机，机体交给 AI 守备当前位置。</MF_HandOverToAI_Desc>
+  <MF_Settings_Tab_Unmanned>无人机</MF_Settings_Tab_Unmanned>
+  <MF_Settings_Drone_Intro>无人机的默认值，每一台都可以用自己的按钮另外设置。征召中的无人机只会提醒，不会自行返航。</MF_Settings_Drone_Intro>
+  <MF_Settings_DroneReturnStructure>结构低于 {0} 时返航</MF_Settings_DroneReturnStructure>
+  <MF_Settings_DroneReturnStructure_Desc>设为 0% 时不会因为受损返航。</MF_Settings_DroneReturnStructure_Desc>
+  <MF_Settings_DroneReturnFuel>燃料低于 {0} 时返航</MF_Settings_DroneReturnFuel>
+  <MF_Settings_DroneReturnFuel_Desc>只影响装有燃料电池模块的机体。</MF_Settings_DroneReturnFuel_Desc>
+  <MF_Settings_DroneReturnAmmo>弹药耗尽时返航</MF_Settings_DroneReturnAmmo>
+  <MF_Settings_DroneReturnAmmo_Desc>所有会消耗弹药的武器模块都打空时返航。机体上有不消耗弹药的远程武器时不会返航。</MF_Settings_DroneReturnAmmo_Desc>
+  <MF_Settings_DroneGuardRadius>守备半径：{0} 格</MF_Settings_DroneGuardRadius>
+  <MF_Settings_DroneGuardRadius_Desc>守备中的机体最远会离开据点多远去交战。</MF_Settings_DroneGuardRadius_Desc>
+  <MF_Settings_DroneStandDown>警戒解除 {0} 小时后返航</MF_Settings_DroneStandDown>
+  <MF_Settings_DroneStandDown_Desc>因警戒而出击的机体，在最后的威胁消失后还会在外面待多久。</MF_Settings_DroneStandDown_Desc>
+
 </LanguageData>

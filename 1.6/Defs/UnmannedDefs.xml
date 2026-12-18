@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 无人驾驶（UpdatePlan §6）。无人机只是模块的临时穿戴者：出击时生成，返航、被登机或瘫痪时丢弃，模块一直是同一批。 -->
+
+  <!-- 能力挂在核心框架上。参数用 <li Class="Exosuit.CapabilityProps_Unmanned">：
+         <requiresFuel>true</requiresFuel>                 没有燃料电池模块就不能无人出击
+         <boardingTimeFactor>2</boardingTimeFactor>        登上无人机的时间倍率（机体带随地上下机时用它的倍率）
+         <statOffsets>…</statOffsets>                      无人机的属性加成
+         <pilotedStatOffsets>…</pilotedStatOffsets>        有人驾驶时 AI 给驾驶员的加成
+         <scaleWithQuality>true</scaleWithQuality>         两组加成依核心品质缩放 -->
+  <Exosuit.ModuleCapabilityDef>
+    <defName>MF_Cap_Unmanned</defName>
+    <label>unmanned operation</label>
+    <description>The frame can leave the gantry without a pilot. It guards an area, escorts a colonist or stands by on its own, and fights under direct orders while drafted. A colonist can still board it at any time.</description>
+    <workerClass>Exosuit.CapabilityWorker_Unmanned</workerClass>
+  </Exosuit.ModuleCapabilityDef>
+
+  <FleshTypeDef>
+    <defName>MF_DroneFrame</defName>
+    <corpseCategory>CorpsesMechanoid</corpseCategory>
+    <damageEffecter>Damage_HitMechanoid</damageEffecter>
+    <isOrganic>false</isOrganic>
+  </FleshTypeDef>
+
+  <ThingDef ParentName="BasePawn">
+    <defName>MF_ExosuitDrone</defName>
+    <label>unmanned frame</label>
+    <description>An exosuit frame operating without a pilot, run by an AI core or a remote receiver.</description>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <statBases>
+      <MarketValue>0</MarketValue>
+      <MoveSpeed>4.6</MoveSpeed>
+      <PsychicSensitivity>0</PsychicSensitivity>
+      <ToxicResistance>1</ToxicResistance>
+      <ToxicEnvironmentResistance>1</ToxicEnvironmentResistance>
+      <VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">1</VacuumResistance>
+      <Flammability>0</Flammability>
+      <ComfyTemperatureMin>-300</ComfyTemperatureMin>
+      <ComfyTemperatureMax>500</ComfyTemperatureMax>
+      <MeatAmount>0</MeatAmount>
+      <LeatherAmount>0</LeatherAmount>
+    </statBases>
+    <tools>
+      <li>
+        <label>left fist</label>
+        <labelNoLocation>fist</labelNoLocation>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>8.2</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
+      </li>
+      <li>
+        <label>right fist</label>
+        <labelNoLocation>fist</labelNoLocation>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>8.2</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+      </li>
+    </tools>
+    <tradeability>None</tradeability>
+    <inspectorTabs Inherit="False">
+      <li>ITab_Pawn_Health</li>
+      <li>ITab_Pawn_Gear</li>
+      <li>ITab_Pawn_Log</li>
+    </inspectorTabs>
+    <race>
+      <intelligence>ToolUser</intelligence>
+      <fleshType>MF_DroneFrame</fleshType>
+      <thinkTreeMain>MF_ExosuitDrone</thinkTreeMain>
+      <body>Lancer</body>
+      <baseBodySize>1</baseBodySize>
+      <baseHealthScale>1</baseHealthScale>
+      <lifeExpectancy>2500</lifeExpectancy>
+      <needsRest>false</needsRest>
+      <hasGenders>false</hasGenders>
+      <foodType>None</foodType>
+      <bloodDef>Filth_MachineBits</bloodDef>
+      <renderTree>MF_ExosuitDrone</renderTree>
+      <hideTrainingTab>true</hideTrainingTab>
+      <disableAreaControl>true</disableAreaControl>
+      <allowedOnCaravan>false</allowedOnCaravan>
+      <canFlyInVacuum>true</canFlyInVacuum>
+      <hasCorpse>false</hasCorpse>
+      <alwaysAwake>true</alwaysAwake>
+      <soundCallIntervalRange>1000000~2000000</soundCallIntervalRange>
+      <lifeStageAges>
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>0</minAge>
+        </li>
+      </lifeStageAges>
+    </race>
+    <comps>
+      <li Class="Exosuit.CompProperties_ExosuitDrone" />
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>MF_ExosuitDrone</defName>
+    <label>unmanned frame</label>
+    <race>MF_ExosuitDrone</race>
+    <combatPower>0</combatPower>
+    <canStrip>false</canStrip>
+    <lifeStages>
+      <li>
+        <!-- 渲染树不画身体；这张图只给缩小时的轮廓用 -->
+        <bodyGraphicData>
+          <texPath>UI/GetInWalker</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>1.5</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- 结构同龙门架假人的渲染树：身体和头都不画，只当模块的挂点 -->
+  <PawnRenderTreeDef>
+    <defName>MF_ExosuitDrone</defName>
+    <root Class="PawnRenderNodeProperties_Parent">
+      <debugLabel>Root</debugLabel>
+      <tagDef>Root</tagDef>
+      <subworkerClasses>
+        <li>Exosuit.PawnRenderSubWorker_OffsetRoot</li>
+      </subworkerClasses>
+      <children>
+        <li>
+          <debugLabel>Body</debugLabel>
+          <useGraphic>false</useGraphic>
+          <tagDef>Body</tagDef>
+          <children>
+            <li Class="PawnRenderNodeProperties_Parent">
+              <debugLabel>Apparel root</debugLabel>
+              <tagDef>ApparelBody</tagDef>
+              <baseLayer>20</baseLayer>
+            </li>
+          </children>
+        </li>
+        <li>
+          <debugLabel>Head</debugLabel>
+          <useGraphic>false</useGraphic>
+          <tagDef>Head</tagDef>
+          <baseLayer>50</baseLayer>
+          <children>
+            <li Class="PawnRenderNodeProperties_Parent">
+              <debugLabel>Apparel root</debugLabel>
+              <tagDef>ApparelHead</tagDef>
+              <baseLayer>70</baseLayer>
+            </li>
+          </children>
+        </li>
+      </children>
+    </root>
+  </PawnRenderTreeDef>
+
+  <ThinkTreeDef>
+    <defName>MF_ExosuitDrone</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="ThinkNode_Subtree">
+          <treeDef>Despawned</treeDef>
+        </li>
+        <li Class="ThinkNode_Subtree">
+          <treeDef>Downed</treeDef>
+        </li>
+        <!-- 有人正要登机：站着等 -->
+        <li Class="Exosuit.JobGiver_DroneAwaitBoarding" />
+        <li Class="ThinkNode_QueuedJob" />
+        <li Class="ThinkNode_ConditionalOfPlayerFaction">
+          <subNodes>
+            <li Class="ThinkNode_Tagger">
+              <tagToGive>DraftedOrder</tagToGive>
+              <subNodes>
+                <li Class="JobGiver_MoveToStandable" />
+                <li Class="JobGiver_Orders" />
+              </subNodes>
+            </li>
+          </subNodes>
+        </li>
+        <li Class="ThinkNode_Subtree">
+          <treeDef>LordDuty</treeDef>
+        </li>
+        <li Class="Exosuit.JobGiver_DroneReturn" />
+        <li Class="Exosuit.JobGiver_DroneFight" />
+        <li Class="Exosuit.JobGiver_DroneKeepPosition" />
+        <li Class="Exosuit.JobGiver_DroneHold" />
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+  <JobDef>
+    <defName>MF_DroneReturn</defName>
+    <driverClass>Exosuit.JobDriver_DroneReturn</driverClass>
+    <reportString>returning to TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>MF_BoardDrone</defName>
+    <driverClass>Exosuit.JobDriver_BoardDrone</driverClass>
+    <reportString>boarding TargetA.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>MF_HandOverToAI</defName>
+    <driverClass>Exosuit.JobDriver_HandOverToAI</driverClass>
+    <reportString>handing the frame over to its AI.</reportString>
+  </JobDef>
+</Defs>

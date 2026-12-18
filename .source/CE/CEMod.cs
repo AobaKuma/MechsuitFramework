@@ -20,10 +20,26 @@ namespace Exosuit.CE
             DLog("正在注册生成钩子与数据回调...");
             PawnGenerator_Patch.GenerationHooks.Add(new CEAmmoBackpackHook());
             CEPatches.RegisterMechDataCallbacks();
+            DroneUtility.AmmoCheckers.Add(ModuleOutOfAmmo);
             DLog("MechData回调注册完成");
             
             var harmony = new Harmony("Exosuit.CE");
             harmony.PatchAll();
+        }
+
+        // 无人机的弹药耗尽判定：弹匣、背包都没有才算打空
+        private static bool? ModuleOutOfAmmo(RimWorld.Apparel module, ThingWithComps weapon)
+        {
+            if (weapon?.TryGetComp<CombatExtended.CompAmmoUser>() is { } user)
+            {
+                return user.UseAmmo && !user.HasAmmo;
+            }
+            if (module.TryGetComp(out CompTurretAmmo turret))
+            {
+                return turret.CurrentAmmo <= 0
+                    && !(turret.AllowBackpackFeed && CEPatches_Turret.GetBackpackForTurret(turret)?.HasAmmo == true);
+            }
+            return null;
         }
     }
 }

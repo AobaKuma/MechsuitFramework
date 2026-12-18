@@ -45,10 +45,15 @@ namespace Exosuit
                     icon = ContentFinder<Texture2D>.Get("UI/GetInWalker", true),
                     action = () =>
                     {
-                        Job job = JobMaker.MakeJob(JobDefOf.WG_GetInWalkerCore, maintenanceBay);
-                        __instance.jobs.TryTakeOrderedJob(job, JobTag.Misc);
+                        MechUtility.ConfirmBoardingThen(__instance, maintenanceBay, () =>
+                        {
+                            Job job = JobMaker.MakeJob(JobDefOf.WG_GetInWalkerCore, maintenanceBay);
+                            __instance.jobs.TryTakeOrderedJob(job, JobTag.Misc);
+                        });
                     }
                 };
+                AcceptanceReport accept = maintenanceBay.CanAcceptPawn(__instance);
+                if (!accept) getInGizmo.Disable(accept.Reason);
 
                 gizmos.Add(getInGizmo);
             }
@@ -62,10 +67,15 @@ namespace Exosuit
                     icon = ContentFinder<Texture2D>.Get("UI/GetOffWalker", true),
                     action = () =>
                     {
-                        Job job = JobMaker.MakeJob(JobDefOf.WG_GetOffWalkerCore, maintenanceBay);
-                        __instance.jobs.TryTakeOrderedJob(job, JobTag.Misc);
+                        MechUtility.ConfirmGearOffThen(__instance, () =>
+                        {
+                            Job job = JobMaker.MakeJob(JobDefOf.WG_GetOffWalkerCore, maintenanceBay);
+                            __instance.jobs.TryTakeOrderedJob(job, JobTag.Misc);
+                        });
                     }
                 };
+                AcceptanceReport gearOff = __instance.CanGearOff();
+                if (!gearOff) getOffGizmo.Disable(gearOff.Reason);
 
                 gizmos.Add(getOffGizmo);
             }
@@ -81,6 +91,8 @@ namespace Exosuit
                 return null;
             }
 
+            // Field docks come first: that is where the pilot just got out
+            Building_MaintenanceBay found = null;
             // Retrieve all Maintenance Bays
             foreach (Building_MaintenanceBay bay in map.listerBuildings.AllBuildingsColonistOfClass<Building_MaintenanceBay>())
             {
@@ -88,11 +100,15 @@ namespace Exosuit
                 CompAssignableToPawn assignable = bay.GetComp<CompAssignableToPawn>();
                 if (assignable != null && assignable.AssignedPawns.Contains(pawn))
                 {
-                    if (needCore == bay.HasGearCore) return bay;
+                    if (needCore == bay.HasGearCore && (bay.DockedPilot == null || bay.DockedPilot == pawn))
+                    {
+                        if (bay is Building_FieldDock) return bay;
+                        found ??= bay;
+                    }
                 } 
             }
 
-            return null;
+            return found;
         }
     }
 }

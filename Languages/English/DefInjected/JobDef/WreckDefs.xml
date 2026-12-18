@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <WG_HaulDisabledFrame.reportString>hauling TargetA to TargetB.</WG_HaulDisabledFrame.reportString>
+
+  <WG_SalvageDisabledFrame.reportString>dismantling TargetA.</WG_SalvageDisabledFrame.reportString>
+
+  <WG_HackCapturedFrame.reportString>hacking the exosuit on TargetA.</WG_HackCapturedFrame.reportString>
+
+</LanguageData>

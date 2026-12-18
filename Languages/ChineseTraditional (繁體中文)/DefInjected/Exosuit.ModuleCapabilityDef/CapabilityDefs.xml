@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  <MF_Cap_PermanentLink.label>嵌入式駕駛</MF_Cap_PermanentLink.label>
+  <MF_Cap_PermanentLink.description>駕駛員會永久嵌入機體的駕駛艙內，一旦嵌入就只能夠切開駕駛艙用物理方式脫離。在嵌入後駕駛員仍然可以在整備架上對接，接受修理、治療及手術。</MF_Cap_PermanentLink.description>
+  <MF_Cap_FieldBoarding.label>隨地上下機</MF_Cap_FieldBoarding.label>
+  <MF_Cap_FieldBoarding.description>只要有空地，駕駛員就能在任何地方離開機體並讓它停在原地，之後不需要整備架也能重新登機。</MF_Cap_FieldBoarding.description>
+  <MF_Cap_MobilityAssist.label>行動輔助</MF_Cap_MobilityAssist.label>
+  <MF_Cap_MobilityAssist.description>機體會代替失去作用的肢體。無法行走的駕駛員穿上後能正常移動和工作，缺少肢體也不影響穿戴。搬運者和醫生可以把無法行動的人送到整備架上裝進機體。</MF_Cap_MobilityAssist.description>
+
+</LanguageData>

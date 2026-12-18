@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <MF_Building_FieldDock.label>parked exosuit</MF_Building_FieldDock.label>
+
+  <MF_Building_FieldDock.description>An exosuit its pilot has left standing in the field. It provides cover, and any damage it takes is dealt to the frame's own structure. Enemies can climb in and take it if nobody is watching. Anyone who can pilot it may board it again; deconstructing it takes the modules off.</MF_Building_FieldDock.description>
+
+</LanguageData>

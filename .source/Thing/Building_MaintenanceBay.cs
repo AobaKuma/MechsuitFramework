@@ -25,16 +25,17 @@ namespace Exosuit
                 return storages;
             } 
         }
-        public BayExtension Ext=>extension??=def.GetModExtension<BayExtension>();
+        // 没有 BayExtension 的龙门架（子模组漏写）视为什么都不支援，不再 NRE
+        public BayExtension Ext=>extension??=def.GetModExtension<BayExtension>() ?? BayExtension.Default;
         private BayExtension extension;
-        public bool CanRepair =>Ext.canRepair&& Faction.IsPlayer && autoRepair ;//臨時停機點不能修 TODO: 给我去xml里写能不能修呀。(The temporary outage point cannot be repaired. TODO: Please write whether it can be repaired in the XML file.)
+        public bool CanRepair =>Ext.canRepair&& Faction.IsPlayer && autoRepair ;
         public bool CanReload => Ext.canLoad&&Faction.IsPlayer && autoReload   ;
         public bool NeedRepair //只要有一個需要修，那就能修 (If there's even one thing that needs fixing, then it can be fixed.)
         {
             get
             {
-                if (!Spawned || !CanRepair || !HasGearCore) return false;
-                if (Core.Damaged)
+                if (!Spawned || !CanRepair) return false;
+                if (SubjectDamaged)
                 {
                     LessonAutoActivator.TeachOpportunity(ConceptDef.Named("WG_Gantry_Repair"), OpportunityType.Important);
                     return true;
@@ -42,7 +43,7 @@ namespace Exosuit
                 return false;
             }
         }
-        public bool NeedReload => CanReload && GetFirstNeedReload() != null;
+        public bool NeedReload => CanReload && !HackLocked && GetFirstNeedReload() != null;
         
         // 是否需要清空弹药背包（CE 模块实现 IAmmoBackpackClearable 接口）
         public bool NeedClearAmmoBackpack => CanReload && GetFirstNeedClearAmmoBackpack() != null;
@@ -53,7 +54,7 @@ namespace Exosuit
         public IReloadableComp GetFirstNeedReload()
         {
             // 先检查原版的 CompApparelReloadable
-            var result = ReloadableUtility.FindSomeReloadableComponent(Dummy, false);
+            var result = ReloadableUtility.FindSomeReloadableComponent(MaintenanceSubject, false);
             if (result != null) return result;
 
             return GetAllNeedReload().FirstOrDefault();
@@ -63,9 +64,10 @@ namespace Exosuit
         // 用于避免单组件缺弹堵塞整条装弹队列
         public IEnumerable<IReloadableComp> GetAllNeedReload()
         {
-            if (Dummy?.apparel == null) yield break;
+            Pawn subject = MaintenanceSubject;
+            if (subject?.apparel == null) yield break;
 
-            foreach (Apparel item in Dummy.apparel.WornApparel)
+            foreach (Apparel item in subject.apparel.WornApparel)
             {
                 if (item is not ThingWithComps twc) continue;
 
@@ -100,9 +102,10 @@ namespace Exosuit
         // 获取第一个需要清空的弹药背包
         public IAmmoBackpackClearable GetFirstNeedClearAmmoBackpack()
         {
-            if (Dummy?.apparel == null) return null;
+            Pawn subject = MaintenanceSubject;
+            if (subject?.apparel == null) return null;
             
-            foreach (Apparel item in Dummy.apparel.WornApparel)
+            foreach (Apparel item in subject.apparel.WornApparel)
             {
                 if (item is not ThingWithComps twc) continue;
                 
@@ -116,18 +119,25 @@ namespace Exosuit
             }
             return null;
         }
+        // 整备对象有可修的损伤（不看自动修理开关，自动维修臂用）
+        public bool SubjectDamaged => !HackLocked && SubjectCore is Exosuit_Core core && core.Damaged && SubjectModules.Any(NeedsRepair);
+        // 耐久归零（完全损坏）的模块不修，只能拆除回收（功能 E）
+        public static bool NeedsRepair(Apparel module)
+        {
+            var comp = module?.GetComp<CompSuitModule>();
+            return comp != null && !comp.Wrecked && comp.HP > 0 && comp.HP < comp.MaxHP;
+        }
         public void Repair(int amount = 1)
         {
-            foreach (Apparel item in DummyModules)
+            Exosuit_Core core = SubjectCore;
+            if (core == null) return;
+            foreach (Apparel item in SubjectModules)
             {
+                if (!NeedsRepair(item)) continue;
                 var comp = item.GetComp<CompSuitModule>();
-                if (comp == null) continue;
-                if (comp.HP < comp.MaxHP)
-                {
-                    comp.HP = Math.Min(comp.HP + amount, comp.MaxHP);
-                    Core.SetHPDirty();
-                    return;
-                }
+                comp.HP = Math.Min(comp.HP + amount, comp.MaxHP);
+                core.SetHPDirty();
+                return;
             }
         }
     }
@@ -165,7 +175,7 @@ namespace Exosuit
                                                     JobDefOf.WG_GetInWalkerCore, this), JobCondition.InterruptForced);
                                         }
 
-                                        SyncGetInManyPawns();
+                                        MechUtility.ConfirmBoardingThen(p, this, SyncGetInManyPawns);
                                     })).ToList()
                                 ));
                             }
@@ -178,7 +188,7 @@ namespace Exosuit
                                         JobCondition.InterruptForced);
                                 }
 
-                                SyncGetInOnePawn();
+                                MechUtility.ConfirmBoardingThen(cand.First(), this, SyncGetInOnePawn);
                             }
                         }
                     };
@@ -207,7 +217,8 @@ namespace Exosuit
                                 JobCondition.InterruptForced);
                         }
 
-                        SyncGetIn();
+                        if (tar.Pawn == null || !CanAcceptPawn(tar.Pawn) || tar.Pawn.Downed) return;
+                        MechUtility.ConfirmBoardingThen(tar.Pawn, this, SyncGetIn);
                     }
                 };
                 yield return command_GetIn;
@@ -229,7 +240,7 @@ namespace Exosuit
                         SyncAutoRepair();
                     }
                 };
-                yield return toggle_autoRepair;
+                if (!Ext.isTemporary) yield return toggle_autoRepair;
 
                 // 上机默认武器偏好
                 if (HasAnyModuleWeapon)
@@ -299,6 +310,23 @@ namespace Exosuit
                 }
             }
 
+            foreach (Gizmo gizmo in GetDockingGizmos())
+            {
+                yield return gizmo;
+            }
+            foreach (Gizmo gizmo in GetCaptureGizmos())
+            {
+                yield return gizmo;
+            }
+            foreach (Gizmo gizmo in GetCapabilityGizmos())
+            {
+                yield return gizmo;
+            }
+            foreach (Gizmo gizmo in GetUnmannedGizmos())
+            {
+                yield return gizmo;
+            }
+
             if (Prefs.DevMode == true && DebugSettings.godMode == true)
             {
                 Command_Action command_renderTree = new()
@@ -320,6 +348,7 @@ namespace Exosuit
         {
             // 遍历假人身上的全部衣物而不是缓存，缓存过期时也不会漏掉模块
             EjectAllModules(MapHeld, PositionHeld);
+            dockedPilot = null;
             if (dummy != null)
             {
                 pawnsInBuilding.Remove(dummy);
@@ -342,6 +371,10 @@ namespace Exosuit
 
             // 只存模块，不存假人（旧档的 cachedPawn 也在这里迁移）
             ExposeModules();
+            ExposeDocking();
+            ExposeCapture();
+            ExposeAssist();
+            ExposeUnmanned();
 
             // 序列化待处理的模块工作队列
             Scribe_Collections.Look(ref pendingModuleWork, "pendingModuleWork", LookMode.Deep);
@@ -382,6 +415,8 @@ namespace Exosuit
             {
                 return;
             }
+            // 已经拆除：不要为了重算缓存再生成假人
+            if (Destroyed) return;
             Core = null;
 
             occupiedSlots.Clear();
@@ -410,6 +445,7 @@ namespace Exosuit
             }
 
             Core?.ModuleRecache();
+            PreviewCapabilities.Rebuild(ComponentsCache.Select(c => (Thing)c.parent));
             //GraphicRecache(); 衣服改变会自动更新贴图cache
             isCacheDirty = false;
         }
@@ -418,11 +454,20 @@ namespace Exosuit
             cachePawn.Drawer.renderer.EnsureGraphicsInitialized();
             cachePawn.Drawer.renderer.SetAllGraphicsDirty();
         }*/
+        // 拆下模块：完好的转回物品，完全损坏的按原版拆除比例拆成原料（§7.2）
         protected void RemoveModule(Thing t)
         {
             if (t == null || dummy == null) return;
             if (!DummyApparels.Contains(t)) return;
-            Thing moduleItem = MechUtility.Conversion(t);
+            foreach (Thing output in MechUtility.ConvertOrSalvage(t))
+            {
+                StoreOrDropNearby(output);
+            }
+        }
+
+        // 优先放进连结的储物架，放不下就放交互格附近
+        private void StoreOrDropNearby(Thing moduleItem)
+        {
             if (moduleItem == null) return;
             foreach (Building_Storage b in LinkedStorages)
             {
@@ -509,6 +554,8 @@ namespace Exosuit
                 foreach (Thing module in s.slotGroup.HeldThings)
                 {
                     if (!module.TryGetComp(out CompSuitModule c)) continue;
+                    // 完全损坏的模块不能安装
+                    if (c.Wrecked) continue;
                     
                     // 跳过被其他整备架预留的模块
                     if (IsModuleReservedByAnyGantry(module, this)) continue;
@@ -612,28 +659,78 @@ namespace Exosuit
             //F F  F NoCore
             bool pawnHasCore = selPawn.PawnWearingExosuitCore();
             bool bayHasCore = HasGearCore;
-            if (bayHasCore && !pawnHasCore && CanWearAllModules(selPawn) is { Accepted: false } wearReport)
+            Pawn docked = DockedPilot;
+            if (docked != null && docked != selPawn)
             {
-                yield return new(wearReport.Reason, null);
+                yield return new("WG_BayOccupied".TranslateSimple(), null);
                 yield break;
             }
-            if (pawnHasCore != bayHasCore)
+
+            // 架上有机体、驾驶员没穿：登机
+            if (bayHasCore && !pawnHasCore)
             {
+                AcceptanceReport accept = CanAcceptPawn(selPawn);
+                if (!accept)
+                {
+                    yield return new(accept.Reason, null);
+                    yield break;
+                }
                 yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption("EnterBuilding".Translate(this), delegate
                 {
-                    selPawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(bayHasCore? JobDefOf.WG_GetInWalkerCore: JobDefOf.WG_GetOffWalkerCore, this), JobTag.DraftedOrder);
+                    MechUtility.ConfirmBoardingThen(selPawn, this, () =>
+                        selPawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.WG_GetInWalkerCore, this), JobTag.DraftedOrder));
                 }), selPawn, this);
-            } 
-            else
+                yield break;
+            }
+
+            if (!bayHasCore && ReservedDrone is Pawn drone)
             {
-                if (bayHasCore)
+                yield return new("MF_Unmanned_Away".Translate(drone.LabelShort), null);
+                yield break;
+            }
+
+            // 架上是空的、驾驶员穿着机体：下机或对接
+            if (!bayHasCore && pawnHasCore)
+            {
+                AcceptanceReport gearOff = selPawn.CanGearOff();
+                if (gearOff)
                 {
-                    yield return new("WG_BayOccupied".TranslateSimple(), null);
+                    yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption("EnterBuilding".Translate(this), delegate
+                    {
+                        MechUtility.ConfirmGearOffThen(selPawn, () =>
+                            selPawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.WG_GetOffWalkerCore, this), JobTag.DraftedOrder));
+                    }), selPawn, this);
                 }
                 else
                 {
-                    yield return new("WG_BayHasNoCore".TranslateSimple(),null);
+                    yield return new FloatMenuOption("EnterBuilding".Translate(this) + ": " + gearOff.Reason, null);
                 }
+
+                if (docked != selPawn)
+                {
+                    AcceptanceReport dock = CanDock(selPawn);
+                    if (dock)
+                    {
+                        yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption("MF_DockAtGantry".Translate(), delegate
+                        {
+                            OrderDock(selPawn, this);
+                        }), selPawn, this);
+                    }
+                    else if (Ext.CanDock && !dock.Reason.NullOrEmpty())
+                    {
+                        yield return new FloatMenuOption("MF_DockAtGantry".Translate() + ": " + dock.Reason, null);
+                    }
+                }
+                yield break;
+            }
+
+            if (bayHasCore)
+            {
+                yield return new("WG_BayOccupied".TranslateSimple(), null);
+            }
+            else
+            {
+                yield return new("WG_BayHasNoCore".TranslateSimple(),null);
             }
         }
         public AcceptanceReport CanReach(Thing thing)
@@ -657,10 +754,23 @@ namespace Exosuit
             {
                 return "WG_Disabled_NoCoreFrame".Translate().CapitalizeFirst();
             }
+            if (HackLocked)
+            {
+                return "MF_Bay_HackLocked".Translate();
+            }
+            if (CoreWrecked)
+            {
+                return "MF_Bay_CoreWrecked".Translate();
+            }
             AcceptanceReport wearReport = CanWearAllModules(pawn);
             if (!wearReport)
             {
                 return wearReport;
+            }
+            AcceptanceReport capabilityReport = MechUtility.CanGearUpCapabilities(pawn, this);
+            if (!capabilityReport)
+            {
+                return capabilityReport;
             }
 
             return true;
@@ -668,14 +778,17 @@ namespace Exosuit
 
         // 驾驶员能否穿上架上全部模块：种族限制（HAR 等）、发育阶段、缺失肢体、生物编码。
         // Wear() 遇到这些情况会直接 return，先在这里挡下，避免上机时模块悬空。
-        public AcceptanceReport CanWearAllModules(Pawn pawn)
+        public AcceptanceReport CanWearAllModules(Pawn pawn) => CanWearModules(pawn, DummyModules, AllowsMissingParts);
+
+        // assisted：机体提供行动辅助，缺肢也能穿
+        public static AcceptanceReport CanWearModules(Pawn pawn, List<Apparel> modules, bool assisted)
         {
             if (pawn?.apparel == null) return false;
-            foreach (Apparel a in DummyModules)
+            foreach (Apparel a in modules)
             {
                 if (a == null) continue;
                 bool biocodeBlocked = CompBiocodable.IsBiocoded(a) && !CompBiocodable.IsBiocodedFor(a, pawn);
-                if (biocodeBlocked || !ApparelUtility.HasPartsToWear(pawn, a.def) || !a.PawnCanWear(pawn, ignoreGender: true))
+                if (biocodeBlocked || !MobilityAssistUtility.HasPartsToWear(pawn, a.def, assisted) || !a.PawnCanWear(pawn, ignoreGender: true))
                 {
                     return "WG_CannotWearModule".Translate(pawn.LabelShort, a.LabelNoParenthesisCap);
                 }
@@ -685,7 +798,8 @@ namespace Exosuit
         
         public virtual AcceptanceReport AcceptablePawnKind(Pawn pawn)
         {
-            if (GetComp<CompPowerTrader>()?.PowerOn ?? false)
+            // 有电力组件且没电时才拒绝（原本判断写反，有电时反而拒绝）
+            if (GetComp<CompPowerTrader>() is CompPowerTrader power && !power.PowerOn)
             {
                 return "NoPower".Translate().CapitalizeFirst();
             }
@@ -695,10 +809,12 @@ namespace Exosuit
             }
             return true ;
         }
-        public bool CanGear(Pawn pawn,out Tuple<Apparel,Apparel> cant)
+        public bool CanGear(Pawn pawn, out Tuple<Apparel,Apparel> cant) => CanGear(pawn, DummyModules, out cant);
+
+        public static bool CanGear(Pawn pawn, List<Apparel> modules, out Tuple<Apparel,Apparel> cant)
         {
             cant=null;
-            foreach (Apparel a in DummyModules)
+            foreach (Apparel a in modules)
             {
                 foreach (var item in pawn.apparel.WornApparel)
                 {
@@ -727,11 +843,12 @@ namespace Exosuit
             }
 
             Exosuit_Core core = Core;
+            bool assisted = AllowsMissingParts;
             List<Apparel> worn = [];
             foreach (Apparel a in DummyModules)
             {
                 DummyApparels.Remove(a);
-                pawn.apparel.Wear(a, true, locked: true);
+                MobilityAssistUtility.WearModule(pawn, a, assisted);
                 if (a.Wearer == pawn)
                 {
                     worn.Add(a);
@@ -756,17 +873,33 @@ namespace Exosuit
             SetCacheDirty();
             PlaceShelfItemToPilot(pawn);
             ApplyWeaponPreferenceOnGearUp(pawn);
+            Notify_AssistGearedUp();
+            ExosuitEvents.NotifyGearedUp(pawn, core, assistedGearUp ? GearContext.Assisted : GearContextHere);
         }
         public virtual void GearDown(Pawn pawn)
         {
             if (HasGearCore) return;
-            bool equippedModuleWeapon = pawn.equipment?.Primary?.TryGetComp<CompApparelForcedWeapon>(out _) ?? false;
-            foreach (Apparel a in pawn.RemoveExosuit()) // 在维护龙门架卸甲时不应用额外损坏
+            // 保留给出勤中的无人机
+            if (ReservedDrone is Pawn reserved && reserved != pawn) return;
+            if (!pawn.TryGetExosuitCore(out Exosuit_Core wornCore)) return;
+            // 最后一道防线：所有下机入口都应该先检查过 CanGearOff
+            AcceptanceReport gearOff = pawn.CanGearOff();
+            if (!gearOff)
             {
-                if (equippedModuleWeapon && a.TryGetComp<CompModuleWeapon>(out var moduleWeapon)&&pawn.equipment.Primary== moduleWeapon.Weapon)
+                Log.Warning($"[Exosuit] {pawn} tried to gear down at {this} but cannot: {gearOff.Reason}");
+                if (pawn.Faction?.IsPlayer == true && !gearOff.Reason.NullOrEmpty())
                 {
-                    pawn.equipment.Remove(moduleWeapon.Weapon);
+                    Messages.Message(gearOff.Reason, pawn, MessageTypeDefOf.RejectInput, false);
                 }
+                return;
+            }
+            if (DockedPilot == pawn) dockedPilot = null;
+
+            bool wasStanding = !pawn.Downed;
+            CapabilitySet set = wornCore.Capabilities.Copy();
+            List<Apparel> removed = MechUtility.RemoveExosuitAndModuleWeapons(pawn); // 在维护龙门架卸甲时不应用额外损坏
+            foreach (Apparel a in removed)
+            {
                 // 直接放进假人的容器：Wear() 会因为假人种族/身体/发育不符而静默返回，模块就丢了
                 if (TryPutOnDummy(a) && a is Exosuit_Core core) Core = core;
             }
@@ -774,6 +907,14 @@ namespace Exosuit
             SetCacheDirty();
             MechUtility.WeaponDropCheck(pawn);
             PlaceInventoryItemToShelf(pawn);
+            ExosuitEvents.NotifyGearedDown(pawn, wornCore, removed, set, GearContextHere);
+            if (DroneUtility.IsDrone(pawn))
+            {
+                // 模块都在架上了，空的无人机不留下
+                DroneUtility.Discard(pawn);
+                return;
+            }
+            Notify_AssistGearedDown(pawn, wasStanding);
         }
     }
     // 假人（模块穿戴者与渲染）见 Building_MaintenanceBay.Dummy.cs
@@ -906,6 +1047,13 @@ namespace Exosuit
         public void RequestInstallModule(Thing module, bool keepModulesOnCoreReplace = false)
         {
             if (module == null || !module.Spawned) return;
+            // 敌方机体破解前不能装（§7.5）；完全损坏的模块不能装
+            if (HackLocked || module.IsWreckedModule()) return;
+            if (ReservedDrone is Pawn drone)
+            {
+                Messages.Message("MF_Unmanned_Away".Translate(drone.LabelShort), this, MessageTypeDefOf.RejectInput, false);
+                return;
+            }
             if (!module.TryGetComp(out CompSuitModule comp)) return;
             
             // 检查是否已经有这个模块的请求
@@ -913,7 +1061,21 @@ namespace Exosuit
             
             // 检查是否是核心框架
             bool isCoreFrame = comp.Props.occupiedSlots.Any(slot => slot.isCoreFrame);
-            
+
+            // 对接中：装到驾驶员身上，核心不走这条路（§2.2.1）
+            CleanupInvalidPendingWork();
+            Pawn docked = DockedPilot;
+            if (docked != null)
+            {
+                AcceptanceReport report = CanInstallOnPilot(docked, module);
+                if (!report)
+                {
+                    if (!report.Reason.NullOrEmpty()) Messages.Message(report.Reason, this, MessageTypeDefOf.RejectInput, false);
+                    return;
+                }
+            }
+            pendingWorkPilot = docked;
+
             // 如果正在进行核心替换工作，不允许安装非核心模块
             if (!isCoreFrame && IsCoreWorkInProgress())
             {
@@ -952,7 +1114,8 @@ namespace Exosuit
                 {
                     foreach (var kvp in occupiedSlots)
                     {
-                        if (!kvp.Key.isCoreFrame && kvp.Value != null)
+                        // 完全损坏的模块不保留：拆下时就回收成原料了
+                        if (!kvp.Key.isCoreFrame && kvp.Value != null && !kvp.Value.IsWreckedModule())
                         {
                             // 检查新核心是否支持这个槽位
                             if (!newCoreSupportedSlots.Contains(kvp.Key))
@@ -1027,7 +1190,7 @@ namespace Exosuit
                     // 移除该槽位的现有请求
                     pendingModuleWork.RemoveAll(w => w.targetSlot == slot);
                     
-                    bool hasExisting = occupiedSlots.ContainsKey(slot);
+                    bool hasExisting = SubjectSlots.ContainsKey(slot);
                     pendingModuleWork.Add(new ModuleWorkRequest
                     {
                         targetSlot = slot,
@@ -1046,8 +1209,19 @@ namespace Exosuit
         public void RequestRemoveModule(SlotDef slot)
         {
             if (slot == null) return;
-            if (!occupiedSlots.ContainsKey(slot)) return;
-            
+            if (HackLocked) return;
+            if (!SubjectSlots.ContainsKey(slot)) return;
+
+            // 对接中：核心不能拆，其余从驾驶员身上拆（§2.2.1）
+            CleanupInvalidPendingWork();
+            Pawn docked = DockedPilot;
+            if (docked != null && (slot.isCoreFrame || !Ext.CanSwapModulesDocked))
+            {
+                Messages.Message((slot.isCoreFrame ? "MF_DockedSwap_CoreLocked" : "MF_DockedSwap_NotSupported").Translate(), this, MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            pendingWorkPilot = docked;
+
             // 移除该槽位的现有请求
             pendingModuleWork.RemoveAll(w => w.targetSlot == slot);
             
@@ -1151,6 +1325,13 @@ namespace Exosuit
             
             if (!module.TryGetComp(out CompSuitModule comp)) return;
 
+            Pawn docked = DockedPilot;
+            if (docked != null)
+            {
+                InstallOnPilot(docked, module);
+                return;
+            }
+
             Thing converted = MechUtility.Conversion(module);
             if (converted is not Apparel a)
             {
@@ -1167,11 +1348,20 @@ namespace Exosuit
         // 完成模块卸载（由 JobDriver 调用）
         public void CompleteRemoveModule()
         {
+            CleanupInvalidPendingWork();
             var work = pendingModuleWork.FirstOrDefault(w => w.needRemoveFirst && !w.removeCompleted);
             if (work == null) return;
             
             // 执行卸载
-            RemoveModules(work.targetSlot);
+            Pawn docked = DockedPilot;
+            if (docked != null)
+            {
+                RemoveModulesFromPilot(docked, work.targetSlot);
+            }
+            else
+            {
+                RemoveModules(work.targetSlot, true);
+            }
             
             // 标记卸载完成
             work.removeCompleted = true;
@@ -1207,7 +1397,7 @@ namespace Exosuit
                 if (!work.needRemoveFirst || work.removeCompleted) continue;
                 if (work.targetSlot == null) continue;
                 // 获取待卸载槽位的模块，检查是否与当前模块是同一个
-                if (occupiedSlots.TryGetValue(work.targetSlot, out var targetModule) && targetModule == module)
+                if (SubjectSlots.TryGetValue(work.targetSlot, out var targetModule) && targetModule == module)
                 {
                     return true;
                 }
@@ -1257,9 +1447,10 @@ namespace Exosuit
         // 包括：当前载荷 + 所有待安装模块载荷 - 被替换模块载荷 + 新模块载荷
         public float CalculateProjectedLoad(Thing newModule)
         {
-            if (Core == null) return 0f;
+            Exosuit_Core core = SubjectCore;
+            if (core == null) return 0f;
             
-            float projected = Core.DeadWeight;
+            float projected = core.DeadWeight;
             
             // 用于避免重复计算同一个模块
             HashSet<Thing> countedInstalls = [];
@@ -1274,7 +1465,7 @@ namespace Exosuit
                     countedInstalls.Add(work.moduleToInstall);
                 }
                 // 如果是替换操作，减去被替换模块的载荷
-                if (work.needRemoveFirst && !work.removeCompleted && occupiedSlots.TryGetValue(work.targetSlot, out var existing))
+                if (work.needRemoveFirst && !work.removeCompleted && SubjectSlots.TryGetValue(work.targetSlot, out var existing))
                 {
                     if (!countedRemoves.Contains(existing))
                     {
@@ -1288,7 +1479,7 @@ namespace Exosuit
             if (newModule.TryGetComp(out CompSuitModule comp))
             {
                 var targetSlot = comp.Props.occupiedSlots?.FirstOrDefault();
-                if (targetSlot != null && occupiedSlots.TryGetValue(targetSlot, out var toReplace))
+                if (targetSlot != null && SubjectSlots.TryGetValue(targetSlot, out var toReplace))
                 {
                     // 检查是否已经在待卸载队列中
                     if (!countedRemoves.Contains(toReplace))
@@ -1324,7 +1515,7 @@ namespace Exosuit
                 }
                 
                 // 减去待卸载模块的载荷（如果还未完成卸载）
-                if (work.needRemoveFirst && !work.removeCompleted && occupiedSlots.TryGetValue(work.targetSlot, out var existing))
+                if (work.needRemoveFirst && !work.removeCompleted && SubjectSlots.TryGetValue(work.targetSlot, out var existing))
                 {
                     // 避免重复计算占据多槽位的模块
                     if (!countedRemoves.Contains(existing))
@@ -1356,7 +1547,7 @@ namespace Exosuit
                 }
                 
                 // 减去待卸载模块的载荷上限加成（如果还未完成卸载）
-                if (work.needRemoveFirst && !work.removeCompleted && occupiedSlots.TryGetValue(work.targetSlot, out var existing))
+                if (work.needRemoveFirst && !work.removeCompleted && SubjectSlots.TryGetValue(work.targetSlot, out var existing))
                 {
                     if (!countedRemoves.Contains(existing))
                     {
@@ -1376,6 +1567,11 @@ namespace Exosuit
         // 清理无效的待处理工作
         private void CleanupInvalidPendingWork()
         {
+            // 对接的驾驶员已经离开：他的工作全部取消（§2.2.1）
+            if (pendingWorkPilot != null && pendingWorkPilot != DockedPilot)
+            {
+                CancelDockedWork(pendingWorkPilot);
+            }
             pendingModuleWork.RemoveAll(w => 
             {
                 if (w.moduleToInstall == null) return false;

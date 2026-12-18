@@ -17,6 +17,7 @@ namespace Exosuit
         private Building_MaintenanceBay Building => (Building_MaintenanceBay)job.GetTarget(TargetIndex.A).Thing;
         public override bool TryMakePreToilReservations(bool errorOnFailed)
         {
+            if (!pawn.CanGearOff()) return false;
             return ReservationUtility.Reserve(this.pawn, this.Target, this.job, 1, -1, null, errorOnFailed);
         }
         public override IEnumerable<Toil> MakeNewToils()

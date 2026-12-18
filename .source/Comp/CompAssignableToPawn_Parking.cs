@@ -20,6 +20,12 @@ namespace Exosuit
                 return parent.Map.mapPawns.FreeColonists.OrderByDescending((Pawn p) => CanAssignTo(p).Accepted);
             }
         }
+        // 出勤中的无人机以这里为母港时不能指派驾驶员（§6.4）
+        public override AcceptanceReport CanAssignTo(Pawn pawn)
+        {
+            if (parent is Building_MaintenanceBay { ReservedDrone: Pawn drone }) return "MF_Unmanned_Away".Translate(drone.LabelShort);
+            return base.CanAssignTo(pawn);
+        }
         public override bool ShouldShowAssignmentGizmo()
         {
             return base.ShouldShowAssignmentGizmo();

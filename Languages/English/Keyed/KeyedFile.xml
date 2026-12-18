@@ -150,4 +150,252 @@
 
   <MF_ModuleEjected>{0} was depleted and jettisoned from {1}'s exosuit.</MF_ModuleEjected>
 
+  <!-- Module capabilities (UpdatePlan §2.1) -->
+  <MF_Capabilities>Frame capabilities</MF_Capabilities>
+  <MF_Capabilities_Desc>Special capabilities provided by this frame's modules. They mostly come from the core frame, so swapping the core swaps the capabilities.</MF_Capabilities_Desc>
+  <MF_Cap_PermanentLink_CannotGearOff>{0} is permanently linked to the frame and cannot get out.</MF_Cap_PermanentLink_CannotGearOff>
+  <MF_Cap_PermanentLink_Confirm>This frame links permanently with its pilot. Once {0} gets in, {0} can never leave the frame and can only dock at a gantry for maintenance, treatment and surgery.
+
+Are you sure {0} should get in?</MF_Cap_PermanentLink_Confirm>
+
+  <!-- Gantry features and docking (UpdatePlan §2.2, §2.5) -->
+  <MF_BayFeatures>Supports: {0}</MF_BayFeatures>
+  <MF_BayFeature_Repair>repair</MF_BayFeature_Repair>
+  <MF_BayFeature_Load>reload</MF_BayFeature_Load>
+  <MF_BayFeature_Dock>docking</MF_BayFeature_Dock>
+  <MF_BayFeature_Treat>treatment</MF_BayFeature_Treat>
+  <MF_DockedPilot>Docked: {0}</MF_DockedPilot>
+  <MF_DockAtGantry>Dock for maintenance (stay suited)</MF_DockAtGantry>
+  <MF_DockedReport>docked at {0}</MF_DockedReport>
+  <MF_Dock_NotSupported>This gantry does not support docking</MF_Dock_NotSupported>
+  <MF_Dock_NotPiloting>Only a pilot wearing a frame can dock</MF_Dock_NotPiloting>
+  <MF_Undock>Undock</MF_Undock>
+  <MF_Undock_Desc>Have {0} leave the gantry. A docked pilot gets repairs, reloading, treatment and surgery without getting out of the frame.</MF_Undock_Desc>
+
+  <!-- Mod settings (UpdatePlan §2.4) -->
+  <MF_Settings_Category>Exosuit Framework</MF_Settings_Category>
+  <MF_Settings_Tab_Docking>Parking and boarding</MF_Settings_Tab_Docking>
+  <MF_Settings_AutoUndock>Undock automatically when maintenance is done</MF_Settings_AutoUndock>
+  <MF_Settings_AutoUndock_Desc>When on, a docked pilot leaves the gantry once repairs, reloading, treatment and surgery are all done. When off, the pilot stays docked until drafted or given another order.</MF_Settings_AutoUndock_Desc>
+  <MF_Settings_AutoDockTreatment>Dock for treatment automatically when injured</MF_Settings_AutoDockTreatment>
+  <MF_Settings_AutoDockTreatment_Desc>When on, a suited colonist who needs tending or surgery walks to the nearest gantry that can treat them and docks without getting out. Injuries that are already tended and only need rest do not count. When off, you have to order docking yourself.</MF_Settings_AutoDockTreatment_Desc>
+  <MF_Settings_MultiplayerNote>In multiplayer, every player must use the same settings.</MF_Settings_MultiplayerNote>
+
+  <!-- P1 battle damage: armor balance, module wrecking, disabled frames and capture -->
+  <MF_Settings_Tab_Combat>Combat balance</MF_Settings_Tab_Combat>
+  <MF_Settings_Tab_Damage>Wrecks and capture</MF_Settings_Tab_Damage>
+  <MF_Settings_Combat_Intro>Decides how an exosuit's structural integrity absorbs damage. The default Balanced mode makes suits actually lose integrity in combat and lets hits reach the pilot. Saves updated from older versions will feel noticeably more fragile; press "Back to framework original" to keep the old behaviour.</MF_Settings_Combat_Intro>
+  <MF_Settings_Combat_CEActive>Combat Extended detected: CE handles armor, so the armor settings on this page have no effect.</MF_Settings_Combat_CEActive>
+  <MF_ArmorMode_Balanced>Balanced (default)</MF_ArmorMode_Balanced>
+  <MF_ArmorMode_Balanced_Desc>Armor is scaled down before the roll, full deflection is capped, and every hit wears some integrity. The lower the integrity, the more often hits reach the pilot, and part of blunt and explosive damage is passed on to the pilot.</MF_ArmorMode_Balanced_Desc>
+  <MF_ArmorMode_Original>Framework original</MF_ArmorMode_Original>
+  <MF_ArmorMode_Original_Desc>The old rules: the vanilla armor formula as is, so well-armored suits barely lose integrity. Hits only reach the pilot (25% each) once integrity falls below the suit's threshold.</MF_ArmorMode_Original_Desc>
+  <MF_Settings_ArmorEffectiveness>Armor effectiveness: {0}</MF_Settings_ArmorEffectiveness>
+  <MF_Settings_ArmorEffectiveness_Desc>Multiplies the suit's armor before the roll. Lower values make suits easier to damage.</MF_Settings_ArmorEffectiveness_Desc>
+  <MF_Settings_MaxDeflect>Max deflection chance: {0}</MF_Settings_MaxDeflect>
+  <MF_Settings_MaxDeflect_Desc>The highest chance for a hit to do no damage at all, so heavily armored suits are never invulnerable.</MF_Settings_MaxDeflect_Desc>
+  <MF_Settings_MinWear>Minimum wear: {0}</MF_Settings_MinWear>
+  <MF_Settings_MinWear_Desc>Even a deflected hit removes at least this fraction of its damage from structural integrity.</MF_Settings_MinWear_Desc>
+  <MF_Settings_PilotPenetration>Max pilot penetration: {0}</MF_Settings_PilotPenetration>
+  <MF_Settings_PilotPenetration_Desc>The chance for a hit to go straight to the pilot rises linearly as integrity drops: 0% at full integrity, this value at zero. Open-frame suits keep their old 25% floor below their threshold.</MF_Settings_PilotPenetration_Desc>
+  <MF_Settings_ImpactTransfer>Impact transfer: {0}</MF_Settings_ImpactTransfer>
+  <MF_Settings_ImpactTransfer_Desc>After the suit absorbs blunt or explosive damage, this fraction is passed on to the pilot as blunt damage.</MF_Settings_ImpactTransfer_Desc>
+  <MF_Settings_StructureMultiplier>Integrity multiplier: {0}</MF_Settings_StructureMultiplier>
+  <MF_Settings_StructureMultiplier_Desc>Multiplies every module's maximum integrity, in both armor modes. Suits already in the game are rescaled in proportion, so changing it neither damages nor heals them.</MF_Settings_StructureMultiplier_Desc>
+  <MF_Settings_ResetOriginal>Back to framework original</MF_Settings_ResetOriginal>
+  <MF_Settings_ResetBalanced>Reset Balanced defaults</MF_Settings_ResetBalanced>
+  <MF_Settings_PreviewTitle>Preview: odds for one hit (none / half / full) and expected integrity damage</MF_Settings_PreviewTitle>
+  <MF_Preview_Armor>Armor</MF_Preview_Armor>
+  <MF_Preview_AP>AP</MF_Preview_AP>
+  <MF_Preview_Original>Original</MF_Preview_Original>
+  <MF_Preview_Balanced>Balanced</MF_Preview_Balanced>
+  <MF_Preview_Odds>odds</MF_Preview_Odds>
+  <MF_Preview_Expected>Expected</MF_Preview_Expected>
+  <MF_Preview_Legend>Expected damage is a percentage of the incoming damage; Balanced includes minimum wear. The dev-mode action "Simulate armor model" checks these numbers in game.</MF_Preview_Legend>
+  <MF_Settings_EnableWreck>Module wrecking</MF_Settings_EnableWreck>
+  <MF_Settings_EnableWreck_Desc>When on, a module's integrity can reach 0 and the module is wrecked: it loses every function, cannot be repaired, and can only be removed to salvage some materials. When off, the old rule applies and every module keeps at least 1 integrity.</MF_Settings_EnableWreck_Desc>
+  <MF_Settings_CoreZero>When the core reaches zero:</MF_Settings_CoreZero>
+  <MF_CoreZero_Disable>Disable (default)</MF_CoreZero_Disable>
+  <MF_CoreZero_Disable_Desc>The pilot is ejected and the suit becomes a disabled frame that can be hauled back to a gantry. Only overkill damage destroys it outright.</MF_CoreZero_Disable_Desc>
+  <MF_CoreZero_Destroy>Destroy</MF_CoreZero_Destroy>
+  <MF_CoreZero_Destroy_Desc>The old behaviour: the suit explodes and leaves wreckage.</MF_CoreZero_Destroy_Desc>
+  <MF_Settings_Overkill>Overkill threshold: {0}</MF_Settings_Overkill>
+  <MF_Settings_Overkill_Desc>If the hit that zeroes the core has leftover damage of at least this fraction of the core's maximum integrity, the suit is destroyed instead of disabled.</MF_Settings_Overkill_Desc>
+  <MF_Settings_EnemyCapture>Enemy disabled frames:</MF_Settings_EnemyCapture>
+  <MF_EnemyCapture_Forbidden>Cannot be hauled</MF_EnemyCapture_Forbidden>
+  <MF_EnemyCapture_Forbidden_Desc>Enemy disabled frames can only be dismantled where they lie.</MF_EnemyCapture_Forbidden_Desc>
+  <MF_EnemyCapture_HackRequired>Hack required (default)</MF_EnemyCapture_HackRequired>
+  <MF_EnemyCapture_HackRequired_Desc>Can be hauled to a gantry, but must be hacked before its modules can be used or removed. When the hack finishes, each intact module may self-destruct.</MF_EnemyCapture_HackRequired_Desc>
+  <MF_EnemyCapture_Free>Free to use</MF_EnemyCapture_Free>
+  <MF_EnemyCapture_Free_Desc>Treated like your own disabled frames.</MF_EnemyCapture_Free_Desc>
+  <MF_Settings_SelfDestruct>Self-destruct chance on hack: {0}</MF_Settings_SelfDestruct>
+  <MF_Settings_SelfDestruct_Desc>When a hack finishes, each intact module rolls once; on a hit it becomes wrecked.</MF_Settings_SelfDestruct_Desc>
+  <MF_ModuleWreckedMessage>{0}'s {1} has been wrecked.</MF_ModuleWreckedMessage>
+  <MF_FrameDisabledMessage>{0}'s exosuit core was knocked out. The disabled frame can be hauled back to a gantry.</MF_FrameDisabledMessage>
+  <MF_FrameDisabledLockedMessage>{0}'s exosuit core was knocked out, trapping the pilot inside the disabled frame.</MF_FrameDisabledLockedMessage>
+  <MF_ModuleWrecked_Inspect>Wrecked: does nothing and cannot be repaired. Remove it to salvage materials.</MF_ModuleWrecked_Inspect>
+  <MF_WreckedLabel>{0} (wrecked)</MF_WreckedLabel>
+  <MF_ModuleWreckedStatus>Wrecked</MF_ModuleWreckedStatus>
+  <MF_PendingSalvage>Salvage pending</MF_PendingSalvage>
+  <MF_RequestSalvage>Salvage: {0} (about {1})</MF_RequestSalvage>
+  <MF_Salvage_Nothing>nothing</MF_Salvage_Nothing>
+  <MF_DisabledFrame_Label>disabled {0}</MF_DisabledFrame_Label>
+  <MF_DisabledFrame_Modules>Modules: {0} ({1} wrecked)</MF_DisabledFrame_Modules>
+  <MF_DisabledFrame_Mass>Total mass: {0}</MF_DisabledFrame_Mass>
+  <MF_DisabledFrame_Origin>Taken from: {0}</MF_DisabledFrame_Origin>
+  <MF_DisabledFrame_NoFaction>none</MF_DisabledFrame_NoFaction>
+  <MF_HaulFrameToGantry>Haul to gantry</MF_HaulFrameToGantry>
+  <MF_NoGantryForFrame>no empty gantry can take a disabled frame</MF_NoGantryForFrame>
+  <MF_SalvageFrameInPlace>Dismantle in place</MF_SalvageFrameInPlace>
+  <MF_Frame_CaptureForbidden>the mod settings forbid hauling enemy frames</MF_Frame_CaptureForbidden>
+  <MF_FrameDelivered>The disabled frame is now on {0}.</MF_FrameDelivered>
+  <MF_FrameDelivered_Locked>The enemy frame is now on {0}. It must be hacked before its modules can be used or removed.</MF_FrameDelivered_Locked>
+  <MF_HackComplete>The enemy frame on {0} has been hacked. {1} module(s) self-destructed.</MF_HackComplete>
+  <MF_Bay_HackLocked>Enemy lock: hack it first</MF_Bay_HackLocked>
+  <MF_Bay_HackLocked_Inspect>Enemy lock ({0}), hacked {1}</MF_Bay_HackLocked_Inspect>
+  <MF_Bay_CoreWrecked>Core wrecked: replace the core or dismantle everything</MF_Bay_CoreWrecked>
+  <MF_AbandonCapture>Abandon capture</MF_AbandonCapture>
+  <MF_AbandonCapture_Desc>Put the whole enemy frame back on the ground. After that it can only be dismantled in place.</MF_AbandonCapture_Desc>
+  <MF_AbandonCapture_Confirm>Stop hacking and put the frame back on the ground? It can then only be dismantled in place.</MF_AbandonCapture_Confirm>
+  <MF_DismantleAll>Dismantle all</MF_DismantleAll>
+  <MF_DismantleAll_Desc>Remove every module from the gantry. Intact modules become items again; wrecked ones are salvaged for materials.</MF_DismantleAll_Desc>
+  <MF_DismantleAll_Pending>Module work is already pending</MF_DismantleAll_Pending>
+
+  <!-- field boarding, forced separation, docked module swap -->
+  <MF_FieldDismount>Get out here</MF_FieldDismount>
+  <MF_FieldDismount_Desc>Get out of the frame on the spot and leave it standing here. It needs a clear 3x3 area within a few cells; hover to see where it will stand.\n\nThe parked frame provides cover but can be attacked, and raiders can take it if nobody is watching. Board it again the same way you would at a gantry.</MF_FieldDismount_Desc>
+  <MF_FieldDismount_NotSupported>This frame can only be left at a gantry</MF_FieldDismount_NotSupported>
+  <MF_FieldDismount_NoSpace>No clear 3x3 area nearby</MF_FieldDismount_NoSpace>
+  <MF_FieldDock_Lock>Lock</MF_FieldDock_Lock>
+  <MF_FieldDock_Lock_Desc>Lock the parked frame. Enemies have to break the lock before they can climb in, which takes {0} times the normal boarding time. Your own people can always board it.</MF_FieldDock_Lock_Desc>
+  <MF_FieldDock_Locked_Inspect>Locked</MF_FieldDock_Locked_Inspect>
+  <MF_FieldDock_LockBroken>The lock on {0} has been broken.</MF_FieldDock_LockBroken>
+  <MF_FieldDock_BeingHacked>{0} is breaking the lock on {1}!</MF_FieldDock_BeingHacked>
+  <MF_FieldDock_BeingSeized>{0} is climbing into {1}!</MF_FieldDock_BeingSeized>
+  <MF_FieldDock_Seized_Label>Exosuit seized</MF_FieldDock_Seized_Label>
+  <MF_FieldDock_Seized_Text>{0} of {2} has climbed into the {1} you left in the field and taken control of it.\n\nBring the pilot down to get the frame back.</MF_FieldDock_Seized_Text>
+  <MF_ParkedFrameDisabledMessage>The core of the parked {0} was knocked out.</MF_ParkedFrameDisabledMessage>
+  <MF_ParkedFrameDestroyedMessage>The parked {0} was destroyed.</MF_ParkedFrameDestroyedMessage>
+  <MF_Cap_PermanentLink_ConfirmForever>This frame links permanently with its pilot, and there is no way to separate them. Once {0} gets in, only death or the destruction of the frame will get {0} out.\n\nAre you sure {0} should get in?</MF_Cap_PermanentLink_ConfirmForever>
+  <MF_ForcedSeparation>Forced separation</MF_ForcedSeparation>
+  <MF_ForcedSeparation_StatDesc>Whether a doctor can cut the pilot out of this frame while it is docked at a gantry.</MF_ForcedSeparation_StatDesc>
+  <MF_ForcedSeparation_Desc>Have a doctor cut {0} out of the frame. The modules stay on the gantry. {0} will suffer separation trauma, and may be injured if the attempt fails.</MF_ForcedSeparation_Desc>
+  <MF_ForcedSeparation_Confirm>A doctor will cut {0} out of the frame. {0} will suffer separation trauma for several days and a mood penalty. If the attempt fails, {0} is injured and it has to be ordered again.</MF_ForcedSeparation_Confirm>
+  <MF_ForcedSeparation_Chance>Your best doctor, {0}, has a {1} chance of failure at this gantry.</MF_ForcedSeparation_Chance>
+  <MF_ForcedSeparation_NoDoctor>There is currently no other colonist who can do this.</MF_ForcedSeparation_NoDoctor>
+  <MF_Separation_NotDocked>The pilot has to be docked</MF_Separation_NotDocked>
+  <MF_Separation_NotSupported>This gantry cannot perform a forced separation</MF_Separation_NotSupported>
+  <MF_Separation_Forbidden>This frame cannot be separated from its pilot</MF_Separation_Forbidden>
+  <MF_Separation_Pending>Forced separation: {0}</MF_Separation_Pending>
+  <MF_Separation_Cancel>Cancel separation</MF_Separation_Cancel>
+  <MF_Separation_Cancel_Desc>Call off the forced separation. Any work already done on {0} is lost.</MF_Separation_Cancel_Desc>
+  <MF_Separation_Failed>{0} failed to separate {1} from the frame, and injured them in the process.</MF_Separation_Failed>
+  <MF_Separation_Done>{0} has separated {1} from the frame.</MF_Separation_Done>
+  <MF_Dock_PendingWork>A frame is being assembled on this gantry</MF_Dock_PendingWork>
+  <MF_DockedSwap_NotSupported>This gantry cannot swap modules while a pilot is docked</MF_DockedSwap_NotSupported>
+  <MF_DockedSwap_CoreLocked>The core cannot be changed while a pilot is docked</MF_DockedSwap_CoreLocked>
+  <MF_DockedSwap_Cancelled>{0} left {1}; the pending module work was cancelled.</MF_DockedSwap_Cancelled>
+  <MF_Settings_FieldDock_Title>Exosuits parked in the field</MF_Settings_FieldDock_Title>
+  <MF_Settings_FieldSeizeChance>Chance for a raider to seize it: {0}</MF_Settings_FieldSeizeChance>
+  <MF_Settings_FieldSeizeChance_Desc>Each raider decides once per parked frame whether to go for it when nobody is guarding it. At 0% raiders never take parked frames.</MF_Settings_FieldSeizeChance_Desc>
+  <MF_Settings_FieldSeizeDistance>Seizing distance: {0} cells</MF_Settings_FieldSeizeDistance>
+  <MF_Settings_FieldSeizeDistance_Desc>How close a raider has to be to notice a parked frame.</MF_Settings_FieldSeizeDistance_Desc>
+  <MF_Settings_LockHackMultiplier>Lock breaking time: x{0}</MF_Settings_LockHackMultiplier>
+  <MF_Settings_LockHackMultiplier_Desc>How long a locked frame holds an enemy up, as a multiple of the normal boarding time.</MF_Settings_LockHackMultiplier_Desc>
+
+  <!-- assisted boarding -->
+  <MF_BayFeature_Assist>assisted boarding</MF_BayFeature_Assist>
+  <MF_AssistBoarding>Assisted boarding</MF_AssistBoarding>
+  <MF_AssistBoarding_Desc>Haulers and doctors will carry the assigned pilot here and put them into the frame whenever the pilot cannot move on their own. They wait until injuries, illness and planned surgery have been dealt with.\n\nThis switches itself off when you order such a pilot out of the frame.</MF_AssistBoarding_Desc>
+  <MF_AssistBoardingNow>Board now</MF_AssistBoardingNow>
+  <MF_AssistBoardingNow_Desc>Have the nearest available colonist carry {0} here and put them into the frame right away, even if {0} is still recovering.</MF_AssistBoardingNow_Desc>
+  <MF_CarryToGantry>Carry {0} to a gantry and board them</MF_CarryToGantry>
+  <MF_Assist_BayNotSupported>This gantry cannot board someone who cannot move</MF_Assist_BayNotSupported>
+  <MF_Assist_FrameNotSupported>This frame cannot carry a pilot who is unable to move</MF_Assist_FrameNotSupported>
+  <MF_Assist_NotNeeded>{0} can board without help</MF_Assist_NotNeeded>
+  <MF_Assist_MentalState>{0} is having a mental break</MF_Assist_MentalState>
+  <MF_Assist_Unconscious>{0} is unconscious</MF_Assist_Unconscious>
+  <MF_Assist_InPain>{0} is in too much pain to pilot</MF_Assist_InPain>
+  <MF_Assist_NoCarrier>Nobody is able to carry {0} to the gantry.</MF_Assist_NoCarrier>
+  <MF_Assist_NoPilot>no pilot assigned</MF_Assist_NoPilot>
+  <MF_Assist_Recovering>waiting for {0} to recover</MF_Assist_Recovering>
+  <MF_Assist_Waiting>waiting for someone to fetch {0}</MF_Assist_Waiting>
+  <MF_Cap_MobilityAssist_GearOffWarning>{0} relies on this frame to move and will collapse on getting out. Someone will have to carry {0} to a bed.\n\nAssisted boarding at this gantry will be switched off.\n\nAre you sure {0} should get out?</MF_Cap_MobilityAssist_GearOffWarning>
+  <MF_CapacityFloors>Assisted capacities</MF_CapacityFloors>
+  <MF_CapacityFloors_Desc>While piloting, these capacities never drop below the listed level, however badly injured the pilot is. An unconscious pilot gets no help.</MF_CapacityFloors_Desc>
+
+  <MF_WeaponRack_Draw>Use {0}</MF_WeaponRack_Draw>
+  <MF_WeaponRack_Draw_Desc>Take the weapon off the rack and hold it. If you are already holding a weapon, it goes on the rack instead.</MF_WeaponRack_Draw_Desc>
+  <MF_WeaponRack_Stow>Stow on rack</MF_WeaponRack_Stow>
+  <MF_WeaponRack_Stow_Desc>Put {0} on the weapon rack and reserve the rack for it. It stays on the rack when the pilot gets out, and returns to the pilot's hands on boarding.</MF_WeaponRack_Stow_Desc>
+  <MF_WeaponRack_Unload>Take out {0}</MF_WeaponRack_Unload>
+  <MF_WeaponRack_Unload_Desc>Take the stored weapon out of this rack and place it on the ground.</MF_WeaponRack_Unload_Desc>
+  <MF_WeaponRack_Contains>Holding: {0}</MF_WeaponRack_Contains>
+  <MF_WeaponRack_Label>{0} ({1})</MF_WeaponRack_Label>
+
+  <!-- unmanned frames -->
+  <MF_BayFeature_Unmanned>unmanned deployment</MF_BayFeature_Unmanned>
+  <MF_Unmanned_Deploy>Deploy unmanned</MF_Unmanned_Deploy>
+  <MF_Unmanned_Deploy_Desc>Send the frame out without a pilot. It guards the area around this gantry until you give it another task, and comes back here when it needs repairs, fuel or ammo.\n\nThis gantry stays reserved for it while it is out.</MF_Unmanned_Deploy_Desc>
+  <MF_Unmanned_NotSupported>This frame cannot operate without a pilot</MF_Unmanned_NotSupported>
+  <MF_Unmanned_BayNotSupported>Frames cannot deploy unmanned from here</MF_Unmanned_BayNotSupported>
+  <MF_Unmanned_NeedsFuelCell>Needs a fuel cell</MF_Unmanned_NeedsFuelCell>
+  <MF_Unmanned_HomeMapOnly>Frames can only be left to their AI on your own settlement's map</MF_Unmanned_HomeMapOnly>
+  <MF_Unmanned_Away>Reserved for {0}, which is out on duty</MF_Unmanned_Away>
+  <MF_Unmanned_RedeployPending>Will deploy again once maintenance is finished</MF_Unmanned_RedeployPending>
+  <MF_Unmanned_AlertDeploy>Deploy on alert</MF_Unmanned_AlertDeploy>
+  <MF_Unmanned_AlertDeploy_Desc>When enemies threaten this map, the frame deploys unmanned and guards this gantry, as long as its structure, fuel and ammo are sufficient. It returns a while after the threat is gone.</MF_Unmanned_AlertDeploy_Desc>
+  <MF_Unmanned_AutoRedeploy>Redeploy after maintenance</MF_Unmanned_AutoRedeploy>
+  <MF_Unmanned_AutoRedeploy_Desc>A frame that came back for repairs, fuel or ammo deploys again with the same task once maintenance is finished. Frames you recalled stay in.</MF_Unmanned_AutoRedeploy_Desc>
+  <MF_Unmanned_Stat_Fuel>Unmanned: needs fuel cell</MF_Unmanned_Stat_Fuel>
+  <MF_Unmanned_Stat_Fuel_Desc>This frame can only deploy unmanned with a fuel cell module installed.</MF_Unmanned_Stat_Fuel_Desc>
+  <MF_Unmanned_Stat_Offset>Unmanned: {0}</MF_Unmanned_Stat_Offset>
+  <MF_Unmanned_Stat_PilotedOffset>AI assistance: {0}</MF_Unmanned_Stat_PilotedOffset>
+  <MF_Drone_SetTask>Set task</MF_Drone_SetTask>
+  <MF_Drone_SetTask_Desc>Choose what this frame does on its own while it is not drafted.</MF_Drone_SetTask_Desc>
+  <MF_DroneTask_GuardHere>Guard this spot</MF_DroneTask_GuardHere>
+  <MF_DroneTask_GuardHome>Guard the home gantry</MF_DroneTask_GuardHome>
+  <MF_DroneTask_Escort>Escort a colonist...</MF_DroneTask_Escort>
+  <MF_DroneTask_Standby>Stand by here</MF_DroneTask_Standby>
+  <MF_Drone_Task>Task: {0}</MF_Drone_Task>
+  <MF_Drone_Home>Home gantry: {0}</MF_Drone_Home>
+  <MF_DroneMode_Guard>guarding</MF_DroneMode_Guard>
+  <MF_DroneMode_Escort_Of>escorting {0}</MF_DroneMode_Escort_Of>
+  <MF_DroneMode_Standby>standing by</MF_DroneMode_Standby>
+  <MF_DroneMode_Return>returning</MF_DroneMode_Return>
+  <MF_DroneReason_Recalled>recalled</MF_DroneReason_Recalled>
+  <MF_DroneReason_Structure>structure damaged</MF_DroneReason_Structure>
+  <MF_DroneReason_Fuel>low fuel</MF_DroneReason_Fuel>
+  <MF_DroneReason_Ammo>out of ammo</MF_DroneReason_Ammo>
+  <MF_DroneReason_ThreatOver>threat is over</MF_DroneReason_ThreatOver>
+  <MF_Drone_Recall>Recall</MF_Drone_Recall>
+  <MF_Drone_Recall_Desc>Order the frame back to its home gantry. While it is drafted it only sets off once undrafted.</MF_Drone_Recall_Desc>
+  <MF_Drone_ChangeHome>Change home gantry</MF_Drone_ChangeHome>
+  <MF_Drone_ChangeHome_Desc>Choose another empty gantry for this frame to return to.</MF_Drone_ChangeHome_Desc>
+  <MF_Drone_ForgetHome>Release home gantry</MF_Drone_ForgetHome>
+  <MF_Drone_ForgetHome_Desc>Stop reserving this gantry for {0}. When {0} needs to return it looks for the nearest empty gantry.</MF_Drone_ForgetHome_Desc>
+  <MF_Drone_Config>Return conditions</MF_Drone_Config>
+  <MF_Drone_Config_Desc>Set when this frame returns on its own and how far it guards.</MF_Drone_Config_Desc>
+  <MF_Drone_Config_Reset>Use mod settings</MF_Drone_Config_Reset>
+  <MF_Drone_ReturnWarning>{0} should return to a gantry: {1}.</MF_Drone_ReturnWarning>
+  <MF_Drone_Returning>{0} is returning to its gantry: {1}.</MF_Drone_Returning>
+  <MF_Drone_NoHome>{0} has no gantry to return to and is standing by where it is.</MF_Drone_NoHome>
+  <MF_Drone_AlertDeployed>{0} has deployed on its own to meet a threat.</MF_Drone_AlertDeployed>
+  <MF_DroneDisabledMessage>{0} has been disabled. Its frame can be hauled back to a gantry.</MF_DroneDisabledMessage>
+  <MF_BoardDrone>Board {0}</MF_BoardDrone>
+  <MF_HandOverToAI>Hand over to AI</MF_HandOverToAI>
+  <MF_HandOverToAI_Desc>Get out of the frame here and let its AI guard this spot.</MF_HandOverToAI_Desc>
+  <MF_Settings_Tab_Unmanned>Unmanned frames</MF_Settings_Tab_Unmanned>
+  <MF_Settings_Drone_Intro>Defaults for unmanned frames. Each frame can be given its own values from its gizmos. While a frame is drafted it only warns you instead of returning.</MF_Settings_Drone_Intro>
+  <MF_Settings_DroneReturnStructure>Return when structure is below {0}</MF_Settings_DroneReturnStructure>
+  <MF_Settings_DroneReturnStructure_Desc>At 0% frames never return because of damage.</MF_Settings_DroneReturnStructure_Desc>
+  <MF_Settings_DroneReturnFuel>Return when fuel is below {0}</MF_Settings_DroneReturnFuel>
+  <MF_Settings_DroneReturnFuel_Desc>Only applies to frames with a fuel cell module.</MF_Settings_DroneReturnFuel_Desc>
+  <MF_Settings_DroneReturnAmmo>Return when out of ammo</MF_Settings_DroneReturnAmmo>
+  <MF_Settings_DroneReturnAmmo_Desc>Return once every weapon module that uses ammo is empty. Frames with a ranged weapon that needs no ammo stay out.</MF_Settings_DroneReturnAmmo_Desc>
+  <MF_Settings_DroneGuardRadius>Guard radius: {0} cells</MF_Settings_DroneGuardRadius>
+  <MF_Settings_DroneGuardRadius_Desc>How far from its post a guarding frame moves to fight.</MF_Settings_DroneGuardRadius_Desc>
+  <MF_Settings_DroneStandDown>Return {0} hours after an alert ends</MF_Settings_DroneStandDown>
+  <MF_Settings_DroneStandDown_Desc>How long a frame that deployed on alert stays out after the last threat is gone.</MF_Settings_DroneStandDown_Desc>
+
 </LanguageData>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- EN: separate sealed pilots from exosuits -->
+  <MF_ForceSeparatePilot.label>強制分離嵌入機體的駕駛員</MF_ForceSeparatePilot.label>
+
+  <!-- EN: separate -->
+  <MF_ForceSeparatePilot.verb>強制分離</MF_ForceSeparatePilot.verb>
+
+  <!-- EN: separating -->
+  <MF_ForceSeparatePilot.gerund>強制分離</MF_ForceSeparatePilot.gerund>
+
+  <!-- EN: carry incapacitated pilots to their exosuits -->
+  <MF_CarryPilotToGantry_Haul.label>把無法行動的駕駛員送上機體</MF_CarryPilotToGantry_Haul.label>
+
+  <!-- EN: board a pilot at -->
+  <MF_CarryPilotToGantry_Haul.verb>送駕駛員登上</MF_CarryPilotToGantry_Haul.verb>
+
+  <!-- EN: boarding a pilot at -->
+  <MF_CarryPilotToGantry_Haul.gerund>送駕駛員登上</MF_CarryPilotToGantry_Haul.gerund>
+
+  <!-- EN: carry incapacitated pilots to their exosuits -->
+  <MF_CarryPilotToGantry_Doctor.label>把無法行動的駕駛員送上機體</MF_CarryPilotToGantry_Doctor.label>
+
+  <!-- EN: board a pilot at -->
+  <MF_CarryPilotToGantry_Doctor.verb>送駕駛員登上</MF_CarryPilotToGantry_Doctor.verb>
+
+  <!-- EN: boarding a pilot at -->
+  <MF_CarryPilotToGantry_Doctor.gerund>送駕駛員登上</MF_CarryPilotToGantry_Doctor.gerund>
+
+</LanguageData>

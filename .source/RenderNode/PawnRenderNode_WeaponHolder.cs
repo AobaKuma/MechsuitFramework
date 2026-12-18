@@ -22,7 +22,9 @@ namespace Exosuit
 
         public ThingWithComps Weapon {
             get {
-                return weapon??= apparel?.GetComp<CompModuleWeapon>()?.Weapon;
+                weapon ??= apparel?.GetComp<CompModuleWeapon>()?.Weapon;
+                // 武器架的内容会变，不能缓存
+                return weapon ?? apparel?.GetComp<CompWeaponRack>()?.DisplayWeapon;
             } 
         }
 

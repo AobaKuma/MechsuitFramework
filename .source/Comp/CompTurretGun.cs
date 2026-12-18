@@ -173,11 +173,15 @@ namespace Mechsuit
                 if (PawnOwner == null) return false;
                 if (!PawnOwner.Spawned || PawnOwner.Downed || PawnOwner.Dead || !PawnOwner.Awake())
                     return false;
-                if (!PawnOwner.Drafted && !Props.attackUndrafted)
+                // AI 辅助（§6.3）：没有征召时也会自动开火
+                if (!PawnOwner.Drafted && !Props.attackUndrafted && !Exosuit.CapabilityUtility.HasCapability(PawnOwner, Exosuit.CapabilityDefOf.MF_Cap_Unmanned))
                     return false;
                 if (PawnOwner.stances.stunner.Stunned)
                     return false;
                 if (TurretDestroyed)
+                    return false;
+                // 装在完全损坏模块上的炮塔停火（§7.1）
+                if (Exosuit.MechUtility.IsWreckedModule(parent))
                     return false;
                 CompCanBeDormant compCanBeDormant = PawnOwner.TryGetComp<CompCanBeDormant>();
                 if (compCanBeDormant != null && !compCanBeDormant.Awake)

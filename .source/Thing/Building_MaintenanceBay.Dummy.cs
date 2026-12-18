@@ -114,6 +114,13 @@ namespace Exosuit
             if (module == null || module.Destroyed) return null;
             Map map = MapHeld;
             IntVec3 cell = Spawned ? InteractionCell : PositionHeld;
+            if (module.IsWreckedModule())
+            {
+                // 完全损坏的模块没有物品形态，直接拆成原料（§7.2）
+                List<Thing> products = MechUtility.Salvage(module);
+                MechUtility.PlaceAll(products, cell, map, "salvaged module");
+                return products.FirstOrDefault();
+            }
             Thing item = module.def.IsApparel && module.IsModule() ? MechUtility.Conversion(module) : module;
             if (item == null) return null;
             item.holdingOwner?.Remove(item);
@@ -133,13 +140,8 @@ namespace Exosuit
             if (dummy?.apparel == null || map == null) return;
             foreach (Apparel a in dummy.apparel.WornApparel.ToList())
             {
-                Thing item = a.IsModule() ? MechUtility.Conversion(a) : a;
-                if (item == null) continue;
-                item.holdingOwner?.Remove(item);
-                if (!GenPlace.TryPlaceThing(item, pos, map, ThingPlaceMode.Near))
-                {
-                    Log.Error($"[Exosuit] {this} could not place module {item} while being destroyed.");
-                }
+                // 龙门架被毁时，完全损坏的模块按原地拆解的比例回收
+                MechUtility.PlaceAll(MechUtility.ConvertOrSalvage(a, MechUtility.InPlaceSalvageFactor), pos, map, "gantry destroyed");
             }
         }
 

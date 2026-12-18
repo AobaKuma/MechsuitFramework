@@ -53,6 +53,18 @@ namespace Exosuit
         }
     }
 
+    // 倒地、死亡时会丢下全部装备：装了武器架就先把武器收回架上
+    [HarmonyPatch(typeof(Pawn_EquipmentTracker), nameof(Pawn_EquipmentTracker.DropAllEquipment))]
+    static class Pawn_EquipmentTracker_DropAllEquipment
+    {
+        [HarmonyPrefix]
+        static void DropAllEquipment(Pawn_EquipmentTracker __instance)
+        {
+            if (__instance.Primary == null) return;
+            CompWeaponRack.For(__instance.pawn)?.Notify_DroppingEquipment(__instance.pawn);
+        }
+    }
+
     [HarmonyPatch(
         typeof(EquipmentUtility), 
         nameof(EquipmentUtility.CanEquip), 

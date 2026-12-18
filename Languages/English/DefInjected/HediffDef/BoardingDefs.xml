@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <MF_SeparationTrauma.label>separation trauma</MF_SeparationTrauma.label>
+
+  <MF_SeparationTrauma.description>The after-effects of being cut out of an exosuit that was never meant to let its pilot go. It fades over several days.</MF_SeparationTrauma.description>
+
+  <MF_SeparationTrauma.stages.minor.label>minor</MF_SeparationTrauma.stages.minor.label>
+
+  <MF_SeparationTrauma.stages.moderate.label>moderate</MF_SeparationTrauma.stages.moderate.label>
+
+  <MF_SeparationTrauma.stages.severe.label>severe</MF_SeparationTrauma.stages.severe.label>
+
+</LanguageData>

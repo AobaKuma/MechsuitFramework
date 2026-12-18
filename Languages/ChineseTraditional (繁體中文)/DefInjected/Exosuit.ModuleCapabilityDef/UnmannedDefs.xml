@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- EN: unmanned operation -->
+  <MF_Cap_Unmanned.label>無人駕駛</MF_Cap_Unmanned.label>
+
+  <!-- EN: The frame can leave the gantry without a pilot. It guards an area, escorts a colonist or stands by on its own, and fights under direct orders while drafted. A colonist can still board it at any time. -->
+  <MF_Cap_Unmanned.description>機體可以在沒有駕駛員的情況下從龍門架出擊。平時自行守備、護衛殖民者或待命，徵召後可以直接指揮作戰。殖民者隨時可以登機接手。</MF_Cap_Unmanned.description>
+
+</LanguageData>

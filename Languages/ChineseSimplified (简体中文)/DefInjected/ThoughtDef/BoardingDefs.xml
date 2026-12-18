@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- EN: torn from my frame -->
+  <MF_SeparatedFromFrame.stages.torn_from_my_frame.label>与机体分离</MF_SeparatedFromFrame.stages.torn_from_my_frame.label>
+
+  <!-- EN: I was one with that machine. They cut me out of it. -->
+  <MF_SeparatedFromFrame.stages.torn_from_my_frame.description>我和那台机体本来是一体的，他们却把我切了出来。</MF_SeparatedFromFrame.stages.torn_from_my_frame.description>
+
+</LanguageData>

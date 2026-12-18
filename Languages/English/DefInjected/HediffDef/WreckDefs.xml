@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <MF_FrameDisabled.label>trapped in disabled exosuit</MF_FrameDisabled.label>
+
+  <MF_FrameDisabled.description>This person is sealed inside an exosuit whose core frame has been knocked out. The frame cannot move until the pilot is separated from it at a gantry.</MF_FrameDisabled.description>
+
+</LanguageData>

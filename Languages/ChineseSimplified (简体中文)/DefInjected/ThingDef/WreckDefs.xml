@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- EN: disabled exosuit -->
+  <MF_DisabledFrame.label>瘫痪机体</MF_DisabledFrame.label>
+
+  <!-- EN: An exosuit whose core frame has been knocked out. It still holds every module that was installed on it. Haul it back to a maintenance gantry to replace the core, or dismantle it where it lies to recover some materials. -->
+  <MF_DisabledFrame.description>核心被击毁的外骨骼机体，原本装着的模块都还在里面。拖回整备架可以更换核心，或是原地拆解回收部分原料。</MF_DisabledFrame.description>
+
+</LanguageData>

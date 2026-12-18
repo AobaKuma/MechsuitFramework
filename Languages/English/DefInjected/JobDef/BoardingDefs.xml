@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <WG_GetOffInField.reportString>getting out of the exosuit.</WG_GetOffInField.reportString>
+
+  <WG_SeizeFieldDock.reportString>seizing TargetA.</WG_SeizeFieldDock.reportString>
+
+  <WG_ForceSeparateAtGantry.reportString>separating TargetB from the exosuit.</WG_ForceSeparateAtGantry.reportString>
+
+  <WG_CarryPilotToGantry.reportString>putting TargetB into the exosuit at TargetA.</WG_CarryPilotToGantry.reportString>
+
+</LanguageData>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- EN: parked exosuit -->
+  <MF_Building_FieldDock.label>停放的機體</MF_Building_FieldDock.label>
+
+  <!-- EN: An exosuit its pilot has left standing in the field. It provides cover, and any damage it takes is dealt to the frame's own structure. Enemies can climb in and take it if nobody is watching. Anyone who can pilot it may board it again; deconstructing it takes the modules off. -->
+  <MF_Building_FieldDock.description>駕駛員留在野外的機體。可以當作掩體，受到的傷害會直接扣在機體的結構值上。沒有人看守時，敵人可能會登上去把它開走。能駕駛它的人都可以重新登機；拆除時會把模塊卸下來。</MF_Building_FieldDock.description>
+
+</LanguageData>

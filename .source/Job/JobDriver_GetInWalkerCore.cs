@@ -37,9 +37,14 @@ namespace Exosuit
     {
         protected const TargetIndex maintenanceBay = TargetIndex.A;
         protected Building_MaintenanceBay Bay => this.job.GetTarget(maintenanceBay).Thing as Building_MaintenanceBay;
-        protected int Wait => (int)(200 + 200 * (1 - Bay.GetStatValue(StatDefOf.WorkTableWorkSpeedFactor, true)));
+        protected int Wait => MechUtility.GetBoardingTicks(pawn, Bay?.Core, Bay?.BoardingContextHere ?? BoardingContext.Gantry, Bay);
         public override bool TryMakePreToilReservations(bool errorOnFailed)
         {
+            if (Bay != null && Bay.HasGearCore && MechUtility.CanGearUpCapabilities(pawn, Bay) is { Accepted: false } capabilityReport)
+            {
+                Messages.Message(capabilityReport.Reason, pawn, MessageTypeDefOf.RejectInput, false);
+                return false;
+            }
 
             if (!Bay.CanGear(pawn,out _))
             {
@@ -58,44 +63,11 @@ namespace Exosuit
                 return false;
             }
 
-            if (Bay.Core.Extesnsion is ExosuitExt mod and not null)
+            AcceptanceReport pilotReport = MechUtility.MeetsPilotRequirements(pawn, Bay.Core);
+            if (!pilotReport)
             {
-                if (mod.RequireAdult && !pawn.DevelopmentalStage.Adult())
-                {
-                    Messages.Message("WG_TooYoungToPilot".Translate(GetActor().Name.ToString()), MessageTypeDefOf.RejectInput, false);
-                    return false;
-                }
-                if (pawn.BodySize > mod.BodySizeCap)
-                {
-                    Messages.Message("WG_TooBigForPilot".Translate(GetActor().Name.ToString()), MessageTypeDefOf.RejectInput, false);
-                    return false;
-                }
-                if (mod.RequiredApparelTag != null)
-                {
-                    if (!GetActor().apparel.WornApparel.Where(p => p.def.apparel.tags.Contains(mod.RequiredApparelTag)).Any())
-                    {
-                        Messages.Message("WG_RequirePilotSuit".Translate(GetActor().Name.ToString()), MessageTypeDefOf.RejectInput, false);
-                        return false;
-                    }
-                }
-                if (mod.RequiredHediff != null && !GetActor().health.hediffSet.HasHediff(mod.RequiredHediff))
-                {
-                    Messages.Message("WG_RequireBionic".Translate(GetActor().Name.ToString()), MessageTypeDefOf.RejectInput, false);
-                    return false;
-                }
-            }
-            else
-            {
-                if (this.pawn.BodySize > 1.25)
-                {
-                    Messages.Message("WG_TooBigForPilot".Translate(GetActor().Label), MessageTypeDefOf.RejectInput, false);
-                    return false;
-                }
-                if (!pawn.DevelopmentalStage.Adult())
-                {
-                    Messages.Message("WG_TooYoungToPilot".Translate(GetActor().Name.ToString()), MessageTypeDefOf.RejectInput, false);
-                    return false;
-                }
+                Messages.Message(pilotReport.Reason, MessageTypeDefOf.RejectInput, false);
+                return false;
             }
 
             return this.pawn.Reserve(this.job.GetTarget(maintenanceBay), this.job, errorOnFailed: errorOnFailed);

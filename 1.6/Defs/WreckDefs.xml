@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 模块完全损坏、核心瘫痪与鹵获（UpdatePlan §7） -->
+<Defs>
+
+  <!-- 瘫痪机体：内含全部模块，可以拖回龙门架或原地拆解。没有仓储分类，一般搬运不会碰它 -->
+  <ThingDef>
+    <defName>MF_DisabledFrame</defName>
+    <label>disabled exosuit</label>
+    <description>An exosuit whose core frame has been knocked out. It still holds every module that was installed on it. Haul it back to a maintenance gantry to replace the core, or dismantle it where it lies to recover some materials.</description>
+    <thingClass>Exosuit.DisabledFrame</thingClass>
+    <category>Item</category>
+    <selectable>true</selectable>
+    <drawerType>MapMeshOnly</drawerType>
+    <altitudeLayer>Item</altitudeLayer>
+    <graphicData>
+      <texPath>Things/Building/MechChunk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <useHitPoints>true</useHitPoints>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <stackLimit>1</stackLimit>
+    <pathCost>14</pathCost>
+    <rotatable>false</rotatable>
+    <tickerType>Never</tickerType>
+    <alwaysHaulable>false</alwaysHaulable>
+    <designateHaulable>false</designateHaulable>
+    <drawGUIOverlay>false</drawGUIOverlay>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Mass>60</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Beauty>-10</Beauty>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+
+  <!-- 永久锁定的驾驶员弹不出来，留在瘫痪的机体里倒地 -->
+  <HediffDef>
+    <defName>MF_FrameDisabled</defName>
+    <label>trapped in disabled exosuit</label>
+    <description>This person is sealed inside an exosuit whose core frame has been knocked out. The frame cannot move until the pilot is separated from it at a gantry.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.9, 0.5, 0.3)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <setMax>0</setMax>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <WorkGiverDef>
+    <defName>MF_HaulDisabledFrame</defName>
+    <label>haul disabled exosuits to gantries</label>
+    <giverClass>Exosuit.WorkGiver_HaulDisabledFrame</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>20</priorityInType>
+    <verb>haul</verb>
+    <gerund>hauling</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>MF_HackCapturedFrame</defName>
+    <label>hack captured exosuits</label>
+    <giverClass>Exosuit.WorkGiver_HackCapturedFrame</giverClass>
+    <workType>Crafting</workType>
+    <priorityInType>450</priorityInType>
+    <verb>hack</verb>
+    <gerund>hacking</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <JobDef>
+    <defName>WG_HaulDisabledFrame</defName>
+    <driverClass>Exosuit.JobDriver_HaulDisabledFrame</driverClass>
+    <reportString>hauling TargetA to TargetB.</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
+    <defName>WG_SalvageDisabledFrame</defName>
+    <driverClass>Exosuit.JobDriver_SalvageDisabledFrame</driverClass>
+    <reportString>dismantling TargetA.</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
+    <defName>WG_HackCapturedFrame</defName>
+    <driverClass>Exosuit.JobDriver_HackCapturedFrame</driverClass>
+    <reportString>hacking the exosuit on TargetA.</reportString>
+    <suspendable>true</suspendable>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+
+</Defs>

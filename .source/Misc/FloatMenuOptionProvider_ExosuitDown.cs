@@ -44,6 +44,13 @@ namespace Exosuit
                 }
             }
             LessonAutoActivator.TeachOpportunity(ConceptDef.Named("WG_Frame_Capture"), OpportunityType.Important);
+            // 活着的驾驶员拆机等同强制下机，不能下机的机体（永久锁定）只能在驾驶员死后拆
+            AcceptanceReport gearOff = clickedPawn.CanGearOff();
+            if (!gearOff)
+            {
+                yield return new FloatMenuOption("WG_Job_DisassembleFrame".Translate() + ": " + gearOff.Reason, null);
+                yield break;
+            }
             yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption("WG_Job_DisassembleFrame".Translate(), delegate
                 {
                     selectedPawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.WG_DisassembleWalkerCore, clickedPawn), JobTag.DraftedOrder);

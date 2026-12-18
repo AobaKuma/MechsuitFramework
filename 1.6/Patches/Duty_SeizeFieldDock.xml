@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 突袭者在交战之前，先看附近有没有没人看守的停放机体（UpdatePlan §3） -->
+<Patch>
+  <Operation Class="PatchOperationInsert">
+    <xpath>/Defs/DutyDef[defName="AssaultColony"]/thinkNode/subNodes/li[@Class="JobGiver_AIFightEnemies"]</xpath>
+    <value>
+      <li Class="Exosuit.JobGiver_StealParkedExosuit" />
+    </value>
+  </Operation>
+</Patch>

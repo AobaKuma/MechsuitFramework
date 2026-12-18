@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 无人机的 CE 体型、近战工具与携带量。机体自己的属性另外加在上面 -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/ThingDef[defName="MF_ExosuitDrone"]</xpath>
+    <value>
+      <li Class="CombatExtended.RacePropertiesExtensionCE">
+        <bodyShape>Humanoid</bodyShape>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="MF_ExosuitDrone"]/statBases</xpath>
+    <value>
+      <CarryWeight>50</CarryWeight>
+      <CarryBulk>20</CarryBulk>
+      <AimingAccuracy>1</AimingAccuracy>
+      <ShootingAccuracyPawn>1</ShootingAccuracyPawn>
+      <MeleeDodgeChance>0.05</MeleeDodgeChance>
+      <MeleeCritChance>0.1</MeleeCritChance>
+      <MeleeParryChance>0.1</MeleeParryChance>
+      <SmokeSensitivity>0</SmokeSensitivity>
+      <NightVisionEfficiency>0.8</NightVisionEfficiency>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MF_ExosuitDrone"]/tools</xpath>
+    <value>
+      <tools>
+        <li Class="CombatExtended.ToolCE">
+          <label>left fist</label>
+          <labelNoLocation>fist</labelNoLocation>
+          <capacities>
+            <li>Blunt</li>
+          </capacities>
+          <power>8</power>
+          <cooldownTime>2</cooldownTime>
+          <linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
+          <armorPenetrationBlunt>2</armorPenetrationBlunt>
+        </li>
+        <li Class="CombatExtended.ToolCE">
+          <label>right fist</label>
+          <labelNoLocation>fist</labelNoLocation>
+          <capacities>
+            <li>Blunt</li>
+          </capacities>
+          <power>8</power>
+          <cooldownTime>2</cooldownTime>
+          <linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+          <armorPenetrationBlunt>2</armorPenetrationBlunt>
+        </li>
+      </tools>
+    </value>
+  </Operation>
+</Patch>

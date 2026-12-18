@@ -72,9 +72,9 @@ namespace Exosuit
         private List<IModuleTopExtensionUI> GetActiveTopExtensions()
         {
             List<IModuleTopExtensionUI> list = new();
-            if (Parent?.Dummy?.apparel == null) return list;
+            if (Parent?.MaintenanceSubject?.apparel == null) return list;
             
-            foreach (Apparel apparel in Parent.Dummy.apparel.WornApparel)
+            foreach (Apparel apparel in Parent.MaintenanceSubject.apparel.WornApparel)
             {
                 foreach (ThingComp comp in apparel.AllComps)
                 {
@@ -90,9 +90,9 @@ namespace Exosuit
         // 获取当前激活的拓展 UI 组件
         private IModuleExtensionUI GetActiveExtensionUI()
         {
-            if (Parent?.Dummy?.apparel == null) return null;
+            if (Parent?.MaintenanceSubject?.apparel == null) return null;
             
-            foreach (Apparel apparel in Parent.Dummy.apparel.WornApparel)
+            foreach (Apparel apparel in Parent.MaintenanceSubject.apparel.WornApparel)
             {
                 foreach (ThingComp comp in apparel.AllComps)
                 {
@@ -159,7 +159,7 @@ namespace Exosuit
                 Draw_GizmoSlot(i);
             }
             //提示信息
-            if (!Parent.HasGearCore)
+            if (!Parent.SubjectHasCore)
             {
                 string text = "WG_BayTip".Translate();
                 Rect labelRect = new(new(14f, inner.y), CalcSize(text));
@@ -170,7 +170,7 @@ namespace Exosuit
             }
             else
             {
-                string text = Parent.Core.Label.CapitalizeFirst();
+                string text = Parent.SubjectCore.Label.CapitalizeFirst();
                 Rect labelRect = new(new(14f, inner.y), CalcSize(text));
                 Widgets.Label(labelRect, text);
                 LessonAutoActivator.TeachOpportunity(ConceptDef.Named("WG_Gantry_PayloadCapacity"), this.Parent, OpportunityType.GoodToKnow);
@@ -209,7 +209,7 @@ namespace Exosuit
                             if (Widgets.ButtonImage(gizmoRect, Resources.rotateButton))
                             {
                                 direction.Rotate(RotationDirection.Clockwise);
-                                PortraitsCache.SetDirty(Parent.Dummy);
+                                PortraitsCache.SetDirty(Parent.MaintenanceSubject);
                             }
                             break;
                         case 2:
@@ -217,7 +217,7 @@ namespace Exosuit
                             if (Widgets.ButtonImage(gizmoRect, Resources.rotateOppoButton))
                             {
                                 direction.Rotate(RotationDirection.Counterclockwise);
-                                PortraitsCache.SetDirty(Parent.Dummy);
+                                PortraitsCache.SetDirty(Parent.MaintenanceSubject);
                             }
                             break;
                         default:
@@ -307,7 +307,7 @@ namespace Exosuit
         {
             var slot = PositionWSlot.TryGetValue(Order);
 
-            if (Order > 0&&Parent.HasGearCore)
+            if (Order > 0&&Parent.SubjectHasCore)
             {
                 slot ??= PositionWSlot[0].supportedSlots.Find(s => s.uiPriority == Order);
             }
@@ -320,7 +320,7 @@ namespace Exosuit
                 Vector2 position = positions[Order];
                 Rect gizmoRect = new(position, GizmoSize * (Order > 0 ? 1f : 2f));
 
-                bool disabled = Order > 0 && Parent.HasGearCore && (slot==null ||(OccupiedSlots[PositionWSlot[0]]
+                bool disabled = Order > 0 && Parent.SubjectHasCore && (slot==null ||(OccupiedSlots[PositionWSlot[0]]
                         ?.TryGetComp<CompSuitModule>().Props.ItemDef?.GetCompProperties<CompProperties_ExosuitModule>()?.disabledSlots?.Contains(slot) ?? false));
                 Thing thing = null;
                 bool hasThing = slot != null && OccupiedSlots.TryGetValue(slot, out thing);
@@ -363,6 +363,17 @@ namespace Exosuit
                     {
                         statusText = "Disabled".Translate();
                         statusColor = Color.gray;
+                    }
+                    else if (isPendingRemove && hasThing && thing.IsWreckedModule())
+                    {
+                        statusText = "MF_PendingSalvage".Translate();
+                        statusColor = new Color(1f, 0.5f, 0.5f);
+                    }
+                    else if (hasThing && thing.IsWreckedModule())
+                    {
+                        // 完全损坏：不能修，只能拆除回收（§7.2）
+                        statusText = "MF_ModuleWreckedStatus".Translate();
+                        statusColor = new Color(1f, 0.35f, 0.2f);
                     }
                     else if (isPendingReplace)
                     {
@@ -537,7 +548,7 @@ namespace Exosuit
                         if (core.Extesnsion?.bayRenderOffset != null) offset += core.Extesnsion.bayRenderOffset;
                         if (core.Extesnsion?.bayRenderScale != null) scale *= core.Extesnsion.bayRenderScale;
                     }
-                    RenderTexture portrait = PortraitsCache.Get(Parent.Dummy, rect.size, direction, cameraOffset: offset, cameraZoom: scale);
+                    RenderTexture portrait = PortraitsCache.Get(Parent.MaintenanceSubject, rect.size, direction, cameraOffset: offset, cameraZoom: scale);
                     Widgets.DrawTextureFitted(rect, portrait, 1f);
                 }
                 else
@@ -577,9 +588,23 @@ namespace Exosuit
         private List<FloatMenuOption> GizmoFloatMenu(SlotDef slot)
         {
             List<FloatMenuOption> options = [];
+
+            // 敌方机体破解前不能装也不能拆（§7.5）
+            if (Parent.HackLocked)
+            {
+                options.Add(new("MF_Bay_HackLocked".Translate(), null));
+                return options;
+            }
             
             // 检查是否是核心槽位 (Check if it is a core slot.)
             bool isCoreSlot = slot != null && slot.isCoreFrame;
+
+            // 对接中：只能更换非核心模块（§2.2.1）
+            if (Parent.DockedPilot != null && (slot == null || isCoreSlot || !Parent.Ext.CanSwapModulesDocked))
+            {
+                options.Add(new((Parent.Ext.CanSwapModulesDocked ? "MF_DockedSwap_CoreLocked" : "MF_DockedSwap_NotSupported").Translate(), null));
+                return options;
+            }
             
             // 如果核心工作进行中且不是核心槽位，显示提示并只允许取消核心工作 (If a core task is in progress and it is not in a core slot, a prompt will be displayed, and only canceling the core task will be allowed.)
             if (!isCoreSlot && Parent.IsCoreWorkInProgress())
@@ -634,6 +659,15 @@ namespace Exosuit
                             Parent.CancelPendingWork(slot);
                         }, MenuOptionPriority.High));
                     }
+                }
+                else if (t.IsWreckedModule())
+                {
+                    // 拆除回收：预估以 8 级工艺（产量 ×1.0）计算
+                    string estimate = MechUtility.SalvageEstimateString(t);
+                    options.Add(new("MF_RequestSalvage".Translate(t.LabelNoParenthesisCap, estimate), () =>
+                    {
+                        RequestRemoveModule(slot);
+                    }, MenuOptionPriority.High));
                 }
                 else
                 {
@@ -814,7 +848,7 @@ namespace Exosuit
             // 结构值
             WidgetRow row = new(rect.x, curY, UIDirection.RightThenDown, rect.width, gap: -4);
             row.Label("WG_OverallArmor".Translate());
-            string structrueInt = Parent.Core?.LabelHPPart.ToString();
+            string structrueInt = Parent.SubjectCore?.LabelHPPart.ToString();
             row.Gap(rect.width - CalcSize("WG_OverallArmor".Translate() + structrueInt).x - 8f);
             row.Label(structrueInt);
 
@@ -839,8 +873,8 @@ namespace Exosuit
                 }
                 else if (statDef == StatDefOf.MoveSpeed)
                 {
-                    if (!Parent.Dummy.TryGetExosuitCore(out var core)) continue;
-                    v += "{0} c/s".Formatted(Parent.GetStatValueForPawn(statDef, Parent.Dummy, true).ToString("0.##"));
+                    if (!Parent.MaintenanceSubject.TryGetExosuitCore(out var core)) continue;
+                    v += "{0} c/s".Formatted(Parent.GetStatValueForPawn(statDef, Parent.MaintenanceSubject, true).ToString("0.##"));
                 }
                 else
                 {
@@ -1014,13 +1048,14 @@ namespace Exosuit
     {
         private Building_MaintenanceBay Parent => SelThing as Building_MaintenanceBay;
 
-        private Dictionary<SlotDef, Thing> OccupiedSlots => Parent.occupiedSlots;
+        // 对接时显示驾驶员身上的模块，否则是架上的机体
+        private Dictionary<SlotDef, Thing> OccupiedSlots => Parent.SubjectSlots;
 
-        private Dictionary<int, SlotDef> PositionWSlot => Parent.positionWSlot;
+        private Dictionary<int, SlotDef> PositionWSlot => Parent.SubjectPositionWSlot;
 
-        private float CurrentLoad => Parent.Core?.DeadWeight ?? 0f;
+        private float CurrentLoad => Parent.SubjectCore?.DeadWeight ?? 0f;
 
-        private float MassCapacity => Parent.Core?.Capacity ?? 0f;
+        private float MassCapacity => Parent.SubjectCore?.Capacity ?? 0f;
 
         private IEnumerable<Thing> GetAvailableModules(SlotDef slot, bool isCoreFrame) => Parent.GetAvailableModules(slot, isCoreFrame);
 

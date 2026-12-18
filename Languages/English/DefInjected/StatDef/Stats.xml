@@ -23,4 +23,11 @@
   <!-- EN: Movement speed provided by exosuit modules. -->
   <ExosuitMoveSpeed.description>Movement speed provided by exosuit modules.</ExosuitMoveSpeed.description>
   
+
+  <MF_BoardingTicks.label>boarding time</MF_BoardingTicks.label>
+  <MF_BoardingTicks.description>Base time it takes a pilot to get into or out of this frame at a gantry, before the gantry's work speed and other factors.</MF_BoardingTicks.description>
+  <MF_BoardingTicks.formatString>{0} ticks</MF_BoardingTicks.formatString>
+  <MF_PilotBoardingSpeed.label>exosuit boarding speed</MF_PilotBoardingSpeed.label>
+  <MF_PilotBoardingSpeed.description>How fast this person gets into or out of an exosuit.</MF_PilotBoardingSpeed.description>
+
 </LanguageData>

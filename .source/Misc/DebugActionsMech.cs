@@ -16,6 +16,38 @@ namespace Exosuit
             if (DebugLog)
                 Verse.Log.Message(message);
         }
+        // 护甲模型（§8.3）：每组护甲 / 穿甲各打 1000 次 10 点伤害，比较预览表的期望值和实际结果
+        [DebugAction("Mechsuit", "Simulate armor model (1000 hits)", false, false, false, false, false, 0, false, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        public static void SimulateArmorModel()
+        {
+            const int Hits = 1000;
+            const float Damage = 10f;
+            (float armor, float pen)[] rows = [(1.0f, 0.15f), (1.0f, 0.35f), (1.6f, 0.15f), (1.6f, 0.35f), (1.6f, 0.6f), (2.2f, 0.15f), (2.2f, 0.35f), (2.2f, 0.6f)];
+            Pawn any = Find.CurrentMap.mapPawns.AllPawnsSpawned.FirstOrDefault();
+            float minWear = ExosuitSettings.Instance.minStructureWear;
+            System.Text.StringBuilder sb = new($"[Exosuit] Armor simulation: {Hits} hits of {Damage} damage each (mode {ExosuitSettings.Instance.armorMode})\n");
+            foreach ((float armor, float pen) in rows)
+            {
+                float balanced = 0f;
+                for (int i = 0; i < Hits; i++) balanced += ExosuitArmorModel.ApplyBalanced(Damage, armor, pen);
+                float original = 0f;
+                if (any != null)
+                {
+                    for (int i = 0; i < Hits; i++)
+                    {
+                        float amount = Damage;
+                        DamageDef def = DamageDefOf.Bullet;
+                        float effective = pen * 2f > armor && Rand.Chance(0.25f) ? armor / 2f : armor;
+                        ArmorUtility.ApplyArmor(ref amount, pen, effective, null, ref def, any, out _);
+                        original += amount;
+                    }
+                }
+                sb.AppendLine($"armor {armor:P0} / AP {pen:P0}: original expected {ExosuitArmorModel.OriginalOdds(armor, pen).ExpectedFraction(0f) * Damage:F2}, simulated {original / Hits:F2}"
+                    + $" | balanced expected {ExosuitArmorModel.BalancedOdds(armor, pen).ExpectedFraction(minWear) * Damage:F2}, simulated {balanced / Hits:F2}");
+            }
+            Log.Message(sb.ToString());
+        }
+
         [DebugAction("Mechsuit", "Spawn Hostile Ammo Dragoon", false, false, false, false, false, 0, false, actionType = DebugActionType.ToolMap, allowedGameStates = AllowedGameStates.PlayingOnMap)]
         public static void SpawnHostileAmmoDragoon()
         {

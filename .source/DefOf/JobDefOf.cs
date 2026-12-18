@@ -73,5 +73,38 @@ namespace Exosuit
         
         // 清空弹药背包（切换弹种时需要先清空）
         public static JobDef WG_ClearAmmoBackpack;
+
+        // 不下机，站进龙门架等待整备与治疗（对接）
+        public static JobDef WG_DockAtGantry;
+
+        // 把瘫痪机体拖回龙门架（§7.4）
+        public static JobDef WG_HaulDisabledFrame;
+
+        // 原地拆解瘫痪机体，回收 ×0.5（§7.4）
+        public static JobDef WG_SalvageDisabledFrame;
+
+        // 破解龙门架上的敌方机体（§7.5）
+        public static JobDef WG_HackCapturedFrame;
+
+        // 医生强制分离永久锁定的驾驶员（§4）
+        public static JobDef WG_ForceSeparateAtGantry;
+
+        // 原地下机，把机体停在野外（§3）
+        public static JobDef WG_GetOffInField;
+
+        // 敌人夺取停放在野外的机体（§3）
+        public static JobDef WG_SeizeFieldDock;
+
+        // 把无法行动的驾驶员送上龙门架登机（§5）
+        public static JobDef WG_CarryPilotToGantry;
+
+        // 无人机返回母港（§6.4）
+        public static JobDef MF_DroneReturn;
+
+        // 登上已经出击的无人机（§6.3）
+        public static JobDef MF_BoardDrone;
+
+        // 在野外下机并把机体交给 AI（§6.3）
+        public static JobDef MF_HandOverToAI;
     }
 }

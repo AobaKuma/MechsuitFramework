@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 随地上下机与永久锁定（UpdatePlan §3、§4） -->
+<Defs>
+
+  <!-- 停在野外的机体：由「原地下机」生成，不能建造。受到的伤害算在机体的结构值上，重新登机后消失。 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>MF_Building_FieldDock</defName>
+    <label>parked exosuit</label>
+    <description>An exosuit its pilot has left standing in the field. It provides cover, and any damage it takes is dealt to the frame's own structure. Enemies can climb in and take it if nobody is watching. Anyone who can pilot it may board it again; deconstructing it takes the modules off.</description>
+    <thingClass>Exosuit.Building_FieldDock</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <graphicData>
+      <texPath>Things/Building/ParkingSpot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <uiIconPath>Things/Building/MaintenanceBay</uiIconPath>
+    <size>(3,3)</size>
+    <rotatable>true</rotatable>
+    <tickerType>Normal</tickerType>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <blockLight>false</blockLight>
+    <blockWind>false</blockWind>
+    <castEdgeShadows>false</castEdgeShadows>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,0)</interactionCellOffset>
+    <preventSkyfallersLandingOn>true</preventSkyfallersLandingOn>
+    <useHitPoints>true</useHitPoints>
+    <stealable>false</stealable>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <scatterableOnMapGen>false</scatterableOnMapGen>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <WorkToBuild>1200</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>0</Beauty>
+      <WorkTableWorkSpeedFactor>1</WorkTableWorkSpeedFactor>
+    </statBases>
+    <building>
+      <alwaysDeconstructible>true</alwaysDeconstructible>
+      <claimable>false</claimable>
+    </building>
+    <comps>
+      <li Class="CompProperties_AssignableToPawn">
+        <drawAssignmentOverlay>true</drawAssignmentOverlay>
+        <compClass>Exosuit.CompAssignableToPawn_Parking</compClass>
+        <maxAssignedPawnsCount>1</maxAssignedPawnsCount>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Exosuit.BayExtension">
+        <isTemporary>true</isTemporary>
+        <canAssistBoarding>true</canAssistBoarding>
+        <boardingTimeFactor>1</boardingTimeFactor>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <JobDef>
+    <defName>WG_GetOffInField</defName>
+    <driverClass>Exosuit.JobDriver_GetOffInField</driverClass>
+    <reportString>getting out of the exosuit.</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
+    <defName>WG_SeizeFieldDock</defName>
+    <driverClass>Exosuit.JobDriver_SeizeFieldDock</driverClass>
+    <reportString>seizing TargetA.</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+    <alwaysShowWeapon>false</alwaysShowWeapon>
+  </JobDef>
+
+  <!-- 强制分离：只能在对接时由医生进行 -->
+  <WorkGiverDef>
+    <defName>MF_ForceSeparatePilot</defName>
+    <label>separate sealed pilots from exosuits</label>
+    <giverClass>Exosuit.WorkGiver_ForceSeparatePilot</giverClass>
+    <workType>Doctor</workType>
+    <priorityInType>65</priorityInType>
+    <verb>separate</verb>
+    <gerund>separating</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <directOrderable>true</directOrderable>
+  </WorkGiverDef>
+
+  <JobDef>
+    <defName>WG_ForceSeparateAtGantry</defName>
+    <driverClass>Exosuit.JobDriver_ForceSeparateAtGantry</driverClass>
+    <reportString>separating TargetB from the exosuit.</reportString>
+    <suspendable>true</suspendable>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+
+  <!-- 协助登机：同一个工作由搬运者或医生执行。右键整备架只显示搬运的那一项。 -->
+  <WorkGiverDef>
+    <defName>MF_CarryPilotToGantry_Haul</defName>
+    <label>carry incapacitated pilots to their exosuits</label>
+    <giverClass>Exosuit.WorkGiver_CarryPilotToGantry</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>95</priorityInType>
+    <verb>board a pilot at</verb>
+    <gerund>boarding a pilot at</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+  <WorkGiverDef>
+    <defName>MF_CarryPilotToGantry_Doctor</defName>
+    <label>carry incapacitated pilots to their exosuits</label>
+    <giverClass>Exosuit.WorkGiver_CarryPilotToGantry</giverClass>
+    <workType>Doctor</workType>
+    <priorityInType>62</priorityInType>
+    <verb>board a pilot at</verb>
+    <gerund>boarding a pilot at</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <directOrderable>false</directOrderable>
+  </WorkGiverDef>
+
+  <JobDef>
+    <defName>WG_CarryPilotToGantry</defName>
+    <driverClass>Exosuit.JobDriver_CarryPilotToGantry</driverClass>
+    <reportString>putting TargetB into the exosuit at TargetA.</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+
+  <HediffDef>
+    <defName>MF_SeparationTrauma</defName>
+    <label>separation trauma</label>
+    <description>The after-effects of being cut out of an exosuit that was never meant to let its pilot go. It fades over several days.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.9, 0.5, 0.3)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>true</everCurableByItem>
+    <initialSeverity>0.6</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.15</severityPerDay>
+        <showDaysToRecover>true</showDaysToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>minor</label>
+        <painOffset>0.03</painOffset>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.08</offset></li>
+          <li><capacity>Manipulation</capacity><offset>-0.08</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <label>moderate</label>
+        <minSeverity>0.35</minSeverity>
+        <painOffset>0.08</painOffset>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.08</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.2</offset></li>
+          <li><capacity>Manipulation</capacity><offset>-0.2</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <label>severe</label>
+        <minSeverity>0.7</minSeverity>
+        <painOffset>0.15</painOffset>
+        <capMods>
+          <li><capacity>Consciousness</capacity><offset>-0.2</offset></li>
+          <li><capacity>Moving</capacity><offset>-0.4</offset></li>
+          <li><capacity>Manipulation</capacity><offset>-0.35</offset></li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>MF_SeparatedFromFrame</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>torn from my frame</label>
+        <description>I was one with that machine. They cut me out of it.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

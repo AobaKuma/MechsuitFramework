@@ -153,9 +153,9 @@ namespace Exosuit.CE
         
         private CompAmmoBackpack GetWildcardBackpack()
         {
-            if (Bay?.Dummy?.apparel == null) return null;
+            if (Bay?.MaintenanceSubject?.apparel == null) return null;
             
-            foreach (var apparel in Bay.Dummy.apparel.WornApparel)
+            foreach (var apparel in Bay.MaintenanceSubject.apparel.WornApparel)
             {
                 if (apparel is not ThingWithComps twc) continue;
                 

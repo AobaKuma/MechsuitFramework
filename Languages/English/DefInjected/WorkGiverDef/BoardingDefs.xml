@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <MF_ForceSeparatePilot.label>separate sealed pilots from exosuits</MF_ForceSeparatePilot.label>
+
+  <MF_ForceSeparatePilot.verb>separate</MF_ForceSeparatePilot.verb>
+
+  <MF_ForceSeparatePilot.gerund>separating</MF_ForceSeparatePilot.gerund>
+
+  <MF_CarryPilotToGantry_Haul.label>carry incapacitated pilots to their exosuits</MF_CarryPilotToGantry_Haul.label>
+
+  <MF_CarryPilotToGantry_Haul.verb>board a pilot at</MF_CarryPilotToGantry_Haul.verb>
+
+  <MF_CarryPilotToGantry_Haul.gerund>boarding a pilot at</MF_CarryPilotToGantry_Haul.gerund>
+
+  <MF_CarryPilotToGantry_Doctor.label>carry incapacitated pilots to their exosuits</MF_CarryPilotToGantry_Doctor.label>
+
+  <MF_CarryPilotToGantry_Doctor.verb>board a pilot at</MF_CarryPilotToGantry_Doctor.verb>
+
+  <MF_CarryPilotToGantry_Doctor.gerund>boarding a pilot at</MF_CarryPilotToGantry_Doctor.gerund>
+
+</LanguageData>

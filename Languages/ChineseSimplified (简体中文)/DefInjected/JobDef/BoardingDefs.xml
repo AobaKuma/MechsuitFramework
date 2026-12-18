@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- EN: getting out of the exosuit. -->
+  <WG_GetOffInField.reportString>原地下机。</WG_GetOffInField.reportString>
+
+  <!-- EN: seizing TargetA. -->
+  <WG_SeizeFieldDock.reportString>夺取TargetA。</WG_SeizeFieldDock.reportString>
+
+  <!-- EN: separating TargetB from the exosuit. -->
+  <WG_ForceSeparateAtGantry.reportString>把TargetB从机体里分离出来。</WG_ForceSeparateAtGantry.reportString>
+
+  <!-- EN: putting TargetB into the exosuit at TargetA. -->
+  <WG_CarryPilotToGantry.reportString>把TargetB送上TargetA的机体。</WG_CarryPilotToGantry.reportString>
+
+</LanguageData>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- EN: unmanned operation -->
+  <MF_Cap_Unmanned.label>unmanned operation</MF_Cap_Unmanned.label>
+
+  <!-- EN: The frame can leave the gantry without a pilot. It guards an area, escorts a colonist or stands by on its own, and fights under direct orders while drafted. A colonist can still board it at any time. -->
+  <MF_Cap_Unmanned.description>The frame can leave the gantry without a pilot. It guards an area, escorts a colonist or stands by on its own, and fights under direct orders while drafted. A colonist can still board it at any time.</MF_Cap_Unmanned.description>
+
+</LanguageData>

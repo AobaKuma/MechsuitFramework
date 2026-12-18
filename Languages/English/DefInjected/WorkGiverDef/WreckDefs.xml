@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <MF_HaulDisabledFrame.label>haul disabled exosuits to gantries</MF_HaulDisabledFrame.label>
+
+  <MF_HaulDisabledFrame.verb>haul</MF_HaulDisabledFrame.verb>
+
+  <MF_HaulDisabledFrame.gerund>hauling</MF_HaulDisabledFrame.gerund>
+
+  <MF_HackCapturedFrame.label>hack captured exosuits</MF_HackCapturedFrame.label>
+
+  <MF_HackCapturedFrame.verb>hack</MF_HackCapturedFrame.verb>
+
+  <MF_HackCapturedFrame.gerund>hacking</MF_HackCapturedFrame.gerund>
+
+</LanguageData>

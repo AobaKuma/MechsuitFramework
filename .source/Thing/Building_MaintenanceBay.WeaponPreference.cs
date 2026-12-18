@@ -26,7 +26,7 @@ namespace Exosuit
             if (Dummy?.apparel == null) yield break;
             foreach (Apparel a in Dummy.apparel.WornApparel)
             {
-                if (a.TryGetComp<CompModuleWeapon>(out var c) && c.Weapon != null)
+                if (a.TryGetComp<CompModuleWeapon>(out var c) && c.Weapon != null && !a.IsWreckedModule())
                 {
                     yield return c;
                 }
@@ -64,7 +64,7 @@ namespace Exosuit
             CompModuleWeapon target = null;
             foreach (Apparel a in pawn.apparel.WornApparel)
             {
-                if (a.TryGetComp<CompModuleWeapon>(out var c) && c.Weapon != null)
+                if (a.TryGetComp<CompModuleWeapon>(out var c) && c.Weapon != null && !a.IsWreckedModule())
                 {
                     bool isMelee = c.Weapon.def.IsMeleeWeapon;
                     bool isRanged = c.Weapon.def.IsRangedWeapon;
@@ -79,22 +79,8 @@ namespace Exosuit
             }
             if (target == null) return;
 
-            ThingWithComps weapon = target.Weapon;
-            if (weapon == null) return;
-            if (pawn.equipment.Primary == weapon) return;
-
-            // 把原武器塞进背包
-            if (pawn.equipment.Primary != null)
-            {
-                pawn.equipment.TryTransferEquipmentToContainer(pawn.equipment.Primary, pawn.inventory.innerContainer);
-            }
-            if (weapon.holdingOwner == null)
-            {
-                weapon.DeSpawnOrDeselect();
-            }
-            weapon.holdingOwner?.Remove(weapon);
-            ThingOwner_TryTransferToContainer.thingListening = null;
-            pawn.equipment.AddEquipment(weapon);
+            // 原武器收进背包
+            MechUtility.EquipModuleWeapon(pawn, target);
         }
 
         #endregion

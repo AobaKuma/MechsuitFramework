@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- EN: trapped in disabled exosuit -->
+  <MF_FrameDisabled.label>受困於機體中</MF_FrameDisabled.label>
+
+  <!-- EN: This person is sealed inside an exosuit whose core frame has been knocked out. The frame cannot move until the pilot is separated from it at a gantry. -->
+  <MF_FrameDisabled.description>這個人受困在癱瘓的外骨骼內，在和機體分離之前動彈不得。</MF_FrameDisabled.description>
+
+</LanguageData>

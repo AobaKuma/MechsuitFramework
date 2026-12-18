@@ -11,10 +11,18 @@ namespace Exosuit
     {
         protected const TargetIndex maintenanceBay = TargetIndex.A;
         protected Building_MaintenanceBay Bay => (Building_MaintenanceBay)job.GetTarget(TargetIndex.A).Thing;
-        protected int Wait => (int)(200 + 200 * (1 - Bay.GetStatValue(StatDefOf.WorkTableWorkSpeedFactor, true)));
+        protected int Wait => MechUtility.GetBoardingTicks(pawn, pawn.TryGetExosuitCore(out Exosuit_Core core) ? core : null, BoardingContext.Gantry, Bay);
 
         public override bool TryMakePreToilReservations(bool errorOnFailed)
         {
+            AcceptanceReport gearOff = pawn.CanGearOff();
+            if (!gearOff)
+            {
+                if (errorOnFailed && !gearOff.Reason.NullOrEmpty()) Messages.Message(gearOff.Reason, pawn, MessageTypeDefOf.RejectInput, false);
+                return false;
+            }
+            Pawn docked = Bay?.DockedPilot;
+            if (docked != null && docked != pawn) return false;
             return this.pawn.Reserve(this.job.GetTarget(maintenanceBay), this.job, errorOnFailed: errorOnFailed);
         }
 

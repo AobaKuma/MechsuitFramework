@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- EN: haul disabled exosuits to gantries -->
+  <MF_HaulDisabledFrame.label>將癱瘓機體拖回整備架</MF_HaulDisabledFrame.label>
+
+  <!-- EN: haul -->
+  <MF_HaulDisabledFrame.verb>拖回</MF_HaulDisabledFrame.verb>
+
+  <!-- EN: hauling -->
+  <MF_HaulDisabledFrame.gerund>拖回</MF_HaulDisabledFrame.gerund>
+
+  <!-- EN: hack captured exosuits -->
+  <MF_HackCapturedFrame.label>破解機體控制系統</MF_HackCapturedFrame.label>
+
+  <!-- EN: hack -->
+  <MF_HackCapturedFrame.verb>破解</MF_HackCapturedFrame.verb>
+
+  <!-- EN: hacking -->
+  <MF_HackCapturedFrame.gerund>破解</MF_HackCapturedFrame.gerund>
+
+</LanguageData>

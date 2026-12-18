@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- EN: separation trauma -->
+  <MF_SeparationTrauma.label>分离创伤</MF_SeparationTrauma.label>
+
+  <!-- EN: The after-effects of being cut out of an exosuit that was never meant to let its pilot go. It fades over several days. -->
+  <MF_SeparationTrauma.description>被人从嵌入式驾驶舱里切割出来留下的后遗症，几天后会逐渐消退。</MF_SeparationTrauma.description>
+
+  <!-- EN: minor -->
+  <MF_SeparationTrauma.stages.minor.label>轻微</MF_SeparationTrauma.stages.minor.label>
+
+  <!-- EN: moderate -->
+  <MF_SeparationTrauma.stages.moderate.label>中度</MF_SeparationTrauma.stages.moderate.label>
+
+  <!-- EN: severe -->
+  <MF_SeparationTrauma.stages.severe.label>严重</MF_SeparationTrauma.stages.severe.label>
+
+</LanguageData>

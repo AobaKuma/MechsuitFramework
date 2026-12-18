@@ -42,7 +42,16 @@ namespace Exosuit
                 initAction = () =>
                 {
                     Pawn actor = this.Takee;
-                    Building.GearDown(actor);
+                    if (actor.CanGearOff())
+                    {
+                        Building.GearDown(actor);
+                    }
+                    else if (Building.CanDock(actor))
+                    {
+                        // 不能下机（永久锁定等）：放在龙门架上对接，等待治疗与整备
+                        pawn.carryTracker.TryDropCarriedThing(Building.DockCell, ThingPlaceMode.Direct, out _);
+                        Building.Notify_PilotDocked(actor);
+                    }
                     pawn.drafter.Drafted = false;
                 }
             };

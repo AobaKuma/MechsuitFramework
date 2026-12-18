@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  <MF_Cap_PermanentLink.label>permanent link</MF_Cap_PermanentLink.label>
+  <MF_Cap_PermanentLink.description>The pilot is sealed inside the frame for good. Every way of getting out is blocked; the pilot can still dock at a gantry for repairs, treatment and surgery.</MF_Cap_PermanentLink.description>
+  <MF_Cap_FieldBoarding.label>field boarding</MF_Cap_FieldBoarding.label>
+  <MF_Cap_FieldBoarding.description>The pilot can get out of the frame anywhere there is room for it, leave it standing, and board it again later without a gantry.</MF_Cap_FieldBoarding.description>
+  <MF_Cap_MobilityAssist.label>mobility assist</MF_Cap_MobilityAssist.label>
+  <MF_Cap_MobilityAssist.description>The frame stands in for limbs that no longer work. A pilot who cannot walk can move and work while wearing it, and missing limbs do not stop them from wearing it. Haulers and doctors can carry someone who cannot move to the gantry and put them aboard.</MF_Cap_MobilityAssist.description>
+
+</LanguageData>

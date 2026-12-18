@@ -64,7 +64,12 @@
       <li>PlaceWorker_ShowFacilitiesConnections</li>
     </placeWorkers>
     <modExtensions>
-      <li Class="Exosuit.BayExtension" />
+      <!-- 不能整备，但能对接、治疗、协助登机（UpdatePlan §2.5） -->
+      <li Class="Exosuit.BayExtension">
+        <canDock>true</canDock>
+        <canTreat>true</canTreat>
+        <canAssistBoarding>true</canAssistBoarding>
+      </li>
     </modExtensions>
   </ThingDef>
 

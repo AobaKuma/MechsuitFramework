@@ -11,5 +11,6 @@ namespace Exosuit
     public static class ThoughtDefOf
     {
         public static ThoughtDef SleptInMechGear;
+        public static ThoughtDef MF_SeparatedFromFrame;
     }
 }

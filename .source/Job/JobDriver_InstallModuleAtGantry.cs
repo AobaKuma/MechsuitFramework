@@ -46,6 +46,8 @@ namespace Exosuit
         {
             this.FailOnDespawnedNullOrForbidden(GantryInd);
             this.FailOnDespawnedNullOrForbidden(ModuleInd);
+            // 请求被取消（玩家取消，或对接的驾驶员离开）
+            this.FailOn(() => !Gantry.HasInstallRequestFor(Module));
 
             // 直接去整备架的交互点
             yield return Toils_Goto.GotoThing(GantryInd, PathEndMode.InteractionCell);

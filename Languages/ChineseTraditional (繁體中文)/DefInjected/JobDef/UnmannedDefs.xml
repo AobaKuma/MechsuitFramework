@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- EN: returning to TargetA. -->
+  <MF_DroneReturn.reportString>返回TargetA。</MF_DroneReturn.reportString>
+
+  <!-- EN: boarding TargetA. -->
+  <MF_BoardDrone.reportString>登上TargetA。</MF_BoardDrone.reportString>
+
+  <!-- EN: handing the frame over to its AI. -->
+  <MF_HandOverToAI.reportString>下機並把機體交給 AI。</MF_HandOverToAI.reportString>
+
+</LanguageData>

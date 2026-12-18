@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  <MF_Cap_PermanentLink.label>永久连接</MF_Cap_PermanentLink.label>
+  <MF_Cap_PermanentLink.description>驾驶员一旦登机就会永久封入机体，所有下机方式都会被挡下。驾驶员仍然可以在整备架上对接，接受修理、治疗与手术。</MF_Cap_PermanentLink.description>
+  <MF_Cap_FieldBoarding.label>随地上下机</MF_Cap_FieldBoarding.label>
+  <MF_Cap_FieldBoarding.description>只要有空地，驾驶员就能在任何地方离开机体并让它停在原地，之后不需要整备架也能重新登机。</MF_Cap_FieldBoarding.description>
+  <MF_Cap_MobilityAssist.label>行动辅助</MF_Cap_MobilityAssist.label>
+  <MF_Cap_MobilityAssist.description>机体会代替失去作用的肢体。无法行走的驾驶员穿上后能正常移动和工作，缺少肢体也不影响穿戴。搬运者和医生可以把无法行动的人送到整备架上装进机体。</MF_Cap_MobilityAssist.description>
+
+</LanguageData>

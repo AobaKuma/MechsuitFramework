@@ -36,4 +36,7 @@
   <WG_RemoveModuleAtGantry.reportString>正在從 TargetA 拆卸模塊。</WG_RemoveModuleAtGantry.reportString>
   <WG_ClearAmmoBackpack.reportString>正在卸下彈藥背包。</WG_ClearAmmoBackpack.reportString>
   
+
+  <WG_DockAtGantry.reportString>在整備架對接中</WG_DockAtGantry.reportString>
+
 </LanguageData>

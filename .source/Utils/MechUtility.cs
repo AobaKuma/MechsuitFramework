@@ -11,7 +11,7 @@ using Verse.AI;
 namespace Exosuit
 {
     [StaticConstructorOnStartup]
-    public static class MechUtility
+    public static partial class MechUtility
     {
         public static bool HasCore(this List<Apparel> things)
         {
@@ -39,9 +39,17 @@ namespace Exosuit
         }
 
         public static List<Building_MaintenanceBay> GetMapBays(this Map map) => [.. map.listerBuildings.AllBuildingsColonistOfClass<Building_MaintenanceBay>()];
+        // 找能停下这台机体的空龙门架。不能下机的驾驶员（永久锁定等）只找能对接的龙门架。
         public static Thing GetClosestBay(Pawn pawn, bool AssignedPriority = true)
         {
             IEnumerable<Building_MaintenanceBay> bays = pawn.Map.GetMapBays();
+            bool needDock = !pawn.CanGearOff();
+            bays = bays.Where(b => !b.IsOccupied || b.DockedPilot == pawn).Where(b => !needDock || b.Ext.CanDock);
+            // 困在瘫痪机体里的驾驶员优先送去能强制分离的龙门架
+            if (needDock && pawn.health.hediffSet.HasHediff(MiscDefOf.MF_FrameDisabled) && bays.Any(b => b.Ext.CanForceSeparate))
+            {
+                bays = bays.Where(b => b.Ext.CanForceSeparate);
+            }
             if (!bays.Any()) return null;
 
             if (AssignedPriority)
@@ -72,7 +80,7 @@ namespace Exosuit
             var AssignedBays = bays.Where(b => b.TryGetComp<CompAssignableToPawn_Parking>(out var comp) && comp.AssignedPawns.Contains(pawn) && b.HasGearCore);
             if (!AssignedBays.Any()) return null;
 
-            return GenClosest.ClosestThing_Global_Reachable(pawn.PositionHeld, pawn.MapHeld, AssignedBays, PathEndMode.InteractionCell, TraverseParms.For(pawn), 9999f, validator: c => (c as Building_MaintenanceBay).CanGear(pawn, out _) && pawn.CanReserveAndReach(c, PathEndMode.InteractionCell, Danger.Deadly));
+            return GenClosest.ClosestThing_Global_Reachable(pawn.PositionHeld, pawn.MapHeld, AssignedBays, PathEndMode.InteractionCell, TraverseParms.For(pawn), 9999f, validator: c => c is Building_MaintenanceBay bay && bay.CanGear(pawn, out _) && AllowsAutoBoarding(pawn, bay) && bay.CanAcceptPawn(pawn) && pawn.CanReserveAndReach(c, PathEndMode.InteractionCell, Danger.Deadly));
         }
 
         public static void WeaponDropCheck(Pawn pawn)
@@ -123,19 +131,56 @@ namespace Exosuit
         /// <returns></returns>
         public static List<Apparel> RemoveExosuit(this Pawn pawn)
         {
-            void Remove(Apparel a)
-            {
-                pawn.apparel.Unlock(a);
-                pawn.apparel.Remove(a);
-
-                a.Notify_Unequipped(pawn);
-                pawn.apparel.Notify_ApparelRemoved(a);
-            }
             List<Apparel> suitModules =  [..from a in pawn.apparel.WornApparel
                 where a.HasComp<CompSuitModule>()
                 select a];
-            suitModules.ForEach(Remove);
+            suitModules.ForEach(a => TakeOffModule(pawn, a));
             return suitModules;
+        }
+
+        private static void TakeOffModule(Pawn pawn, Apparel a)
+        {
+            pawn.apparel.Unlock(a);
+            pawn.apparel.Remove(a);
+
+            a.Notify_Unequipped(pawn);
+            pawn.apparel.Notify_ApparelRemoved(a);
+        }
+
+        // 只脱下一个非核心模块（对接时更换模块用）；回传该模块的武器原本是否拿在手上
+        public static bool RemoveModuleFromPilot(Pawn pawn, Apparel module)
+        {
+            bool weaponHeld = module.TryGetComp(out CompModuleWeapon weapon) && pawn.equipment?.Primary != null
+                && pawn.equipment.Primary == weapon.Weapon;
+            TakeOffModule(pawn, module);
+            if (weaponHeld && pawn.equipment.Primary == weapon.Weapon) pawn.equipment.Remove(weapon.Weapon);
+            return weaponHeld;
+        }
+
+        // 收起手上的武器：有空的武器架就放上去，否则收进背包
+        public static void PutAwayPrimary(Pawn pawn)
+        {
+            if (pawn.equipment?.Primary == null || CompWeaponRack.For(pawn)?.TryStowHeld(pawn) == true) return;
+            pawn.equipment.TryTransferEquipmentToContainer(pawn.equipment.Primary, pawn.inventory.innerContainer);
+        }
+
+        // 拿出模块武器；手上原本的武器收进武器架或背包
+        public static void EquipModuleWeapon(Pawn pawn, CompModuleWeapon module)
+        {
+            ThingWithComps weapon = module?.Weapon;
+            if (weapon == null || pawn.equipment == null || pawn.equipment.Primary == weapon) return;
+
+            if (pawn.equipment.Primary != null)
+            {
+                PutAwayPrimary(pawn);
+            }
+            if (weapon.holdingOwner == null)
+            {
+                weapon.DeSpawnOrDeselect();
+            }
+            weapon.holdingOwner?.Remove(weapon);
+            ThingOwner_TryTransferToContainer.thingListening = null;
+            pawn.equipment.AddEquipment(weapon);
         }
 
         /// <summary>
@@ -174,6 +219,14 @@ namespace Exosuit
 
             foreach (Apparel a in RemoveExosuit(pawn))
             {
+                // 武器架上的武器完整取出，不跟着模块损坏
+                if (CompWeaponRack.TakeStoredFrom(a) is Thing racked) PlaceAll([racked], pos, map, "dismantling");
+                // 完全损坏的模块：原地拆解，回收 ×0.5（§7.2）
+                if (a.IsWreckedModule())
+                {
+                    PlaceAll(Salvage(a, InPlaceSalvageFactor), pos, map, "dismantling");
+                    continue;
+                }
                 if (Rand.Chance(0.5f))
                 {
                     GenPlace.TryPlaceThing(ThingMaker.MakeThing(RimWorld.ThingDefOf.ChunkSlagSteel), pos, map, ThingPlaceMode.Near);
@@ -228,6 +281,7 @@ namespace Exosuit
         }
         public static void TryMakeJob_GearOff(Pawn pawn)
         {
+            if (!pawn.AllowsAutoGearOff()) return;
             Thing bay = GetClosestBay(pawn);
             if (bay != null)
             {
@@ -250,6 +304,7 @@ namespace Exosuit
         private QualityCategory quality;
         private Color color;
         private int hp;
+        private bool wrecked;
         private float fuelAmount;
         
         // 存储实现了 IModuleDataTransfer 接口的组件数据
@@ -265,6 +320,7 @@ namespace Exosuit
             color = default;
             remainingCharges = default;
             hp = default;
+            wrecked = default;
             fuelAmount = default;
             dataTransfers.Clear();
 
@@ -273,6 +329,7 @@ namespace Exosuit
             if (thing.TryGetComp(out CompSuitModule comp))
             {
                 hp = comp.HP;
+                wrecked = comp.Wrecked;
                 if (comp.hasReloadableProps)
                 {
                     remainingCharges = comp.remainingCharges;
@@ -312,7 +369,10 @@ namespace Exosuit
             if (item.TryGetComp<CompSuitModule>(out var comp))
             {
                 comp.remainingCharges = remainingCharges;
-                comp.HP = Mathf.CeilToInt((hp / MechUtility.qualityToHPFactor[quality]));
+                // 穿戴形态的 hp 含品质系数和结构值倍率，换回物品耐久时一并除掉；物品耐久至少 1
+                comp.HP = Mathf.Max(1, Mathf.CeilToInt(hp / (MechUtility.qualityToHPFactor[quality] * CompSuitModule.StructureMultiplier)));
+                // 完全损坏一路跟着模块走；物品形态的耐久仍至少 1
+                comp.SetWrecked(wrecked);
             }
             // 燃料电池
             if (item.TryGetComp<CompFuelCell>(out var fuelCell))
@@ -351,7 +411,8 @@ namespace Exosuit
             }
             if (mech.TryGetComp<CompSuitModule>(out var c))
             {
-                c.HP = Mathf.CeilToInt(hp * MechUtility.qualityToHPFactor[quality]);
+                c.HP = Mathf.Min(c.MaxHP, Mathf.CeilToInt(hp * MechUtility.qualityToHPFactor[quality] * CompSuitModule.StructureMultiplier));
+                c.SetWrecked(wrecked);
             }
             // 燃料电池
             if (mech.TryGetComp<CompFuelCell>(out var fuelCell))

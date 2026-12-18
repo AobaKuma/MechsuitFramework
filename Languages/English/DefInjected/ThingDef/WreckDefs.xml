@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <MF_DisabledFrame.label>disabled exosuit</MF_DisabledFrame.label>
+
+  <MF_DisabledFrame.description>An exosuit whose core frame has been knocked out. It still holds every module that was installed on it. Haul it back to a maintenance gantry to replace the core, or dismantle it where it lies to recover some materials.</MF_DisabledFrame.description>
+
+</LanguageData>

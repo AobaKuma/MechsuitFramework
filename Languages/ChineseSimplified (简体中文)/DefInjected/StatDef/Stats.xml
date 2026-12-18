@@ -23,4 +23,11 @@
   <!-- EN: Movement speed provided by exosuit modules. -->
   <ExosuitMoveSpeed.description>由外骨骼模块提供的移动速度。</ExosuitMoveSpeed.description>
   
+
+  <MF_BoardingTicks.label>登机时间</MF_BoardingTicks.label>
+  <MF_BoardingTicks.description>驾驶员在整备架登上或离开这台机体的基础时间，之后再套用整备架工作速度等倍率。</MF_BoardingTicks.description>
+  <MF_BoardingTicks.formatString>{0} tick</MF_BoardingTicks.formatString>
+  <MF_PilotBoardingSpeed.label>外骨骼登机速度</MF_PilotBoardingSpeed.label>
+  <MF_PilotBoardingSpeed.description>这个人登上或离开外骨骼的速度。</MF_PilotBoardingSpeed.description>
+
 </LanguageData>

@@ -18,6 +18,7 @@ namespace Exosuit
         internal static Harmony instance;
         public ExosuitMod(ModContentPack content) : base(content)
         {
+            ExosuitSettings.Instance = GetSettings<ExosuitSettings>();
             BackCompatibility.conversionChain.Add(new BackCompat_Exosuit_1_6());
             instance = new Harmony("ExosuitMod");
             LongEventHandler.QueueLongEvent(delegate
@@ -38,6 +39,19 @@ namespace Exosuit
             },"Exosuit Patching",true,null);
             
         }
+        public override string SettingsCategory() => "MF_Settings_Category".Translate();
+
+        public override void DoSettingsWindowContents(UnityEngine.Rect inRect)
+        {
+            ExosuitSettings.Instance.DoWindowContents(inRect);
+        }
+
+        public override void WriteSettings()
+        {
+            base.WriteSettings();
+            ExosuitSettings.ApplyRuntimeChanges();
+        }
+
         //[HarmonyPatchCategory("ModPatches")]
         //internal static class SimpleSidearms
         //{

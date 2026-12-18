@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- EN: hauling TargetA to TargetB. -->
+  <WG_HaulDisabledFrame.reportString>把TargetA拖到TargetB。</WG_HaulDisabledFrame.reportString>
+
+  <!-- EN: dismantling TargetA. -->
+  <WG_SalvageDisabledFrame.reportString>拆解TargetA。</WG_SalvageDisabledFrame.reportString>
+
+  <!-- EN: hacking the exosuit on TargetA. -->
+  <WG_HackCapturedFrame.reportString>破解TargetA上的机体。</WG_HackCapturedFrame.reportString>
+
+</LanguageData>
