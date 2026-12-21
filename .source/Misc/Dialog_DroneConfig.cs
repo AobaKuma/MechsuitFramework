@@ -23,7 +23,7 @@ namespace Exosuit
 
         public override void DoWindowContents(Rect inRect)
         {
-            Listing_Standard listing = new();
+            Listing_Standard listing = new() { maxOneColumn = true };
             listing.Begin(inRect);
             Text.Font = GameFont.Medium;
             listing.Label("MF_Drone_Config".Translate() + ": " + drone.Pawn.LabelShort);

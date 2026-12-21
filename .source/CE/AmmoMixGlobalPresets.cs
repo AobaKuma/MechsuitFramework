@@ -100,7 +100,7 @@ namespace Exosuit.CE
         
         #region 公共方法
         
-        public override string SettingsCategory() => "Exosuit CE";
+        public override string SettingsCategory() => ""; // 没有可调的项目，留空就不会出现在设定清单
         
         public override void DoSettingsWindowContents(UnityEngine.Rect inRect)
         {

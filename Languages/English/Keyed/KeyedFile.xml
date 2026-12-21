@@ -184,8 +184,8 @@ Are you sure {0} should get in?</MF_Cap_PermanentLink_Confirm>
   <!-- P1 battle damage: armor balance, module wrecking, disabled frames and capture -->
   <MF_Settings_Tab_Combat>Combat balance</MF_Settings_Tab_Combat>
   <MF_Settings_Tab_Damage>Wrecks and capture</MF_Settings_Tab_Damage>
-  <MF_Settings_Combat_Intro>Decides how an exosuit's structural integrity absorbs damage. The default Balanced mode makes suits actually lose integrity in combat and lets hits reach the pilot. Saves updated from older versions will feel noticeably more fragile; press "Back to framework original" to keep the old behaviour.</MF_Settings_Combat_Intro>
-  <MF_Settings_Combat_CEActive>Combat Extended detected: CE handles armor, so the armor settings on this page have no effect.</MF_Settings_Combat_CEActive>
+  <MF_Settings_Combat_Intro>Decides how an exosuit's structural integrity absorbs damage. The default Balanced mode makes suits actually lose integrity in combat and lets hits reach the pilot. Saves updated from older versions will feel noticeably more fragile; choose "Framework original" to keep the old behaviour.</MF_Settings_Combat_Intro>
+  <MF_Settings_Combat_CEActive>Combat Extended detected: CE handles armor, so the armor settings on this page are hidden.</MF_Settings_Combat_CEActive>
   <MF_ArmorMode_Balanced>Balanced (default)</MF_ArmorMode_Balanced>
   <MF_ArmorMode_Balanced_Desc>Armor is scaled down before the roll, full deflection is capped, and every hit wears some integrity. The lower the integrity, the more often hits reach the pilot, and part of blunt and explosive damage is passed on to the pilot.</MF_ArmorMode_Balanced_Desc>
   <MF_ArmorMode_Original>Framework original</MF_ArmorMode_Original>
@@ -202,14 +202,22 @@ Are you sure {0} should get in?</MF_Cap_PermanentLink_Confirm>
   <MF_Settings_ImpactTransfer_Desc>After the suit absorbs blunt or explosive damage, this fraction is passed on to the pilot as blunt damage.</MF_Settings_ImpactTransfer_Desc>
   <MF_Settings_StructureMultiplier>Integrity multiplier: {0}</MF_Settings_StructureMultiplier>
   <MF_Settings_StructureMultiplier_Desc>Multiplies every module's maximum integrity, in both armor modes. Suits already in the game are rescaled in proportion, so changing it neither damages nor heals them.</MF_Settings_StructureMultiplier_Desc>
-  <MF_Settings_ResetOriginal>Back to framework original</MF_Settings_ResetOriginal>
-  <MF_Settings_ResetBalanced>Reset Balanced defaults</MF_Settings_ResetBalanced>
+  <MF_Settings_Section_Docking>Docking at the gantry</MF_Settings_Section_Docking>
+  <MF_Settings_Section_ArmorMode>Armor calculation</MF_Settings_Section_ArmorMode>
+  <MF_Settings_Section_BalancedValues>Balanced mode values</MF_Settings_Section_BalancedValues>
+  <MF_Settings_Section_Structure>Structural integrity</MF_Settings_Section_Structure>
+  <MF_Settings_Section_Wreck>Wrecked modules</MF_Settings_Section_Wreck>
+  <MF_Settings_Section_DroneReturn>Automatic return</MF_Settings_Section_DroneReturn>
+  <MF_Settings_Section_DroneDuty>Guarding and alerts</MF_Settings_Section_DroneDuty>
+  <MF_Settings_ResetOne>Reset to default: {0}</MF_Settings_ResetOne>
+  <MF_Settings_ResetTab>Reset this page</MF_Settings_ResetTab>
+  <MF_Settings_ResetTab_Confirm>Reset every setting on the "{0}" page to its default?</MF_Settings_ResetTab_Confirm>
   <MF_Settings_PreviewTitle>Preview: odds for one hit (none / half / full) and expected integrity damage</MF_Settings_PreviewTitle>
   <MF_Preview_Armor>Armor</MF_Preview_Armor>
   <MF_Preview_AP>AP</MF_Preview_AP>
   <MF_Preview_Original>Original</MF_Preview_Original>
   <MF_Preview_Balanced>Balanced</MF_Preview_Balanced>
-  <MF_Preview_Odds>odds</MF_Preview_Odds>
+  <MF_Preview_Odds>Odds</MF_Preview_Odds>
   <MF_Preview_Expected>Expected</MF_Preview_Expected>
   <MF_Preview_Legend>Expected damage is a percentage of the incoming damage; Balanced includes minimum wear. The dev-mode action "Simulate armor model" checks these numbers in game.</MF_Preview_Legend>
   <MF_Settings_EnableWreck>Module wrecking</MF_Settings_EnableWreck>

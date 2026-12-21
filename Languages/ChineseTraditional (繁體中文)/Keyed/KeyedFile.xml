@@ -171,7 +171,7 @@
   <MF_Settings_Tab_Combat>戰鬥平衡</MF_Settings_Tab_Combat>
   <MF_Settings_Tab_Damage>損毀與擄獲</MF_Settings_Tab_Damage>
   <MF_Settings_Combat_Intro>決定機體結構值怎麼吸收傷害。預設的「均衡」會讓機體在戰鬥中真的掉結構值，駕駛員也可能被打穿；從舊版更新的存檔會明顯感受到機體在戰鬥中的強度降低，想維持舊設定請使用「框架原始」。</MF_Settings_Combat_Intro>
-  <MF_Settings_Combat_CEActive>偵測到 Combat Extended：護甲將由 CE 計算，此處的護甲設定不會生效。</MF_Settings_Combat_CEActive>
+  <MF_Settings_Combat_CEActive>偵測到 Combat Extended：護甲將由 CE 計算，此處的護甲設定已隱藏。</MF_Settings_Combat_CEActive>
   <MF_ArmorMode_Balanced>均衡（預設）</MF_ArmorMode_Balanced>
   <MF_ArmorMode_Balanced_Desc>護甲先打折再計算，完全偏轉有上限，每次命中至少磨損一點結構值。結構值越低，駕駛員越容易被打穿；鈍擊和爆炸傷害將部分傳給駕駛員。</MF_ArmorMode_Balanced_Desc>
   <MF_ArmorMode_Original>框架原始</MF_ArmorMode_Original>
@@ -188,8 +188,16 @@
   <MF_Settings_ImpactTransfer_Desc>鈍擊和爆炸被機體吸收後，這個比例的傷害會以鈍擊傳給駕駛員。</MF_Settings_ImpactTransfer_Desc>
   <MF_Settings_StructureMultiplier>結構值倍率：{0}</MF_Settings_StructureMultiplier>
   <MF_Settings_StructureMultiplier_Desc>乘在每個模塊的結構值上限上，兩種護甲模式都適用。調整後，遊戲中的機體會按比例換算，不會因此扣血或補血。</MF_Settings_StructureMultiplier_Desc>
-  <MF_Settings_ResetOriginal>回到框架原始</MF_Settings_ResetOriginal>
-  <MF_Settings_ResetBalanced>恢復均衡預設值</MF_Settings_ResetBalanced>
+  <MF_Settings_Section_Docking>整備架對接</MF_Settings_Section_Docking>
+  <MF_Settings_Section_ArmorMode>護甲計算方式</MF_Settings_Section_ArmorMode>
+  <MF_Settings_Section_BalancedValues>均衡模式的數值</MF_Settings_Section_BalancedValues>
+  <MF_Settings_Section_Structure>結構值</MF_Settings_Section_Structure>
+  <MF_Settings_Section_Wreck>模塊損壞</MF_Settings_Section_Wreck>
+  <MF_Settings_Section_DroneReturn>自動返航</MF_Settings_Section_DroneReturn>
+  <MF_Settings_Section_DroneDuty>守備與警戒</MF_Settings_Section_DroneDuty>
+  <MF_Settings_ResetOne>恢復預設值：{0}</MF_Settings_ResetOne>
+  <MF_Settings_ResetTab>恢復此頁預設值</MF_Settings_ResetTab>
+  <MF_Settings_ResetTab_Confirm>要把「{0}」頁的所有設定恢復成預設值嗎？</MF_Settings_ResetTab_Confirm>
   <MF_Settings_PreviewTitle>預覽：一次命中的結果機率（無傷 / 減半 / 全傷）與期望結構傷害</MF_Settings_PreviewTitle>
   <MF_Preview_Armor>護甲</MF_Preview_Armor>
   <MF_Preview_AP>穿甲</MF_Preview_AP>

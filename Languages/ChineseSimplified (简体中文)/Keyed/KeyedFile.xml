@@ -193,8 +193,8 @@
   <!-- P1 战损：护甲平衡、模块完全损坏、瘫痪机体与缴获 -->
   <MF_Settings_Tab_Combat>战斗平衡</MF_Settings_Tab_Combat>
   <MF_Settings_Tab_Damage>损毁与缴获</MF_Settings_Tab_Damage>
-  <MF_Settings_Combat_Intro>决定机体结构值怎么吸收伤害。默认的“均衡”会让机体在战斗中真的掉结构值，驾驶员也可能被打穿；从旧版更新的存档会明显变脆，想保持旧手感请点“回到框架原始”。</MF_Settings_Combat_Intro>
-  <MF_Settings_Combat_CEActive>检测到 Combat Extended：护甲由 CE 计算，这一页的护甲设置不会生效。</MF_Settings_Combat_CEActive>
+  <MF_Settings_Combat_Intro>决定机体结构值怎么吸收伤害。默认的“均衡”会让机体在战斗中真的掉结构值，驾驶员也可能被打穿；从旧版更新的存档会明显变脆，想保持旧手感请选“框架原始”。</MF_Settings_Combat_Intro>
+  <MF_Settings_Combat_CEActive>检测到 Combat Extended：护甲由 CE 计算，这一页的护甲设置已隐藏。</MF_Settings_Combat_CEActive>
   <MF_ArmorMode_Balanced>均衡（默认）</MF_ArmorMode_Balanced>
   <MF_ArmorMode_Balanced_Desc>护甲先打折再计算，完全偏转有上限，每次命中至少磨损一点结构值。结构值越低，驾驶员越容易被打穿；钝击和爆炸会有一部分传给驾驶员。</MF_ArmorMode_Balanced_Desc>
   <MF_ArmorMode_Original>框架原始</MF_ArmorMode_Original>
@@ -211,8 +211,16 @@
   <MF_Settings_ImpactTransfer_Desc>钝击和爆炸被机体吸收后，这个比例的伤害会以钝击传给驾驶员。</MF_Settings_ImpactTransfer_Desc>
   <MF_Settings_StructureMultiplier>结构值倍率：{0}</MF_Settings_StructureMultiplier>
   <MF_Settings_StructureMultiplier_Desc>乘在每个模块的结构值上限上，两种护甲模式都适用。调整后，游戏中的机体会按比例换算，不会因此扣血或补血。</MF_Settings_StructureMultiplier_Desc>
-  <MF_Settings_ResetOriginal>回到框架原始</MF_Settings_ResetOriginal>
-  <MF_Settings_ResetBalanced>恢复均衡默认值</MF_Settings_ResetBalanced>
+  <MF_Settings_Section_Docking>整备架对接</MF_Settings_Section_Docking>
+  <MF_Settings_Section_ArmorMode>护甲计算方式</MF_Settings_Section_ArmorMode>
+  <MF_Settings_Section_BalancedValues>均衡模式的数值</MF_Settings_Section_BalancedValues>
+  <MF_Settings_Section_Structure>结构值</MF_Settings_Section_Structure>
+  <MF_Settings_Section_Wreck>模块损坏</MF_Settings_Section_Wreck>
+  <MF_Settings_Section_DroneReturn>自动返航</MF_Settings_Section_DroneReturn>
+  <MF_Settings_Section_DroneDuty>守备与警戒</MF_Settings_Section_DroneDuty>
+  <MF_Settings_ResetOne>恢复默认值：{0}</MF_Settings_ResetOne>
+  <MF_Settings_ResetTab>恢复此页默认值</MF_Settings_ResetTab>
+  <MF_Settings_ResetTab_Confirm>要把“{0}”页的所有设置恢复为默认值吗？</MF_Settings_ResetTab_Confirm>
   <MF_Settings_PreviewTitle>预览：一次命中的结果概率（无伤 / 减半 / 全伤）与期望结构伤害</MF_Settings_PreviewTitle>
   <MF_Preview_Armor>护甲</MF_Preview_Armor>
   <MF_Preview_AP>穿甲</MF_Preview_AP>
