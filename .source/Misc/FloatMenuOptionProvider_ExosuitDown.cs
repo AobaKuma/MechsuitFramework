@@ -77,7 +77,7 @@ namespace Exosuit
         }
         public override bool TargetPawnValid(Pawn pawn, FloatMenuContext context)
         {
-            return base.TargetPawnValid(pawn, context)&& pawn.Downed&&MechUtility.PawnWearingExosuitCore(pawn);
+            return base.TargetPawnValid(pawn, context) && pawn.Spawned && pawn.Downed&&MechUtility.PawnWearingExosuitCore(pawn);
         }
         public override bool TargetThingValid(Thing thing, FloatMenuContext context)
         {

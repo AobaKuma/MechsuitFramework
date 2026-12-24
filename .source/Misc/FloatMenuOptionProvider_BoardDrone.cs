@@ -14,7 +14,7 @@ namespace Exosuit
 
         public override bool TargetPawnValid(Pawn pawn, FloatMenuContext context)
         {
-            return base.TargetPawnValid(pawn, context) && DroneUtility.IsDrone(pawn) && pawn.Faction == Faction.OfPlayer;
+            return base.TargetPawnValid(pawn, context) && pawn.Spawned && DroneUtility.IsDrone(pawn) && pawn.Faction == Faction.OfPlayer;
         }
 
         public override FloatMenuOption GetSingleOptionFor(Pawn clickedPawn, FloatMenuContext context)

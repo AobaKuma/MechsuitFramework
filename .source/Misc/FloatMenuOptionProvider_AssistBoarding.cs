@@ -15,7 +15,8 @@ namespace Exosuit
 
         public override bool TargetPawnValid(Pawn pawn, FloatMenuContext context)
         {
-            return base.TargetPawnValid(pawn, context) && pawn.Faction == Faction.OfPlayer && pawn.RaceProps.Humanlike
+            // 原版对 ClickedPawns 不检查 Spawned：被容器装着或被扛着的人没有地图
+            return base.TargetPawnValid(pawn, context) && pawn.Spawned && pawn.Faction == Faction.OfPlayer && pawn.RaceProps.Humanlike
                 && pawn.apparel != null && !pawn.PawnWearingExosuitCore() && AssistedBoardingUtility.NeedsAssist(pawn);
         }
 
