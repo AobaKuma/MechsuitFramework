@@ -30,7 +30,7 @@
   <WG_EmergencyEject_Desc>Activating the escape protocol, solid propellant rockets will eject pilot to a designated location within range and destroyed the frame.</WG_EmergencyEject_Desc>
 
   <WG_EjectToTile>Aerial long range launch</WG_EjectToTile>
-  <WG_EjectToTile>local range launch</WG_EjectToTile>
+  <WG_EjectToBase>Launch to settlement or site</WG_EjectToBase>
   <WG_PilotInBuilding>Pilot:</WG_PilotInBuilding>
   <WG_Occupied>Occupied</WG_Occupied>
   <WG_RequireMechsuit>Require Exosuit</WG_RequireMechsuit>
@@ -111,6 +111,7 @@
   <WG_WeaponModule_Desc>Weapon provided by this module, can be switch when exosuit is in active.</WG_WeaponModule_Desc>
   <!-- 燃料电池 -->
   <WG_FuelCell_Fuel>Fuel</WG_FuelCell_Fuel>
+  <WG_FuelCell_Fuel_Desc>Fuel items this module accepts.</WG_FuelCell_Fuel_Desc>
   <WG_FuelCell_Tip>Fuel cell provides extra energy for the exosuit, consumed while piloting.\nColonists will automatically haul chemfuel to refill it.</WG_FuelCell_Tip>
   <WG_FuelCell_FuelPercent>Fuel amount</WG_FuelCell_FuelPercent>
   <WG_FuelCell_FuelPercent_Desc>Current remaining fuel percentage in the module.</WG_FuelCell_FuelPercent_Desc>
@@ -123,6 +124,13 @@
   <WG_FuelCell_MoveSpeedOffset_Desc>Movement speed bonus provided by this exosuit module when fuel is sufficient.</WG_FuelCell_MoveSpeedOffset_Desc>
   <WG_FuelCell_Hediff>Status effect</WG_FuelCell_Hediff>
   <WG_FuelCell_Hediff_Desc>Hediff applied when this module is enabled.</WG_FuelCell_Hediff_Desc>
+  <WG_FuelCell_Actions>Fuel actions</WG_FuelCell_Actions>
+  <WG_FuelCell_Actions_Desc>Manage the fuel in this fuel cell.</WG_FuelCell_Actions_Desc>
+  <WG_FuelCell_UnloadFuel>Unload fuel</WG_FuelCell_UnloadFuel>
+  <WG_FuelCell_UnloadFuel_Done>Fuel unloaded.</WG_FuelCell_UnloadFuel_Done>
+  <WG_FuelCell_UnloadFuel_NoFuel>Cannot unload fuel: no fuel</WG_FuelCell_UnloadFuel_NoFuel>
+  <WG_FuelCell_UnloadFuel_NoFuelType>Cannot unload fuel: no fuel type set</WG_FuelCell_UnloadFuel_NoFuelType>
+  <WG_FuelCell_UnloadFuel_NotSpawned>Cannot unload fuel: the fuel cell is not on a map.</WG_FuelCell_UnloadFuel_NotSpawned>
   
   <!-- 模块信息预览 -->
   <WG_ModuleInfo_Load>Payload: {0}</WG_ModuleInfo_Load>
@@ -405,5 +413,8 @@ Are you sure {0} should get in?</MF_Cap_PermanentLink_Confirm>
   <MF_Settings_DroneGuardRadius_Desc>How far from its post a guarding frame moves to fight.</MF_Settings_DroneGuardRadius_Desc>
   <MF_Settings_DroneStandDown>Return {0} hours after an alert ends</MF_Settings_DroneStandDown>
   <MF_Settings_DroneStandDown_Desc>How long a frame that deployed on alert stays out after the last threat is gone.</MF_Settings_DroneStandDown_Desc>
+
+  <WG_ModuleAmmo_Burst>burst</WG_ModuleAmmo_Burst>
+  <WG_ModuleAmmo_Tip>One charge fires one burst. Each takes {0} {1} to reload.</WG_ModuleAmmo_Tip>
 
 </LanguageData>

@@ -28,7 +28,7 @@
   <WG_EmergencyEject_Desc>激活模塊中的一次性逃生裝置，將使用固體推進火箭摧毀框架並將飛行員彈射到射程內的指定位置。</WG_EmergencyEject_Desc>
 
   <WG_EjectToTile>長距離彈射</WG_EjectToTile>
-  <WG_EjectToTile>本地地圖彈射</WG_EjectToTile>
+  <WG_EjectToBase>彈射至據點或地點</WG_EjectToBase>
   <WG_PilotInBuilding>駕駛員:</WG_PilotInBuilding>
   <WG_Occupied>已占用</WG_Occupied>
   <WG_RequireMechsuit>需要駕駛步行框架</WG_RequireMechsuit>
@@ -60,6 +60,16 @@
 
   <WG_Sharp_CE>mm RHA</WG_Sharp_CE>
   <WG_Blunt_CE>MPA</WG_Blunt_CE>
+  <WG_PreferModuleWeapon_Idle_Pilot>預設駕駛員武器</WG_PreferModuleWeapon_Idle_Pilot>
+  <WG_PreferModuleWeapon_Idle_Module>預設模塊武器</WG_PreferModuleWeapon_Idle_Module>
+  <WG_PreferModuleWeapon_Hover_ToModule>切換至模塊武器</WG_PreferModuleWeapon_Hover_ToModule>
+  <WG_PreferModuleWeapon_Hover_ToPilot>切換至駕駛員武器</WG_PreferModuleWeapon_Hover_ToPilot>
+  <WG_PreferModuleWeapon_Desc>駕駛員登機時預設裝備哪一把武器。</WG_PreferModuleWeapon_Desc>
+  <WG_PreferMeleeModuleWeapon_Idle_Melee>預設近戰模塊武器</WG_PreferMeleeModuleWeapon_Idle_Melee>
+  <WG_PreferMeleeModuleWeapon_Idle_Ranged>預設遠程模塊武器</WG_PreferMeleeModuleWeapon_Idle_Ranged>
+  <WG_PreferMeleeModuleWeapon_Hover_ToMelee>切換至近戰模塊武器</WG_PreferMeleeModuleWeapon_Hover_ToMelee>
+  <WG_PreferMeleeModuleWeapon_Hover_ToRanged>切換至遠程模塊武器</WG_PreferMeleeModuleWeapon_Hover_ToRanged>
+  <WG_PreferMeleeModuleWeapon_Desc>同時裝有近戰與遠程模塊武器時，選擇登機時裝備哪一種。</WG_PreferMeleeModuleWeapon_Desc>
 
   <WG_AutoRepair>自動維修</WG_AutoRepair>
   <WG_AutoRepair_Desc>切換殖民者是否應自動修復龍門架中的受損模塊。</WG_AutoRepair_Desc>
@@ -109,6 +119,7 @@
   <WG_WeaponModule_Desc>模塊提供的內置武器，能夠在外骨骼啟動時作為武裝切換。</WG_WeaponModule_Desc>
   <!-- 燃料電池 -->
   <WG_FuelCell_Fuel>燃料</WG_FuelCell_Fuel>
+  <WG_FuelCell_Fuel_Desc>此模塊接受的燃料物品。</WG_FuelCell_Fuel_Desc>
   <WG_FuelCell_Tip>燃料電池為龍騎兵提供額外動力並在駕駛期間持續消耗燃料。\n在整備架上殖民者能夠自動搬運燃料來裝填。</WG_FuelCell_Tip>
   <WG_FuelCell_FuelPercent>燃料量</WG_FuelCell_FuelPercent>
   <WG_FuelCell_FuelPercent_Desc>模塊目前剩餘的燃料百分比。</WG_FuelCell_FuelPercent_Desc>
@@ -121,6 +132,17 @@
   <WG_FuelCell_MoveSpeedOffset_Desc>燃料充足時，此外骨骼模塊提供的移動速度加成。</WG_FuelCell_MoveSpeedOffset_Desc>
   <WG_FuelCell_Hediff>狀態效果</WG_FuelCell_Hediff>
   <WG_FuelCell_Hediff_Desc>此模塊啟用時會施加的數值偏移</WG_FuelCell_Hediff_Desc>
+  <WG_FuelCell_Actions>燃料操作</WG_FuelCell_Actions>
+  <WG_FuelCell_Actions_Desc>操作此燃料電池的燃料。</WG_FuelCell_Actions_Desc>
+  <WG_FuelCell_UnloadFuel>卸下燃料</WG_FuelCell_UnloadFuel>
+  <WG_FuelCell_UnloadFuel_Done>已卸下燃料。</WG_FuelCell_UnloadFuel_Done>
+  <WG_FuelCell_UnloadFuel_NoFuel>無法卸下燃料：沒有燃料</WG_FuelCell_UnloadFuel_NoFuel>
+  <WG_FuelCell_UnloadFuel_NoFuelType>無法卸下燃料：未設定燃料類型</WG_FuelCell_UnloadFuel_NoFuelType>
+  <WG_FuelCell_UnloadFuel_NotSpawned>無法卸下燃料：燃料電池不在地圖上。</WG_FuelCell_UnloadFuel_NotSpawned>
+  <WG_CommandStopAttack>停止攻擊</WG_CommandStopAttack>
+  <WG_CommandStopAttackDesc>停止目前的強制攻擊，恢復自動射擊。</WG_CommandStopAttackDesc>
+  <WG_CommandManualAttack>手動攻擊 ({0})</WG_CommandManualAttack>
+  <WG_CommandManualAttackDesc>命令此砲塔攻擊特定目標。</WG_CommandManualAttackDesc>
   
   <!-- 模塊信息預覽 -->
   <WG_ModuleInfo_Load>載荷: {0}</WG_ModuleInfo_Load>
@@ -391,5 +413,8 @@
   <MF_Settings_DroneGuardRadius_Desc>守備中的機體最遠會離開據點多遠去交戰。</MF_Settings_DroneGuardRadius_Desc>
   <MF_Settings_DroneStandDown>警戒解除 {0} 小時後返航</MF_Settings_DroneStandDown>
   <MF_Settings_DroneStandDown_Desc>因警戒而出擊的機體，在最後的威脅消失後還會在外面待多久。</MF_Settings_DroneStandDown_Desc>
+
+  <WG_ModuleAmmo_Burst>連射</WG_ModuleAmmo_Burst>
+  <WG_ModuleAmmo_Tip>每格可連射一次，裝填一格需要 {0} 個{1}。</WG_ModuleAmmo_Tip>
 
 </LanguageData>

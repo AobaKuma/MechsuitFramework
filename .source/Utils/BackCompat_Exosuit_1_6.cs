@@ -39,6 +39,9 @@ namespace Exosuit
                     "WalkerGear.PawnRenderNodeWorker_WeaponOnGantry" => typeof(PawnRenderNodeWorker_WeaponOnGantry),
                     "WalkerGear.CompApparelForcedWeapon" => typeof(CompApparelForcedWeapon),
                     "WalkerGear.Projectile_Parabola" => typeof(Projectile_Parabola),
+                    // Verbs are saved with their class name; these came from the ROCA mod's own assemblies.
+                    "ROCAExosuit.Verb_ShootModuleAmmo" => typeof(Verb_ShootModuleAmmo),
+                    "ROCAExosuit.CE.Verb_ShootCEModuleAmmo" => GenTypes.GetTypeInAnyAssembly("Exosuit.CE.Verb_ShootCEModuleAmmo"),
                     _ => null,
                 };
 

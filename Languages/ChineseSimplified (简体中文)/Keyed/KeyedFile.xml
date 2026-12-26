@@ -29,7 +29,7 @@
   <WG_EmergencyEject_Desc>激活模块中的一次性逃生装置，将使用固体推进火箭摧毁框架并将飞行员弹射到射程内的指定位置。</WG_EmergencyEject_Desc>
 
   <WG_EjectToTile>长距离弹射</WG_EjectToTile>
-  <WG_EjectToTile>本地地图弹射</WG_EjectToTile>
+  <WG_EjectToBase>弹射至据点或地点</WG_EjectToBase>
   <WG_PilotInBuilding>驾驶员:</WG_PilotInBuilding>
   <WG_Occupied>已占用</WG_Occupied>
   <WG_RequireMechsuit>需要驾驶步行框架</WG_RequireMechsuit>
@@ -71,6 +71,7 @@
   <WG_PreferMeleeModuleWeapon_Hover_ToMelee>切换至近战模块武器</WG_PreferMeleeModuleWeapon_Hover_ToMelee>
   <WG_PreferMeleeModuleWeapon_Hover_ToRanged>切换至远程模块武器</WG_PreferMeleeModuleWeapon_Hover_ToRanged>
   <WG_PreferMeleeModuleWeapon_Desc>同时安装了近战和远程模块武器时，选择上机时装备哪一种。</WG_PreferMeleeModuleWeapon_Desc>
+  <WG_AvailableModuleForThisSlot>此槽位可用的模块</WG_AvailableModuleForThisSlot>
 
   <WG_ChangeModuleColor>更改模块颜色</WG_ChangeModuleColor>
 
@@ -130,6 +131,13 @@
 
   <WG_FuelCell_Hediff>状态效果</WG_FuelCell_Hediff>
   <WG_FuelCell_Hediff_Desc>此模组启用时会施加的 Hediff。</WG_FuelCell_Hediff_Desc>
+  <WG_FuelCell_Actions>燃料操作</WG_FuelCell_Actions>
+  <WG_FuelCell_Actions_Desc>操作此燃料电池的燃料。</WG_FuelCell_Actions_Desc>
+  <WG_FuelCell_UnloadFuel>卸下燃料</WG_FuelCell_UnloadFuel>
+  <WG_FuelCell_UnloadFuel_Done>已卸下燃料。</WG_FuelCell_UnloadFuel_Done>
+  <WG_FuelCell_UnloadFuel_NoFuel>无法卸下燃料：没有燃料</WG_FuelCell_UnloadFuel_NoFuel>
+  <WG_FuelCell_UnloadFuel_NoFuelType>无法卸下燃料：未设置燃料类型</WG_FuelCell_UnloadFuel_NoFuelType>
+  <WG_FuelCell_UnloadFuel_NotSpawned>无法卸下燃料：燃料电池不在地图上。</WG_FuelCell_UnloadFuel_NotSpawned>
 
 
   <!-- 模块信息预览 -->
@@ -414,5 +422,8 @@
   <MF_Settings_DroneGuardRadius_Desc>守备中的机体最远会离开据点多远去交战。</MF_Settings_DroneGuardRadius_Desc>
   <MF_Settings_DroneStandDown>警戒解除 {0} 小时后返航</MF_Settings_DroneStandDown>
   <MF_Settings_DroneStandDown_Desc>因警戒而出击的机体，在最后的威胁消失后还会在外面待多久。</MF_Settings_DroneStandDown_Desc>
+
+  <WG_ModuleAmmo_Burst>连射</WG_ModuleAmmo_Burst>
+  <WG_ModuleAmmo_Tip>每格可连射一次，装填一格需要 {0} 个{1}。</WG_ModuleAmmo_Tip>
 
 </LanguageData>

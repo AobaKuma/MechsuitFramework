@@ -16,5 +16,7 @@
   <WG_RepairAtGantry.verb>检修</WG_RepairAtGantry.verb>
 
   <WG_ModuleAtGantry.label>在整备架上安装或卸载模块</WG_ModuleAtGantry.label>
+  <WG_ModuleAtGantry.gerund>安装模块</WG_ModuleAtGantry.gerund>
+  <WG_ModuleAtGantry.verb>安装</WG_ModuleAtGantry.verb>
   
 </LanguageData>

@@ -132,4 +132,7 @@
   <WG_GetOff>駐機場に戻る</WG_GetOff>
   <WG_GetOffDesc>この操縦者を割り当てられた整備架台へ帰還させます（到着時に外骨格を自動的に脱ぎます）。</WG_GetOffDesc>
 
+  <WG_ModuleAmmo_Burst>連射</WG_ModuleAmmo_Burst>
+  <WG_ModuleAmmo_Tip>1目盛りで1回連射できます。1目盛りの装填には{1}が{0}個必要です。</WG_ModuleAmmo_Tip>
+
 </LanguageData>

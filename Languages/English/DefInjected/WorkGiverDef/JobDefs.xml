@@ -16,5 +16,7 @@
   <WG_RepairAtGantry.verb>repair</WG_RepairAtGantry.verb>
 
   <WG_ModuleAtGantry.label>install or remove module at gantry</WG_ModuleAtGantry.label>
+  <WG_ModuleAtGantry.gerund>installing module</WG_ModuleAtGantry.gerund>
+  <WG_ModuleAtGantry.verb>install</WG_ModuleAtGantry.verb>
   
 </LanguageData>

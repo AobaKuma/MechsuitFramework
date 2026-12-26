@@ -85,4 +85,18 @@
   <WG_AmmoBackpack_ColorRed>紅色</WG_AmmoBackpack_ColorRed>
   <WG_AmmoBackpack_ColorGray>灰色</WG_AmmoBackpack_ColorGray>
   
+  <WG_Sharp_CE>mm RHA</WG_Sharp_CE>
+  <WG_Blunt_CE>MPA</WG_Blunt_CE>
+
+  <!-- 砲塔彈藥 -->
+  <WG_TurretAmmo_Label>砲塔彈藥</WG_TurretAmmo_Label>
+  <WG_TurretAmmo_Selected>彈藥:</WG_TurretAmmo_Selected>
+  <WG_TurretAmmo_None>無</WG_TurretAmmo_None>
+  <WG_TurretAmmo_AllowBackpack>允許彈藥背包供彈</WG_TurretAmmo_AllowBackpack>
+  <WG_TurretAmmo_NoAmmoSet>未設定彈藥組</WG_TurretAmmo_NoAmmoSet>
+  <WG_TurretAmmo_NoCompatible>無相容彈藥類型</WG_TurretAmmo_NoCompatible>
+  <WG_TurretAmmo_NoAmmo>未裝填彈藥</WG_TurretAmmo_NoAmmo>
+  <WG_TurretAmmo_Status>{0}: {1}/{2}</WG_TurretAmmo_Status>
+  <WG_TurretAmmo_BackpackEnabled>彈藥背包供彈: 已啟用</WG_TurretAmmo_BackpackEnabled>
+
 </LanguageData>

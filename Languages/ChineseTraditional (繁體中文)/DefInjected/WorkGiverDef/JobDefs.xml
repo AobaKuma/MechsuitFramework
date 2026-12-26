@@ -16,5 +16,7 @@
   <WG_RepairAtGantry.verb>檢修</WG_RepairAtGantry.verb>
 
   <WG_ModuleAtGantry.label>在整備架上安裝或卸載模塊</WG_ModuleAtGantry.label>
+  <WG_ModuleAtGantry.gerund>安裝模塊</WG_ModuleAtGantry.gerund>
+  <WG_ModuleAtGantry.verb>安裝</WG_ModuleAtGantry.verb>
   
 </LanguageData>
