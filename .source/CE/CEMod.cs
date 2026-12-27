@@ -32,7 +32,8 @@ namespace Exosuit.CE
         {
             if (weapon?.TryGetComp<CombatExtended.CompAmmoUser>() is { } user)
             {
-                return user.UseAmmo && !user.HasAmmo;
+                // HasAmmo 只看穿戴者身上的备弹，不含弹匣里的；无人机通常没有备弹，用它会一出击就返航
+                return user.UseAmmo && !user.HasAmmoOrMagazine;
             }
             if (module.TryGetComp(out CompTurretAmmo turret))
             {

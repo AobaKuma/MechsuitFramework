@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Reflection;
+using System.Reflection.Emit;
 using HarmonyLib;
 using RimWorld;
 using RimWorld.Planet;
@@ -18,7 +20,7 @@ namespace Exosuit
         }
     }
 
-    // 给征召控制器，拿掉动物才有的训练
+    // 给征召控制器和能力追踪器，拿掉动物才有的训练
     [HarmonyPatch(typeof(PawnComponentsUtility), nameof(PawnComponentsUtility.AddAndRemoveDynamicComponents))]
     internal static class Patch_Drone_Components
     {
@@ -26,6 +28,8 @@ namespace Exosuit
         {
             if (!DroneUtility.IsDrone(pawn)) return;
             pawn.training = null;
+            // 原版不会给这个种族能力追踪器，模块（穿戴物）附带的能力就不会出现
+            pawn.abilities ??= new Pawn_AbilityTracker(pawn);
             if (pawn.Faction?.IsPlayer != true)
             {
                 pawn.drafter = null;
@@ -81,6 +85,34 @@ namespace Exosuit
         {
             if (__result && DroneUtility.IsDrone(pawn)
                 && __instance is not (FloatMenuOptionProvider_DraftedMove or FloatMenuOptionProvider_DraftedAttack)) __result = false;
+        }
+    }
+
+    // 穿戴物的武器按钮（火箭巢、导弹等模块）只接受殖民者，无人机会显示「无法命令非受控角色」。
+    // 只放行这一处：IsColonistPlayerControlled 全面放行的话，下机、交给 AI 等驾驶员按钮也会出现在无人机上。
+    [HarmonyPatch(typeof(CompApparelVerbOwner), "CreateVerbTargetCommand")]
+    internal static class Patch_Drone_ApparelVerbCommand
+    {
+        public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+        {
+            MethodInfo original = AccessTools.PropertyGetter(typeof(Pawn), nameof(Pawn.IsColonistPlayerControlled));
+            bool replaced = false;
+            foreach (CodeInstruction ci in instructions)
+            {
+                if (ci.Calls(original))
+                {
+                    replaced = true;
+                    ci.opcode = OpCodes.Call;
+                    ci.operand = AccessTools.Method(typeof(Patch_Drone_ApparelVerbCommand), nameof(Controlled));
+                }
+                yield return ci;
+            }
+            if (!replaced) Log.Warning("[Exosuit] CompApparelVerbOwner.CreateVerbTargetCommand has changed; unmanned frames cannot be ordered to fire module weapons.");
+        }
+
+        public static bool Controlled(Pawn pawn)
+        {
+            return pawn.IsColonistPlayerControlled || (DroneUtility.IsDrone(pawn) && pawn.IsColonySubhumanPlayerControlled);
         }
     }
 

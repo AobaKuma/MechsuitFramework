@@ -1,11 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-  <!-- 无人机的 CE 体型、近战工具与携带量。机体自己的属性另外加在上面 -->
+  <!-- 无人机的 CE 体型、近战工具、携带量、分页与按钮。机体自己的属性另外加在上面 -->
   <Operation Class="PatchOperationAddModExtension">
     <xpath>Defs/ThingDef[defName="MF_ExosuitDrone"]</xpath>
     <value>
       <li Class="CombatExtended.RacePropertiesExtensionCE">
         <bodyShape>Humanoid</bodyShape>
+        <!-- CE 用 PawnKind 的身体贴图估算命中体积，无人机那张只是 UI 图标；
+             改成和成年驾驶员相同，同一台机体有没有人驾驶都一样难打中 -->
+        <overrideFactors>true</overrideFactors>
+        <horiScale>0.5</horiScale>
+        <vertScale>1</vertScale>
       </li>
     </value>
   </Operation>
@@ -21,6 +26,26 @@
       <MeleeParryChance>0.1</MeleeParryChance>
       <SmokeSensitivity>0</SmokeSensitivity>
       <NightVisionEfficiency>0.8</NightVisionEfficiency>
+    </value>
+  </Operation>
+  <!-- 无人机的分页不继承 BasePawn，CE 对 BasePawn 的替换轮不到它 -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MF_ExosuitDrone"]/inspectorTabs/li[.="ITab_Pawn_Gear"]</xpath>
+    <value>
+      <li>CombatExtended.ITab_Inventory</li>
+    </value>
+  </Operation>
+  <!-- CompPawnGizmo：弹匣、弹种与射击模式按钮；CompAmmoGiver：殖民者可以把弹药交给它，它自己不会去捡。
+       不加 CompMechAmmo：没设定携带量时它会定时把弹匣退光，而无人机返航就消失，设定留不住 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="MF_ExosuitDrone"]/comps</xpath>
+    <value>
+      <li>
+        <compClass>CombatExtended.CompPawnGizmo</compClass>
+      </li>
+      <li>
+        <compClass>CombatExtended.CompAmmoGiver</compClass>
+      </li>
     </value>
   </Operation>
   <Operation Class="PatchOperationReplace">
