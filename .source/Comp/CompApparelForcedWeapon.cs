@@ -7,12 +7,12 @@ namespace Exosuit
 {
     public class CompApparelForcedWeapon : ThingComp
     {
-
+        // 不是由模块生成的武器（例如其他模组直接发给 pawn 的）没有所属模块，为 null
         public CompModuleWeapon ParentComp { get; set; }
         public override void Notify_Equipped(Pawn pawn)
         {
             pawn.drawer.renderer.SetAllGraphicsDirty();
-            ParentComp.WeaponStorage = null;
+            if (ParentComp != null) ParentComp.WeaponStorage = null;
         }
         public override void Notify_Unequipped(Pawn pawn)
         {
@@ -22,7 +22,7 @@ namespace Exosuit
             { 
                 parent.DeSpawnOrDeselect();
             }
-            ParentComp.WeaponStorage = parent;
+            if (ParentComp != null) ParentComp.WeaponStorage = parent;
             pawn.drawer.renderer.SetAllGraphicsDirty();
             ThingOwner_TryTransferToContainer.thingListening = parent;
         }
@@ -39,7 +39,7 @@ namespace Exosuit
             Scribe_Deep.Look(ref weaponStorage, "weaponDeep");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
-                Weapon.GetComp<CompApparelForcedWeapon>().ParentComp = this;
+                if (Weapon?.GetComp<CompApparelForcedWeapon>() is CompApparelForcedWeapon forced) forced.ParentComp = this;
             }
         }
         public override void PostPostMake()

@@ -68,7 +68,7 @@ namespace Exosuit
             }
 
             Pawn selectedPawn = context.FirstSelectedPawn;
-            FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption("WG_Job_DisassembleFrame".Translate(), delegate
+            yield return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption("WG_Job_DisassembleFrame".Translate(), delegate
             {
                 selectedPawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.WG_DisassembleWalkerCore, clickedThing), JobTag.DraftedOrder);
             }

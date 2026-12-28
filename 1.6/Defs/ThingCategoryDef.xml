@@ -4,5 +4,6 @@
     <defName>MF_Module</defName>
     <label>Exosuit module</label>
     <parent>Manufactured</parent>
+    <iconPath>Things/Item/Module</iconPath>
   </ThingCategoryDef>
 </Defs>

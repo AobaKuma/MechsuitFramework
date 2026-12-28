@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    Techprints only work with Royalty: without it the game sets techprintCount to 0 and reports a config error
+    for a project that still has heldByFactionCategoryTags. MayRequire is ignored on plain fields, hence a patch.
+  -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Royalty</li>
+    </mods>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ResearchProjectDef[defName="WG_HeavyExoskeleton"]</xpath>
+      <value>
+        <techprintCount>1</techprintCount>
+        <techprintCommonality>1</techprintCommonality>
+        <techprintMarketValue>1000</techprintMarketValue>
+        <heldByFactionCategoryTags>
+          <li>Pirate</li>
+          <li>Outlander</li>
+          <li>DMS</li>
+        </heldByFactionCategoryTags>
+      </value>
+    </match>
+  </Operation>
+</Patch>

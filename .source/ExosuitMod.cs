@@ -20,6 +20,11 @@ namespace Exosuit
         {
             ExosuitSettings.Instance = GetSettings<ExosuitSettings>();
             BackCompatibility.conversionChain.Add(new BackCompat_Exosuit_1_6());
+            // 假人改用人类的尸体与肉之后不再生成这些 def；旧存档的储存区与账单筛选器里还有它们，读档时不必报错
+            foreach (string removed in new[] { "Corpse_Dummy", "UnnaturalCorpse_Dummy", "Meat_Dummy" })
+            {
+                BackCompatibility.RemovedDefs.Add(new Tuple<string, Type>(removed, typeof(ThingDef)));
+            }
             instance = new Harmony("ExosuitMod");
             LongEventHandler.QueueLongEvent(delegate
             {

@@ -5,6 +5,9 @@
     <defName>Dummy</defName>
     <race>
       <renderTree>Dummy</renderTree>
+      <!-- Share the human corpse and meat, so no second "human" entries show up in filters and bills -->
+      <linkedCorpseKind>Human</linkedCorpseKind>
+      <useMeatFrom>Human</useMeatFrom>
     </race>
   </ThingDef>
   <PawnRenderTreeDef>

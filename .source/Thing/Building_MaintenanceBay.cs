@@ -583,12 +583,16 @@ namespace Exosuit
             List<Building_Storage> _cache = LinkedStorages.Where(s => s.GetComp<CompModuleStorage>() == null).ToList();
             foreach (var storage in _cache)
             {
-                foreach (Thing item in storage.slotGroup.HeldThings)
+                // 取走物品会改动货架的清单，先复制一份
+                foreach (Thing item in storage.slotGroup.HeldThings.ToList())
                 {
-                    if (MassUtility.FreeSpace(pilotPawn) < item.GetStatValue(StatDefOf.Mass)) continue;
+                    float mass = item.GetStatValue(StatDefOf.Mass);
+                    int count = mass <= 0f ? item.stackCount : Mathf.FloorToInt(Mathf.Min(MassUtility.FreeSpace(pilotPawn) / mass, item.stackCount));
+                    if (count <= 0) continue;
 
-                    item.DeSpawnOrDeselect(); //先取消选择和去除地图上的物品
-                    pilotPawn.inventory.innerContainer.TryAddOrTransfer(item);
+                    // 整堆拿走时先取消选择和去除地图上的物品，否则只分出装得下的数量
+                    if (count >= item.stackCount) item.DeSpawnOrDeselect();
+                    pilotPawn.inventory.innerContainer.TryAddOrTransfer(item.SplitOff(count));
                 }
             }
         }
@@ -599,38 +603,19 @@ namespace Exosuit
             if (!pilotPawn.inventory.innerContainer.Any) return;
             if (LinkedStorages.NullOrEmpty()) return; //如果没有连接架子就不放了
 
-            List<Thing> _cacheThings = new List<Thing>();
-            foreach (var item in pilotPawn.inventory.innerContainer)
+            List<Building_Storage> shelves = LinkedStorages.Where(s => s.GetComp<CompModuleStorage>() == null).ToList();
+            foreach (Thing item in pilotPawn.inventory.innerContainer.ToList())
             {
-                foreach (var shelf in LinkedStorages)
+                // 不用 SpaceRemainingFor：它只数格子，格子满了但还能并堆时也会当成放不下
+                foreach (IntVec3 cell in shelves.Where(s => s.Accepts(item)).SelectMany(s => s.slotGroup.CellsList))
                 {
-                    if (shelf.Accepts(item) && shelf.SpaceRemainingFor(item.def) != 0)
-                    {
-                        _cacheThings.Add(item);
-                        break; //如果这个架子能放这个物品，就不再检查其他架子了
-                    }
-                }
-            }
-            if (_cacheThings.Any())
-            {
-                List<Building_Storage> _cache = LinkedStorages.Where(s => s.GetComp<CompModuleStorage>() == null).ToList();
-                foreach (var item in _cacheThings)
-                {
-                    //遍历所有架子，找到能放下这个物品的架子
-                    Building_Storage shelf = _cache.Where(s => s.Accepts(item) && s.SpaceRemainingFor(item.def) != 0).First();
-                    if (shelf != null)
-                    {
-                        foreach (IntVec3 cell in shelf.slotGroup)
-                        {
-                            if (StoreUtility.IsGoodStoreCell(cell, Map, item, null, Faction))
-                            {
-                                pilotPawn.inventory.innerContainer.Remove(item); //尝试将物品从驾驶员的背包中移除
-                                pilotPawn.inventory.Notify_ItemRemoved(item);
-                                GenPlace.TryPlaceThing(item, cell, Map, ThingPlaceMode.Direct);
-                                break;
-                            }
-                        }
-                    }
+                    if (!StoreUtility.IsGoodStoreCell(cell, Map, item, null, Faction)) continue;
+
+                    pilotPawn.inventory.innerContainer.Remove(item); //尝试将物品从驾驶员的背包中移除
+                    pilotPawn.inventory.Notify_ItemRemoved(item);
+                    if (GenPlace.TryPlaceThing(item, cell, Map, ThingPlaceMode.Direct)) break;
+                    // 只并入了一部分：剩下的放回背包，再试下一格
+                    pilotPawn.inventory.innerContainer.TryAdd(item, false);
                 }
             }
         }
